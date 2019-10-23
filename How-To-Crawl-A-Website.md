@@ -17,7 +17,7 @@ htmls = crawled.map(&:html)
 # Do something with the crawled page's HTML...
 ```
 
-The above is simple and effective but it has a potential problem. We store each crawled web document in an Array which is fine for a small site like vlang.io (made up of 4 webpages at the time of writing). But what about larger sites where we don't know how many pages might be crawled? The solution is to make better use of `#crawl_site`'s block.
+The above is simple and effective but it has a potential problem. We store each crawled web document in an Array which is fine for a small site like vlang.io (made up of 4 webpages at the time of writing). But what about larger sites where we don't know how many pages might be crawled? The solution of course, is to make better use of `#crawl_site`'s block.
 
 The following code snippet uses the block to process each web document as it gets crawled, releasing any reference to it before crawling the next. This is much more memory efficient. 
 
@@ -27,4 +27,4 @@ crawler.crawl_site(url) do |doc|
 end
 ```
 
-Remember that the block passed to `#crawl_site` is the only way to interact with each crawled web document. The return value is an Array of unique external Url's scraped while crawling the site; these are typically used by `Wgit::Indexer` to crawl other sites later on.
+Remember that the block passed to `#crawl_site` is the only way to interact with each crawled web document. The return value is an Array of unique external Url's (to other sites) scraped while crawling the site; these are typically used by `Wgit::Indexer` to crawl other sites later on.
