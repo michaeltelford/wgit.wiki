@@ -1,4 +1,4 @@
-Welcome to the [Wgit](https://github.com/michaeltelford/wgit) wiki!
+Welcome to the [Wgit](https://github.com/michaeltelford/wgit) project wiki!
 
 The wiki acts as a place to display project information such as the *road map* and *how to's* etc.
 
