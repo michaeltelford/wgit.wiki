@@ -29,9 +29,10 @@ average_crawl_time = total_crawl_time / stats.length
 
 Obviously the above example could be made more efficient e.g. we could store only the data we need in `crawled` rather than the entire Document object etc.
 
-Because each crawled `doc` is a `Wgit::Document` instance, we have the full power of that class available to use. e.g. we could derive information about:
+Because each crawled `doc` is a `Wgit::Document` instance, we have the full power of that class available to us. e.g. we could derive information about:
 
 - The fastest/slowest loading pages
 - The smallest/largest pages (based on their HTML sizes)
 - The number of internal or external links
-- ...
+- Which pages have keywords and which don't
+- etc.
