@@ -1,0 +1,1 @@
+A how-to section describing different use-cases of Wgit.
