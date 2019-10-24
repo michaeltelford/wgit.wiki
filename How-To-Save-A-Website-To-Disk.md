@@ -11,7 +11,7 @@ This is (a slightly adapted version of) the actual script (as of 24/10/19) that 
 # Script to save an entire website's HTML to disk. For example,
 # http://blah.com/admin/about will be saved as:
 # <path_to_script>/fixtures/blah.com/admin/about.html
-# Call this script like: `ruby save_site.rb http://blah.com` or use rake task.
+# Call this script like: `ruby save_site.rb http://blah.com` or use a rake task.
 
 require 'wgit'
 require 'fileutils'
