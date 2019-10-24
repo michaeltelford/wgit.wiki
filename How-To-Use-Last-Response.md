@@ -27,9 +27,9 @@ http_resp.redirections   # => []
 
 Since the `last_response` is a [Typhoeus::Response](https://rubydoc.info/github/typhoeus/typhoeus/Typhoeus/Response) object, we have the full capability of that class.
 
-But what if we're crawling an entire site?
+But what if we're crawling an entire site, not just a single page?
 
-The solution is twofold; we can access the `last_response` inside `crawl_site`'s block and process it there and then as each page gets crawled or we can add the `last_response` to an array to be processed after the crawl of the site has completed.
+The solution is to use `crawl_site`'s block; we can access the `last_response` from inside it and process it as each page gets crawled or we can add the `last_response` to an Array to be processed after the crawl (of the entire site) has completed.
 
 For example:
 
