@@ -11,7 +11,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Think about how we handle invalid Url's/links found on crawled documents. Setup tests and implement logic for this scenario.
 - Check if `Document::TEXT_ELEMENTS` is expansive enough.
 - Add Database methods: `#url(url)` and `#doc(doc#url)` methods which pull the matching record from the DB, `#delete(obj#url)`, `#upsert(obj#url)`.
-- Add `Url#ip_address` to class and DB model. Also, remove `Document#crawl_duration` etc. - Any current `Document` method that call's `@url#blah` underneath; then remember to update the `README` DB example sort snippet.
+- Add `Url#ip_address` to class and DB model.
 
 ## Refactoring
 
