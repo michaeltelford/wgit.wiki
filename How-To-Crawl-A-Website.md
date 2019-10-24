@@ -19,7 +19,7 @@ htmls = crawled.map(&:html)
 
 The above is simple and effective but it has a potential problem. We store each crawled web document in an Array which is fine for a small site like vlang.io (made up of 4 webpages at the time of writing). But what about larger sites where we don't know how many pages might be crawled? The solution of course, is to make better use of `#crawl_site`'s block.
 
-The following code snippet uses the block to process each web document as it gets crawled, releasing any reference to it before crawling the next. This is much more memory efficient. 
+The following code snippet uses the block to process each web document as it gets crawled, releasing any reference to it before crawling the next. This is much more memory efficient. Just remember that the crawl waits for the block to complete before continuing onto the next page of the site; which will affect your overall crawl time.
 
 ```ruby
 crawler.crawl_site(url) do |doc|
