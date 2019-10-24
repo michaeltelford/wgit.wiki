@@ -28,3 +28,5 @@ end
 ```
 
 Remember that the block passed to `#crawl_site` is the only way to interact with each crawled web document. The return value is an Array of unique external Url's (to other sites) scraped while crawling the site; these are typically used by `Wgit::Indexer` to crawl other sites later on.
+
+If you're crawling a site in order to save it's HTML to disk, then take a look at [[How To Save A Website To Disk|How-To-Save-A-Website-To-Disk]] for an already built example.
