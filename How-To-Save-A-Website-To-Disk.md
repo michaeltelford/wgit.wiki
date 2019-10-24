@@ -1,4 +1,6 @@
-The below script crawls a single website saving its HTML pages to disk. This is the actual script (as of 24/10/19) that Wgit uses to save test fixtures with.
+The below script crawls a single website saving its HTML pages to disk. 
+
+This is (a slightly adapted version of) the actual script (as of 24/10/19) that Wgit uses to save test fixtures with.
 
 > https://github.com/michaeltelford/wgit/blob/master/test/mock/save_site.rb
 
@@ -11,7 +13,7 @@ The below script crawls a single website saving its HTML pages to disk. This is 
 # <path_to_script>/fixtures/blah.com/admin/about.html
 # Call this script like: `ruby save_site.rb http://blah.com` or use rake task.
 
-require_relative '../../lib/wgit'
+require 'wgit'
 require 'fileutils'
 
 raise 'ARGV[0] must be a URL' unless ARGV[0]
@@ -65,10 +67,10 @@ crawler.crawl_site(base_url) do |doc|
 end
 ```
 
-Save the file as `save_site.rb`.
+Save the file somewhere as `save_site.rb`.
 
 Run the script with:
 
     $ ruby save_site.rb http://blah.com
 
-The files will be saved somewhere in `${PWD}/fixtures/blah.com/`.
+The `*.html` files will be saved in `${PWD}/fixtures/blah.com/`. Each saved file path will be printed to `$STDOUT` during the crawl.
