@@ -14,12 +14,12 @@ require 'wgit/core_ext'
 
 Wgit::Document.define_extension(
   :images,                # The name of our new instance var available on each crawled Wgit::Document.
-  '//img/@src',           # The xpath to 'extract' the image URL's out of the domain's HTML as we crawl.
+  '//img/@src',           # The xpath to "extract" the image URL's out of the domain's HTML as we crawl.
   singleton: false,       # We want all images on the page, not just the first one found.
   text_content_only: true # We want the `src` attribute URL, not the underlying Nokogiri object.
 ) do |links, source|
-  # Map each URL String into an absolute Wgit::Url e.g. /mascot.png becomes
-  # https://vlang.io/mascot.png making it crawlable.
+  # Map each URL String into an absolute Wgit::Url e.g. /mascot.png becomes https://vlang.io/mascot.png
+  # making it crawlable. The result of this block gets set as #images.
   links.map! { |link| link.to_url.prefix_base(source) }
 end
 ```
@@ -29,5 +29,17 @@ Now every crawled `Wgit::Document` will respond to `#images` containing the imag
 Next, let's crawl the site we're interested in. Whether we crawl a single webpage or an entire site doesn't matter, the principle is the same; as is our extension defined above.
 
 ```ruby
+# Our process_image function could save the image or pass it to a queue etc.
+def process_image(image)
+  puts "Image #{image.url} is #{image.size} bytes"
+  # save_image(image.content) etc.
+end
 
+url     = 'https://vlang.io'.to_url
+crawler = Wgit::Crawler.new encode_html: false # Turn off encoding to keep the image bytes intact.
+
+crawler.crawl_site(url) do |doc|
+  next if doc.images.empty?
+  crawler.crawl(*doc.images) { |image| process_image(image) }
+end
 ```
