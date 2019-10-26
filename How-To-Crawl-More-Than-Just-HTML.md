@@ -29,7 +29,7 @@ Now every crawled `Wgit::Document` will respond to `#images` containing the imag
 Next, let's crawl the site we're interested in. Whether we crawl a single webpage or an entire site doesn't matter, the principle is the same; as is our extension defined above.
 
 ```ruby
-# Our process_image function could save the image or pass it to a queue etc.
+# Our process_image function could save the image (Wgit::Document) or pass it to a queue etc.
 def process_image(image)
   puts "Image #{image.url} is #{image.size} bytes"
   # save_image(image.content) etc.
