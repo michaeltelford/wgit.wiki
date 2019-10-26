@@ -9,8 +9,8 @@ url = Wgit::Url.new 'https://www.vlang.io/search.html?q=compiler#speed'
 
 doc = Wgit::Document.new url
 
-doc.url.class # => Wgit::Url
-doc.url.to_s  # => "https://www.vlang.io/search.html?q=compiler#speed"
+doc.url.class  # => Wgit::Url
+doc.url.to_s   # => "https://www.vlang.io/search.html?q=compiler#speed"
 ```
 
 Once you have a `Wgit::Url` object reference, you can use the following methods to assert the different portions of a URL:
@@ -57,3 +57,5 @@ url.to_s                         # => "https://www.example.com/contact"
 doc = Wgit::Document.new url
 '/about'.to_url.prefix_base(doc) # => "https://www.example.com/about"
 ```
+
+For more information on what's possible with the `Wgit::Url` class, see the [docs](https://rubydoc.info/gems/wgit/Wgit/Url).
