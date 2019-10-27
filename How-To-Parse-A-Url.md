@@ -1,4 +1,4 @@
-`Wgit::Url` builds on `URI` and (more so) `Addressable::URI` to allow for sophisticated URL parsing. This article demonstrates how you can use Wgit to parse URL's in your application.
+`Wgit::Url` is a subclass of `String` which builds on `URI` and (more so) `Addressable::URI` to allow for sophisticated URL parsing. This article demonstrates how you can use Wgit to parse URL's in your application.
 
 It all starts with a `Wgit::Url` object. You can initialize your own, or access a Document's URL via `Wgit::Document#url`. For example:
 
@@ -6,6 +6,7 @@ It all starts with a `Wgit::Url` object. You can initialize your own, or access 
 require 'wgit'
 
 url = Wgit::Url.new 'https://www.vlang.io/search.html?q=compiler#speed'
+url.is_a? String # => true
 
 doc = Wgit::Document.new url
 
@@ -27,10 +28,31 @@ url.to_endpoint  # => "/search.html"
 url.to_path      # => "search.html"
 url.to_extension # => "html"
 url.to_query     # => "q=compiler"
-url.to_anchor    # => "speed"
+url.to_fragment  # => "speed"
 ```
 
 **Note**: The above methods are all aliased and can be called without the `to_` prefix. This corresponds with many of the methods used by `URI` and `URI::Addressable` meaning you can generally use `Wgit::Url` as a drop in replacement.
+
+There are methods which can be used to remove portions of the URL:
+
+```ruby
+url.to_s             # => "https://www.vlang.io/search.html?q=compiler#speed"
+
+url.without_base     # => "search.html?q=compiler#speed"
+url.without_fragment # => "https://www.vlang.io/search.html?q=compiler"
+# etc...
+```
+
+All of the above methods return a new `Wgit::Url` instance meaning you can easily chain them together as needed:
+
+```ruby
+url.to_s                          # => "https://www.vlang.io/search.html?q=compiler#speed"
+
+url.without_base.without_fragment # => "search.html?q=compiler"
+# etc...
+```
+
+Also, since `Wgit::Url` is a subclass of `String`, you have access to methods such as `gsub` and `strip` etc.
 
 If you require access to the underlying URI objects, you can use the following methods:
 
@@ -51,7 +73,7 @@ url.class # => Wgit:Url
 url.relative?                                # => false
 url.relative?(domain: 'https://example.com') # => true (with relation to domain)
 
-url.concat('#top') # => "https://www.example.com/contact#top"
+url.concat('#top')               # => "https://www.example.com/contact#top"
 
 url.to_s                         # => "https://www.example.com/contact"
 doc = Wgit::Document.new url
