@@ -10,8 +10,8 @@ url.is_a? String # => true
 
 doc = Wgit::Document.new url
 
-doc.url.class # => Wgit::Url
-doc.url.to_s  # => "https://www.vlang.io/search.html?q=compiler#speed"
+doc.url        # => "https://www.vlang.io/search.html?q=compiler#speed"
+doc.url.class  # => Wgit::Url
 ```
 
 Once you have a `Wgit::Url` object reference, you can use the following methods to assert the different components of a URL:
@@ -33,7 +33,7 @@ url.to_fragment  # => "speed"
 
 **Note**: The above methods are all aliased and can be called without the `to_*` prefix. This corresponds with many of the methods used by `URI` and `URI::Addressable` meaning you can generally use `Wgit::Url` as a drop in replacement.
 
-There are methods which can be used to remove portions of the URL:
+There are methods which can be used to remove components of the URL:
 
 ```ruby
 url.to_s          # => "https://www.vlang.io/search.html?q=compiler#speed"
