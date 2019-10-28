@@ -1,4 +1,4 @@
-`Wgit::Url` is a subclass of `String` which builds on `URI` and (more so) `Addressable::URI` to allow for sophisticated URL parsing. This article demonstrates how you can use Wgit to parse URL's in your application.
+[`Wgit::Url`](https://rubydoc.info/gems/wgit/Wgit/Url) is a subclass of `String` which builds on `URI` and (more so) [`Addressable::URI`](https://www.rubydoc.info/gems/addressable) to allow for sophisticated URL parsing. This article demonstrates how you can use Wgit to parse URL's in your application.
 
 It all starts with a `Wgit::Url` object. You can initialize your own, or access a Document's URL via `Wgit::Document#url`. For example:
 
