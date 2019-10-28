@@ -43,7 +43,7 @@ url.omit_fragment # => "https://www.vlang.io/search.html?q=compiler"
 # etc...
 ```
 
-All of the above methods return a new `Wgit::Url` instance meaning you can easily chain them together as needed:
+All of the methods seen so far return a new `Wgit::Url` instance meaning you can easily chain them together as needed:
 
 ```ruby
 url.to_s                    # => "https://www.vlang.io/search.html?q=compiler#speed"
@@ -75,8 +75,8 @@ url.relative?(domain: 'https://example.com') # => true (with relation to domain)
 
 url.concat('#top')               # => "https://www.example.com/contact#top"
 
-url.to_s                         # => "https://www.example.com/contact"
 doc = Wgit::Document.new url
+doc.url                          # => "https://www.example.com/contact"
 '/about'.to_url.prefix_base(doc) # => "https://www.example.com/about"
 ```
 
