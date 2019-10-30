@@ -48,6 +48,6 @@ crawled # => ["https://vlang.io", "https://vlang.io/docs", "https://vlang.io/com
 
 Notice how the `url` (in this case - "https://vlang.io") always gets crawled regardless of its path because it's the starting point of the crawl.
 
-We can blacklist certain paths using `disallow_paths` instead if preferred.
+We can blacklist certain paths using `disallow_paths`, if preferred.
 
 If you're crawling a site in order to save its HTML to disk, then take a look at [[How To Save A Website To Disk|How-To-Save-A-Website-To-Disk]] for an already built example.
