@@ -3,7 +3,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Primary
 
 - Add support for ElasticSearch. This could be alongside or instead of MongoDB - TBD.
-- Have the ability to partially crawl a site e.g. https://www.honda.co.uk/motorcycles as the base url and crawl any links containing this as a prefix. For example, https://www.honda.co.uk/cars would not be crawled but https://www.honda.co.uk/motorcycles/africa-twin would be.
 - Create an executable based on the `./bin/console` shipped as `wgit`. The console should `eval` the file `~/.wgit` (if present) on startup to load fixtures etc.
 
 ## Secondary
