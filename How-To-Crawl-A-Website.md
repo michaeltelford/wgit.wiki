@@ -19,16 +19,35 @@ htmls = crawled.map(&:html)
 # Do something with the crawled page's HTML...
 ```
 
-The above is simple and effective but it has a potential problem. We store each crawled web document in an Array which is fine for a small site like vlang.io (made up of 4 webpages at the time of writing). But what about larger sites where we don't know how many pages might be crawled? The solution of course, is to make better use of `#crawl_site`'s block.
+When passing a `url` to `#crawl_site`, it's recommended that you give a URL which has the greatest chance of finding HTML links to other pages on the site e.g. an index page. By doing so, we ensure the best chance of a complete and thorough crawl.
+
+The above is simple and effective but it has a potential problem. We store each crawled web document in an Array which is fine for a small site like *vlang.io* (made up of 4 webpages at the time of writing). But what about larger sites where we don't know how many pages might be crawled? One solution of course, is to make better use of `#crawl_site`'s block.
 
 The following code snippet uses the block to process each web document as it gets crawled, releasing any reference to it before crawling the next. This is much more memory efficient. Just remember that the crawl waits for the block to complete before continuing onto the next page of the site; which will affect your overall crawl time.
 
 ```ruby
 crawler.crawl_site(url) do |doc|
-    # Use `doc.html` here or `process_job(doc)` etc.
+  # Use `doc.html` here or `queue_job(doc)` etc.
 end
 ```
 
 Remember that the block passed to `#crawl_site` is the only way to interact with each crawled web document. The return value is an Array of unique external Url's (to other sites) scraped while crawling the site; these are typically used by `Wgit::Indexer` to crawl other sites later on.
 
-If you're crawling a site in order to save it's HTML to disk, then take a look at [[How To Save A Website To Disk|How-To-Save-A-Website-To-Disk]] for an already built example.
+Another solution to a more efficient crawl is to only partially crawl a site.
+
+To do so, we pass additional *path* parameters to `#crawl_site`. We can blacklist or whitelist URL paths as necessary. For example, we can whitelist certain paths using `allow_paths`:
+
+```ruby
+crawled = []
+crawler.crawl_site(url, allow_paths: ['docs', 'compare']) do |doc|
+  crawled << doc.url
+end
+
+crawled # => ["https://vlang.io", "https://vlang.io/docs", "https://vlang.io/compare"]
+```
+
+Notice how the `url` (in this case - "https://vlang.io") always gets crawled regardless of its path because it's the starting point of the crawl.
+
+We can blacklist certain paths using `disallow_paths` instead if preferred.
+
+If you're crawling a site in order to save its HTML to disk, then take a look at [[How To Save A Website To Disk|How-To-Save-A-Website-To-Disk]] for an already built example.
