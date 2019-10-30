@@ -73,7 +73,7 @@ url.class # => Wgit:Url
 url.relative?                                # => false
 url.relative?(domain: 'https://example.com') # => true (with relation to domain)
 
-url.concat('#top')               # => "https://www.example.com/contact#top"
+url + 'us' + '#top'              # => "https://www.example.com/contact/us#top" of type Wgit::Url
 
 doc = Wgit::Document.new url
 doc.url                          # => "https://www.example.com/contact"
