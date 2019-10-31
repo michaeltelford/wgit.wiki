@@ -1,0 +1,51 @@
+The [`Wgit::Indexer`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) class provides a means to *index* the web. Indexing means crawling one or more web documents and inserting their contents into a Database.
+
+What gets inserted depends on the `Wgit::Model` module; but as a rule of thumb, all `Wgit::Document` instance variables will be inserted as key-value pairs. Because of this, your [defined extensions](https://github.com/michaeltelford/wgit#Extending-The-API) (which define instance variables on the `Wgit::Document`) will also be inserted into the Database when indexed.
+
+This article demonstrates the above process with a practical example which acts as a reference for your own indexing.
+
+You can index a page, site or the entire World Wide Web using a different method for each. These methods are:
+
+| Indexer Method | Effect |
+| --- | --- |
+| `Wgit::Indexer#index_page` | Crawls and stores a single HTML page. |
+| `Wgit::Indexer#index_site` | Crawls and stores an entire site's HTML pages. |
+| `Wgit::Indexer#index_www` | Crawls one site at a time, storing its external URL's to be crawled in later iterations. This goes on until no more external URL's are left to be crawled (which will likely never happen), the Database runs out of space or you manually kill the crawl. |
+
+The `Wgit` module provides convenience methods for calling these Indexer methods underneath, without having to initialise your own `Wgit::Database` and `Wgit::Indexer` instances. We will use these convenience methods in our example below.
+
+Let's index a website storing its content into the Database to be searched. We're interested in indexing the `<code>` snippets along with the main text of the webpage.
+
+```ruby
+require 'wgit'
+
+# Let's start by defining an extension to extract and store the <code> content.
+Wgit::Document.define_extension(
+  :code, '//code', singleton: false, text_content_only: true
+)
+
+# It's a single method call to index a page, site or even the WWW.
+# Omit the `connection_string:` param to default to ENV['WGIT_CONNECTION_STRING'].
+Wgit.index_site 'https://vlang.io/', connection_string: '<goes here Joe>'
+```
+
+This will index the site vlang.io storing each HTML document into the Database. The stored documents will each contain our defined `code` field; consisting of an array of strings representing the code snippets extracted from that page.
+
+In order to be able to search the `code` snippets, we need to add the field to our *text search index* (described in [Configuring MongoDB](https://github.com/michaeltelford/wgit#configuring-mongodb). Once this is done we can search the Database using another `Wgit` module convenience method:
+
+```ruby
+# The search results containing 'wgit' will be printed to STDOUT in a search engine like format.
+Wgit.indexed_search 'wgit', connection_string: '<goes here Joe>'
+```
+
+If you would like to access the actual `Wgit::Document` search results then use `Wgit::Database`:
+
+```ruby
+db = Wgit::Database.new connection_string: '<goes here Joe>'
+results = db.search 'wgit'
+top_result = results.first
+
+top_result.class # => Wgit::Document
+top_result.score # => 41.23 - The query match score set by the DB.
+top_result.code  # => ["require 'wgit'", "Wgit::VERSION", ...] etc.
+```
