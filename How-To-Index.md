@@ -26,22 +26,22 @@ Wgit::Document.define_extension(
 
 # It's a single method call to index a page, site or even the WWW.
 # Omit the `connection_string:` param to default to ENV['WGIT_CONNECTION_STRING'].
-Wgit.index_site 'https://vlang.io/', connection_string: '<goes here Joe>'
+Wgit.index_site 'https://vlang.io/', connection_string: '<goes here>'
 ```
 
-This will index the site vlang.io storing each HTML document into the Database. The stored documents will each contain our defined `code` field; consisting of an array of strings representing the code snippets extracted from that page.
+This will index the site vlang.io storing each crawled HTML document into the Database. The stored documents will each contain our defined `code` field; consisting of an array of strings representing the code snippets extracted from that page.
 
 In order to be able to search the `code` snippets, we need to add the field to our *text search index* (described in [Configuring MongoDB](https://github.com/michaeltelford/wgit#configuring-mongodb). Once this is done we can search the Database using another `Wgit` module convenience method:
 
 ```ruby
 # The search results containing 'vlang' will be printed to STDOUT in a search engine like format.
-Wgit.indexed_search 'vlang', connection_string: '<goes here Joe>'
+Wgit.indexed_search 'vlang', connection_string: '<goes here>'
 ```
 
 If you would like to access the actual `Wgit::Document` search results then use `Wgit::Database`:
 
 ```ruby
-db = Wgit::Database.new connection_string: '<goes here Joe>'
+db = Wgit::Database.new connection_string: '<goes here>'
 results = db.search 'vlang'
 top_result = results.first
 
@@ -50,13 +50,14 @@ top_result.score # => 1.638 - The query match score set by the DB.
 top_result.code  # => ["ui", "v -os windows .", ...] etc.
 ```
 
-Since our *text search index* contains multiple fields which might match our query, we can filter by Documents which match our query specifically in their `code` array:
+Since our *text search index* contains multiple fields which potentially match our query, we can filter by Documents whose `code` content match our query specifically:
 
 ```ruby
 results.select! do |doc|
   doc.code.any? { |c| c.include? 'v install' }  
 end
 
+results.size       # => 1
 results.first.code # => [
 #  "ui",
 #  "v -os windows .",
@@ -67,3 +68,7 @@ results.first.code # => [
 #  "go foo()"
 # ]
 ```
+
+In the above examples, we've defined an extension (for content we're interested in), crawled the HTML of an entire website, inserted the data into a Database before serialising that data into plain ruby objects via a search; all within ~10 lines of code.
+
+Powerful stuff!
