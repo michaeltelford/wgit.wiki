@@ -34,18 +34,36 @@ This will index the site vlang.io storing each HTML document into the Database. 
 In order to be able to search the `code` snippets, we need to add the field to our *text search index* (described in [Configuring MongoDB](https://github.com/michaeltelford/wgit#configuring-mongodb). Once this is done we can search the Database using another `Wgit` module convenience method:
 
 ```ruby
-# The search results containing 'wgit' will be printed to STDOUT in a search engine like format.
-Wgit.indexed_search 'wgit', connection_string: '<goes here Joe>'
+# The search results containing 'vlang' will be printed to STDOUT in a search engine like format.
+Wgit.indexed_search 'vlang', connection_string: '<goes here Joe>'
 ```
 
 If you would like to access the actual `Wgit::Document` search results then use `Wgit::Database`:
 
 ```ruby
 db = Wgit::Database.new connection_string: '<goes here Joe>'
-results = db.search 'wgit'
+results = db.search 'vlang'
 top_result = results.first
 
 top_result.class # => Wgit::Document
-top_result.score # => 41.23 - The query match score set by the DB.
-top_result.code  # => ["require 'wgit'", "Wgit::VERSION", ...] etc.
+top_result.score # => 1.638 - The query match score set by the DB.
+top_result.code  # => ["ui", "v -os windows .", ...] etc.
+```
+
+Since our *text search index* contains multiple fields which might match our query, we can filter by Documents which match our query specifically in their `code` array:
+
+```ruby
+results.select! do |doc|
+  doc.code.any? { |c| c.include? 'v install' }  
+end
+
+results.first.code # => [
+#  "ui",
+#  "v -os windows .",
+#  "v -os linux .",
+#  "v .",
+#  "v install sqlite", # Here's our match.
+#  "foo()",
+#  "go foo()"
+# ]
 ```
