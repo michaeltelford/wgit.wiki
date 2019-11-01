@@ -1,4 +1,4 @@
-This simple code snippet shows how `Wgit::Crawler#last_response` can be used to access the most recent HTTP [`Wgit::Response`](https://rubydoc.info/gems/typhoeus/Typhoeus/Response) as well as the underlying HTTP adapter response object.
+This simple code snippet shows how `Wgit::Crawler#last_response` can be used to access the most recent HTTP [`Wgit::Response`](https://rubydoc.info/gems/wgit/Wgit/Response) as well as the underlying HTTP adapter response object.
 
 ```ruby
 require 'wgit'
