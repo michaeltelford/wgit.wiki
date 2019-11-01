@@ -1,4 +1,4 @@
-This simple code snippet shows how `Wgit::Crawler#last_response` can be used to access the underlying HTTP response.
+This simple code snippet shows how `Wgit::Crawler#last_response` can be used to access the most recent HTTP [`Wgit::Response`](https://rubydoc.info/gems/typhoeus/Typhoeus/Response) as well as the underlying HTTP adapter response object.
 
 ```ruby
 require 'wgit'
@@ -9,23 +9,23 @@ crawler = Wgit::Crawler.new
 
 crawler.last_response # => nil
 
-doc       = crawler.crawl(url)
-http_resp = crawler.last_response
+doc  = crawler.crawl(url)
+resp = crawler.last_response
 
-doc.class       # => Wgit::Document
-http_resp.class # => Typhoeus::Response
+resp.class                  # => Wgit::Response
+resp.adapter_response.class # => Typhoeus::Response
 
-http_resp.code           # => 200
-http_resp.headers        # => { "Date" => "Thu, 24 Oct 2019 01:05:36 GMT", ... }
-http_resp.body           # => "<html>...</html>"
-http_resp.total_time     # => 0.34611
-http_resp.redirect_count # => 0
-http_resp.redirections   # => []
+resp.status         # => 200
+resp.headers        # => { date: "Thu, 24 Oct 2019 01:05:36 GMT", ... }
+resp.body           # => "<html>...</html>"
+resp.total_time     # => 0.34611
+resp.redirect_count # => 1
+resp.redirections   # => { "http://vlang.io" => "https://vlang.io" }
 
 # etc.
 ```
 
-Since the `last_response` is a [Typhoeus::Response](https://rubydoc.info/github/typhoeus/typhoeus/Typhoeus/Response) object, we have the full capability of that class.
+Since the `crawler.last_response.adapter_response` is a [Typhoeus::Response](https://rubydoc.info/github/typhoeus/typhoeus/Typhoeus/Response) object, we have the full capability of that class should we need it. However, in most cases the `Wgit::Response` object is more than enough.
 
 But what if we're crawling an entire site, not just a single page?
 
@@ -35,7 +35,7 @@ For example:
 
 ```ruby
 crawler.crawl_site(url) do
-  http_resp = crawler.last_response
-  # `all_resps << http_resp` or `handle_resp(http_resp)` etc.
+  resp = crawler.last_response
+  # `all_resps << resp` or `handle_resp(resp)` etc.
 end
 ```
