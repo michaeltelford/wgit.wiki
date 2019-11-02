@@ -1,4 +1,5 @@
 - Ensure a clean branch of `master` and create a `release` branch.
+- Run `bundle exec rubocop -a` if necessary, manually verifying the changes.
 - Update standalone files (if necessary): `README.md`, `wgit.gemspec` etc.
 - Increment the version number (in `version.rb`) and update the `CHANGELOG.md`.
 - Run `bundle install` to update deps.
