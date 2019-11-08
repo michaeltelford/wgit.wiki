@@ -41,7 +41,7 @@ Wgit.indexed_search 'vlang', connection_string: '<goes here>'
 If you would like to access the actual `Wgit::Document` search results then use `Wgit::Database`:
 
 ```ruby
-db = Wgit::Database.new connection_string: '<goes here>'
+db = Wgit::Database.new '<connection_string_goes_here>'
 results = db.search 'vlang'
 top_result = results.first
 
