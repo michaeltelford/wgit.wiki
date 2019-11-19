@@ -64,12 +64,12 @@ results.first.code # => [
 #  "v -os windows .",
 #  "v -os linux .",
 #  "v .",
-#  "v install sqlite", # Here's our match.
+#  "v install sqlite", ### Here's our match! ###
 #  "foo()",
 #  "go foo()"
 # ]
 ```
 
-In the above examples, we've defined an extension (for content we're interested in), crawled the HTML of an entire website, inserted the data into a Database before serialising that data into plain ruby objects via a search; all within ~10 lines of code.
+In the above examples, we've defined an extension, crawled an entire website, inserted its content into a Database and serialised that data into plain ruby objects via a search; all within ~10 lines of code.
 
 Powerful stuff!
