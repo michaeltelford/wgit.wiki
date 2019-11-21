@@ -1,11 +1,12 @@
 - Ensure a clean branch of `master` and create a `release` branch.
-- Run `bundle exec rubocop -a` if necessary, manually verifying the changes.
+- Run `toys rubocop -a` if necessary, manually verifying the changes.
 - Update standalone files (if necessary): `README.md`, `wgit.gemspec` etc.
 - Increment the version number (in `version.rb`) and update the `CHANGELOG.md`.
-- Run `bundle install` to update deps.
-- Run `bundle exec rake compile` and ensure acceptable warnings.
-- Run `bundle exec rake test` and ensure all tests are passing.
-- Run `bundle exec rake install` to build and install the gem locally, then test it manually from outside this repo.
-- Run `bundle exec yardoc` to update documentation - should be 100% coverage.
-- Commit changes and merge branch into `master`. Delete the `release` branch.
-- Run `bundle exec rake RELEASE[origin]` to tag, build and push everything to github.com and rubygems.org.
+- Run `bundle` to update the dependencies.
+- Run `toys compile` and ensure acceptable warnings.
+- Run `toys smoke` and ensure all tests are passing (optional).
+- Run and ensure `toys ci` is passing (either manually or on Travis).
+- Commit changes and run `toys install` to build and install the gem locally, then **manually test** it from outside the Wgit repo.
+- Merge the `release` branch into `master` and then delete it. Push the commits to `origin`.
+- Run `toys release` to tag, build and push everything to Github and Rubygems.
+- Clean up any obsolete branches (both local and remote).
