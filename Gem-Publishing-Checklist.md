@@ -1,11 +1,11 @@
-- Ensure a clean branch of `master` and create a `release` branch **-OR-** `git rebase -i master` into your existing development branch. Either way, no conflicts should exist. You should be happy with your commit history.
+- Ensure a clean branch of `master` and create a `release` branch **-OR-** `git rebase -i master` into your existing development branch. Either way, no conflicts should exist and you should be happy with your commit history.
 - Run `toys rubocop -a` if necessary, manually verifying the changes.
 - Update standalone files (if necessary): `README.md`, `wgit.gemspec` etc.
 - Increment the version number (in `version.rb`) and update the `CHANGELOG.md`.
 - Run `bundle` to update the dependencies.
 - Run `toys compile` and ensure acceptable warnings.
 - Run `toys smoke` and ensure all tests are passing (optional).
-- Run and ensure `toys ci` is passing (either manually or on Travis).
+- Run and ensure `toys ci` is passing (either manually or via the CI).
 - Commit changes and run `toys install` to build and install the gem locally, then **manually test** it from outside the Wgit repo.
 - Merge the `release` branch into `master`. Push the commits to `origin master`.
 - Wait for and ensure the CI build passes.
