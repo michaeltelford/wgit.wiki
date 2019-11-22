@@ -7,7 +7,7 @@
 - Run `toys smoke` and ensure all tests are passing (optional).
 - Run and ensure `toys ci` is passing (either manually or via the CI).
 - Commit changes and run `toys install` to build and install the gem locally, then **manually test** it from outside the Wgit repo.
-- Merge the `release` branch into `master`. Push the commits to `origin master`.
+- Merge your development branch into `master`. Push the commits to `origin master`.
 - Wait for and ensure the CI build passes.
 - Run `toys release` to tag, build and push everything to Github and Rubygems.
 - Clean up any obsolete branches (both local and remote).
