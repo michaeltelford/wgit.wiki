@@ -3,7 +3,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Primary
 
 - Add support for ElasticSearch. This could be alongside or instead of MongoDB - TBD.
-- Create an executable based on the `./bin/console` shipped as `wgit`. The console should `eval` the file `~/.wgit` (if present) on startup to load fixtures etc.
+- Create an executable based on the `./bin/console` shipped as `wgit`. The console should `eval` the file `.wgit.rb` (if present in local dir or home dir) on startup to load fixtures etc.
 
 ## Secondary
 
@@ -14,7 +14,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Refactoring
 
-- Plan to open up the `required_ruby_version` range, say from 2.5 upwards e.g. `~> 2.5`. Will need CI testing for the different versions of Ruby as we move onto support newer versions.
-- Possibly use `refine` instead of core_ext?
+- Use `refine` instead of core_ext.
 - Think about potentially using `Database#mutate`'s `update_many` func.
 - Configure `TravisCI` to use `docker` for MongoDB (instead of Atlas). This will remove Atlas' resource restraints.
+- Setup CI testing for the different supported versions of Ruby, currently only `2.5` is tested.
