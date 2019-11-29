@@ -25,7 +25,7 @@ When passing a `url` to `#crawl_site`, it's recommended that you use a URL which
 
 The above is simple and effective but it has a potential problem. We store each crawled web document in an Array which is fine for a small site like *vlang.io* (made up of 4 webpages at the time of writing). But what about larger sites where we don't know how many pages might be crawled? One solution of course, is to make better use of `#crawl_site`'s block.
 
-The following code snippet uses the block to process each web document as it gets crawled, releasing any reference to it before crawling the next. This is much more memory efficient. Just remember, the crawl waits for the block to complete before continuing onto the next page of the site; which will affect your overall crawl time. Basically, it's a trade off. Keep your block processing code fast or pass it off to a queue etc.
+The following code snippet uses the block to process each web document as it gets crawled, releasing any reference to it before crawling the next. This is much more memory efficient. Just remember, the crawl waits for the block to complete before continuing onto the next page of the site; which will affect your overall crawl time. Basically, it's a trade off. Keep your block processing code short or pass it off to a queue etc.
 
 ```ruby
 crawler.crawl_site(url) do |doc|
@@ -48,9 +48,7 @@ end
 crawled # => ["https://vlang.io", "https://vlang.io/docs", "https://vlang.io/compare"]
 ```
 
-Notice how the `url` (in this case - "https://vlang.io") always gets crawled regardless of its path because it's the starting point of the crawl.
-
-We can blacklist certain paths using `disallow_paths`, if preferred.
+Notice how the `url` (in this case - "https://vlang.io") always gets crawled regardless of its path because it's the starting point of the crawl. We can blacklist certain paths using `disallow_paths`, if preferred.
 
 `Wgit::Crawler#crawl_site` won't crawl the same URL twice unless a redirect is involved. For example, let's say `/location` gets crawled, then `/redirect`, which redirects back to `/location`. In this case `/location` will be crawled twice because only the original URL (in this case `/redirect`) gets checked. The exception to this rule is external redirects (to another domain), which are not allowed and will not be followed by `#crawl_site`.
 
