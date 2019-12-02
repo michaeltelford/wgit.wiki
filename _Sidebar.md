@@ -7,3 +7,5 @@
 - [[How To Use Last Response|How-To-Use-Last-Response]]
 - [[How To Parse A Url|How-To-Parse-A-Url]]
 - [[How To Index|How To Index]]
+- [[How To Handle Redirects|How To Handle Redirects]]
+- [[How To Access The Logs|How To Access The Logs]]
