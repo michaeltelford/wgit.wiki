@@ -27,7 +27,7 @@ average_crawl_time = total_crawl_time / stats.length
 # etc...
 ```
 
-Because each crawled `doc` is a `Wgit::Document` instance, we have the full power of that class available to us e.g. we could derive information about:
+Because each crawled `doc` is a [`Wgit::Document`](https://www.rubydoc.info/gems/wgit/Wgit/Document) instance, we have the full power of that class available to us e.g. we could derive information about:
 
 - The fastest/slowest loading pages
 - The smallest/largest pages (based on their HTML sizes)
