@@ -1,4 +1,4 @@
-When we use [`Wgit::Crawler#crawl_site`](https://www.rubydoc.info/gems/wgit/Wgit/Crawler#crawl_site-instance_method), we crawl all of the *linked-to* HTML pages on that domain. This is achieved under the hood by crawling each webpage and recording its internal links (to HTML pages); which are crawled in later iterations. This continues until all HTML links on the domain have been found and crawled.
+When we use [`Wgit::Crawler#crawl_site`](https://www.rubydoc.info/gems/wgit/Wgit/Crawler#crawl_site-instance_method), we crawl all of the *linked-to* HTML pages on that host. This is achieved under the hood by crawling each webpage and recording its internal links (to HTML pages); which are crawled in later iterations. This continues until all HTML links on the host have been found and crawled.
 
 The block passed to `#crawl_site` will yield each crawled [`Wgit::Document`](https://www.rubydoc.info/gems/wgit/Wgit/Document) instance in turn, offering the full capability of that class.
 
@@ -50,12 +50,12 @@ crawled # => ["https://vlang.io", "https://vlang.io/docs", "https://vlang.io/com
 
 Notice how the `url` (in this case - "https://vlang.io") always gets crawled regardless of its path because it's the starting point of the crawl. We can blacklist certain paths using `disallow_paths`, if preferred.
 
-`Wgit::Crawler#crawl_site` won't crawl the same URL twice unless a redirect is involved. For example, let's say `/location` gets crawled, then `/redirect`, which redirects back to `/location`. In this case `/location` will be crawled twice because only the original URL (in this case `/redirect`) gets checked. The exception to this rule is external redirects (to another domain), which are not allowed and will not be followed by `#crawl_site`.
+`Wgit::Crawler#crawl_site` won't crawl the same URL twice unless a redirect is involved. For example, let's say `/location` gets crawled, then `/redirect`, which redirects back to `/location`. In this case `/location` will be crawled twice because only the original URL (in this case `/redirect`) gets checked. The exception to this rule is external redirects (to a different host), which are not allowed and will not be followed by `#crawl_site`.
 
-If you want to record the unique URLs on a domain then you can do the following:
+If you want to record the unique URLs on a host, then you can do the following:
 
 ```ruby
-# Let's record all the unique pages on a domain to determine the size of the site.
+# Let's record all the unique pages on a host to determine the size of the site.
 crawled = Set.new # Sets are guaranteed to be unique.
 crawler.crawl_site(url) { |doc| crawled << doc.url }
 
