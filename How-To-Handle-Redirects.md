@@ -46,3 +46,30 @@ The logs show the redirect happening under the hood:
 [wgit] [http] Request:  https://twitter.com/
 [wgit] [http] Response: 200 (386372 bytes in 0.831 seconds)
 ```
+
+So what other Symbols can we pass to `follow_redirects:` and how do they affect the redirect logic?
+
+The answer to that lies in the [`Wgit::Url#relative?`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit%2FUrl:relative%3F) method and its `opts:` named parameter values. See its docs for the exact details.
+
+At the time of writing, the following `follow_redirects:` Symbol values can be passed:
+
+    $ [:base, :host, :domain, :brand]
+
+The Symbol value is used to call that method on the redirected to `Wgit::Url`. The value of which is compared to the original URL (having called the same method). For example:
+
+```ruby
+# Below demonstrates a simplified version of the Crawler redirect logic.
+url          = Wgit::Url.new 'http://twitter.com'
+url_redirect = Wgit::Url.new 'https://twitter.com'
+
+a = url.host
+# => "twitter.com"
+
+b = url_redirect.host
+# => "twitter.com"
+
+a == b
+# => true (allowing the redirect to take place)
+```
+
+It should be noted that `Wgit::Crawler#crawl_site` does not accept the `follow_redirects:` named parameter; because `#crawl_site` uses `:host` under the hood when crawling pages on a given host. Otherwise, you might end up crawling pages outside of the site host you originally specified.
