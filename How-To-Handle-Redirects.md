@@ -51,7 +51,7 @@ So what other Symbols can we pass to `follow_redirects:` and how do they affect 
 
 The answer lies in the [`Wgit::Url#relative?`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit%2FUrl:relative%3F) method and its `opts:` named parameter values. See its docs for the most up to date options.
 
-At the time of writing, these `follow_redirects:` Symbol values can be used:
+At the time of writing, any one of these `follow_redirects:` Symbol values can be used:
 
     $ [:base, :host, :domain, :brand]
 
@@ -77,10 +77,11 @@ Below is an example of what values the different methods produce:
 ```ruby
 url = Wgit::Url.new 'http://www.example.com/public'
 
+# The below values would be used when comparing the original and redirected to URLs.
 url.base   # => "http://www.example.com"
 url.host   # => "www.example.com"
 url.domain # => "example.com"
 url.brand  # => "example"
 ```
 
-It should be noted that `Wgit::Crawler#crawl_site` does not accept the `follow_redirects:` named parameter; because `#crawl_site` uses `:host` under the hood when crawling pages on a given host. Otherwise, you might end up crawling pages outside of the site/host you originally specified.
+It should be noted that `Wgit::Crawler#crawl_site` does not accept the `follow_redirects:` named parameter; because `#crawl(url, follow_redirects: :host)` is used under the hood when crawling pages on a given host. Otherwise, you might end up crawling pages outside of the site/host you originally specified.
