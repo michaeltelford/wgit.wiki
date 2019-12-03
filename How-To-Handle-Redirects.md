@@ -77,7 +77,8 @@ Below is an example of what values the different methods produce:
 ```ruby
 url = Wgit::Url.new 'http://www.example.com/public'
 
-# The below values would be used when comparing the original and redirected to URLs.
+# The below values would be used when comparing the original and redirected
+# to URLs, depending on which Symbol you pass.
 url.base   # => "http://www.example.com"
 url.host   # => "www.example.com"
 url.domain # => "example.com"
