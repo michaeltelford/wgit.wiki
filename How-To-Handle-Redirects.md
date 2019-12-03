@@ -29,7 +29,7 @@ From the logs of the crawl (having set `Wgit.logger.level = Logger::DEBUG` befor
 The above examples show how to disallow and allow all redirects, regardless of their destination. But what if we want to limit where we redirect to? The solution is to pass a `Symbol` to `follow_redirects:`. Sticking with the above example, let's say we only want to allow redirects within the same host:
 
 ```ruby
-url = Wgit::Url.new 'http://twitter.com' # Redirects to HTTPS which is on the same host.
+url = Wgit::Url.new 'http://twitter.com' # Redirects to HTTPS at the same host.
 
 crawler.crawl url, follow_redirects: :host # Notice the :host value.
 # => Wgit::Document (because the crawl succeeded)
@@ -49,9 +49,9 @@ The logs show the redirect happening under the hood:
 
 So what other Symbols can we pass to `follow_redirects:` and how do they affect the redirect logic?
 
-The answer to that lies in the [`Wgit::Url#relative?`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit%2FUrl:relative%3F) method and its `opts:` named parameter values. See its docs for the exact details.
+The answer lies in the [`Wgit::Url#relative?`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit%2FUrl:relative%3F) method and its `opts:` named parameter values. See its docs for the most up to date options.
 
-At the time of writing, the following `follow_redirects:` Symbol values can be passed:
+At the time of writing, these `follow_redirects:` Symbol values can be used:
 
     $ [:base, :host, :domain, :brand]
 
@@ -72,4 +72,15 @@ a == b
 # => true (allowing the redirect to take place)
 ```
 
-It should be noted that `Wgit::Crawler#crawl_site` does not accept the `follow_redirects:` named parameter; because `#crawl_site` uses `:host` under the hood when crawling pages on a given host. Otherwise, you might end up crawling pages outside of the site host you originally specified.
+Below is an example of what values the different methods produce:
+
+```ruby
+url = Wgit::Url.new 'http://www.example.com/public'
+
+url.base   # => "http://www.example.com"
+url.host   # => "www.example.com"
+url.domain # => "example.com"
+url.brand  # => "example"
+```
+
+It should be noted that `Wgit::Crawler#crawl_site` does not accept the `follow_redirects:` named parameter; because `#crawl_site` uses `:host` under the hood when crawling pages on a given host. Otherwise, you might end up crawling pages outside of the site/host you originally specified.
