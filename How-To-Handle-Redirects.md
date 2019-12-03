@@ -12,13 +12,37 @@ url = Wgit::Url.new 'http://twitter.com' # Redirects to HTTPS.
 
 # The `crawl` method is an alias for `crawl_urls`.
 crawler.crawl url, follow_redirects: false
-# => nil (because the crawled failed due to an illegal redirect)
+# => nil (because the crawled failed, due to an illegal redirect)
+
+crawler.last_response.status
+# => 301
 ```
 
-From the logs of the crawl (having set `Wgit.logger.level = 0` before hand):
+From the logs of the crawl (having set `Wgit.logger.level = Logger::DEBUG` before hand):
 
 ```text
 [wgit] [http] Request:  http://twitter.com
 [wgit] [http] Response: 301 (0 bytes in 0.33 seconds)
 [wgit] Wgit::Crawler#fetch('http://twitter.com') exception: Redirect not allowed: https://twitter.com/
+```
+
+The above examples show how to disallow and allow all redirects, regardless of their destination. But what if we want to limit where we redirect to? The solution is to pass a `Symbol` to `follow_redirects:`. Sticking with the above example, let's say we only want to allow redirects within the same host:
+
+```ruby
+url = Wgit::Url.new 'http://twitter.com' # Redirects to HTTPS which is on the same host.
+
+crawler.crawl url, follow_redirects: :host # Notice the :host value.
+# => Wgit::Document (because the crawl succeeded)
+
+crawler.last_response.status
+# => 200
+```
+
+The logs show the redirect happening under the hood:
+
+```text
+[wgit] [http] Request:  http://twitter.com
+[wgit] [http] Response: 301 (0 bytes in 0.255 seconds)
+[wgit] [http] Request:  https://twitter.com/
+[wgit] [http] Response: 200 (386372 bytes in 0.831 seconds)
 ```
