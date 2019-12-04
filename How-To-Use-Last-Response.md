@@ -15,6 +15,8 @@ resp = crawler.last_response
 resp.class                  # => Wgit::Response
 resp.adapter_response.class # => Typhoeus::Response
 
+resp.adapter_response.request.class # => Typhoeus::Request
+
 resp.status         # => 200
 resp.headers        # => { date: "Thu, 24 Oct 2019 01:05:36 GMT", ... }
 resp.body           # => "<html>...</html>"
