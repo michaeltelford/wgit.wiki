@@ -41,6 +41,7 @@ To do so, we pass additional *path* parameters to `#crawl_site`. We can blacklis
 
 ```ruby
 crawled = []
+
 crawler.crawl_site(url, allow_paths: ['docs', 'compare']) do |doc|
   crawled << doc.url
 end
@@ -50,6 +51,18 @@ crawled # => ["https://vlang.io", "https://vlang.io/docs", "https://vlang.io/com
 
 Notice how the `url` (in this case - "https://vlang.io") always gets crawled regardless of its path because it's the starting point of the crawl. We can blacklist certain paths using `disallow_paths`, if preferred.
 
+A larger, more realistic example of partially crawling a website could be... Crawling this wiki! But we definitely don't want to crawl all of the github.com site along with it (or we'll be here a while). The following code snippet will do it:
+
+```ruby
+wiki    = 'https://github.com/michaeltelford/wgit/wiki'.to_url
+crawled = []
+
+crawler.crawl_site(wiki, allow_paths: '/michaeltelford/wgit/wiki') { |doc| crawled << doc.url }
+
+crawled.all? { |s| s.start_with?(wiki) }
+# => true (only the wiki pages got crawled)
+```
+
 `Wgit::Crawler#crawl_site` won't crawl the same URL twice unless a redirect is involved. For example, let's say `/location` gets crawled, then `/redirect`, which redirects back to `/location`. In this case `/location` will be crawled twice because only the original URL (in this case `/redirect`) gets checked. The exception to this rule is external redirects (to a different host), which are not allowed and will not be followed by `#crawl_site`.
 
 If you want to record the unique URLs on a host, then you can do the following:
@@ -57,6 +70,7 @@ If you want to record the unique URLs on a host, then you can do the following:
 ```ruby
 # Let's record all the unique pages on a host to determine the size of the site.
 crawled = Set.new # Sets are guaranteed to be unique.
+
 crawler.crawl_site(url) { |doc| crawled << doc.url }
 
 size = crawled.size < 50 ? 'small' : 'large'
