@@ -57,7 +57,9 @@ A larger, more realistic example of partially crawling a website could be... Cra
 wiki    = 'https://github.com/michaeltelford/wgit/wiki'.to_url
 crawled = []
 
-crawler.crawl_site(wiki, allow_paths: '/michaeltelford/wgit/wiki') { |doc| crawled << doc.url }
+wiki.to_path # => "michaeltelford/wgit/wiki"
+
+crawler.crawl_site(wiki, allow_paths: wiki.to_path) { |doc| crawled << doc.url }
 
 crawled.all? { |s| s.start_with?(wiki) }
 # => true (only the wiki pages got crawled)
