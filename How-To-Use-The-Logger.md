@@ -1,4 +1,4 @@
-This article details how to access and set the Wgit `Logger` instance and discusses what gets logged.
+This article details how to access and set Wgit’s `Logger` instance and discusses what gets logged.
 
 Wgit provides methods to manipulate the Logger it uses:
 
@@ -11,8 +11,8 @@ Wgit.logger = Logger.new(file) # Override the logger with your own.
 Wgit.use_default_logger # => Set and use the default logger again.
 Wgit.logger.level # => 1 (aka Logger::INFO)
 
-# Override details of the default Logger as necessary.
+# Override the specifics of the Logger as necessary.
 Wgit.logger.level = Logger::DEBUG
 ```
 
-Change the logger level to control how much log output is generated. For example, (at the time of writing) the default Wgit logger level is `INFO` which will display information during a `Wgit::Indexer` operation. If the level is changed to `DEBUG` then the `Wgit::Crawler` class will also log information on the HTTP request/response logic.
+Change the logger level to control how much log output is generated. For example, (at the time of writing) the default Wgit logger level is `INFO` which will display information during a `Wgit::Indexer` operation. If the level is changed to `DEBUG` then the `Wgit::Crawler` class will also log HTTP request/response information. 
