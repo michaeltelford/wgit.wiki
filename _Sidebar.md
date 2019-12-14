@@ -6,6 +6,6 @@
 - [[How To Index]]
 - [[How To Log Crawl Statistics]]
 - [[How To Use Last Response]]
-- [[How To Parse A Url]]
+- [[How To Parse A URL]]
 - [[How To Handle Redirects]]
-- [[How To Access The Logs]]
+- [[How To Use The Logger]]
