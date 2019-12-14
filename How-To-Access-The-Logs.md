@@ -15,4 +15,4 @@ Wgit.logger.level # => 1 (aka Logger::INFO)
 Wgit.logger.level = Logger::DEBUG
 ```
 
-Change the logger level to control how much log output is generated. For example, the default Wgit logger level is `INFO` which will display information during a `Wgit::Indexer` operation. If the level is changed to `DEBUG` then the `Wgit::Crawler` class will log information on the HTTP request/response logic.
+Change the logger level to control how much log output is generated. For example, the default Wgit logger level is `INFO` which will display information during a `Wgit::Indexer` operation. If the level is changed to `DEBUG` then the `Wgit::Crawler` class will also log information on the HTTP request/response logic.
