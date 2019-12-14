@@ -1,4 +1,4 @@
-This article details how to access and set Wgit’s `Logger` instance and discusses what gets logged.
+This article details how to access and set Wgit’s [`Logger`](https://ruby-doc.org/stdlib-2.6.5/libdoc/logger/rdoc/Logger.html) instance and discusses what gets logged.
 
 Wgit provides methods to manipulate the Logger it uses:
 
@@ -6,7 +6,7 @@ Wgit provides methods to manipulate the Logger it uses:
 require 'wgit'
 
 Wgit.logger # => #<Logger:0x000000000XXX ...> using STDOUT.
-Wgit.logger = Logger.new(file) # Override the logger with your own.
+Wgit.logger = Logger.new('wgit.log') # Override the logger with your own.
 
 Wgit.use_default_logger # => Set and use the default logger again.
 Wgit.logger.level # => 1 (aka Logger::INFO)
