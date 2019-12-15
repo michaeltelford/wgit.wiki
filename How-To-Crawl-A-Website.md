@@ -1,8 +1,8 @@
 When we use [`Wgit::Crawler#crawl_site`](https://www.rubydoc.info/gems/wgit/Wgit/Crawler#crawl_site-instance_method), we crawl all of the *linked-to* HTML pages on that host. This is achieved under the hood by crawling each webpage and recording its internal links (to HTML pages); which are crawled in later iterations. This continues until all HTML links on the host have been found and crawled.
 
-The block passed to `#crawl_site` will yield each crawled [`Wgit::Document`](https://www.rubydoc.info/gems/wgit/Wgit/Document) instance in turn, offering the full capability of that class.
+The block passed to `#crawl_site` will yield each crawled [`Wgit::Document`](https://www.rubydoc.info/gems/wgit/Wgit/Document) instance in turn, offering the full capability of that class. Any invalid links result in an `empty?` document.
 
-The following code snippet crawls a single website's HTML pages, storing them in an Array. Any invalid links result in an `empty?` document.
+The following code snippet crawls a single website's HTML pages, storing them in an Array:
 
 ```ruby
 require 'wgit'
