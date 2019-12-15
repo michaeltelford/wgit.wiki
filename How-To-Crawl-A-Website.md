@@ -2,7 +2,7 @@ When we use [`Wgit::Crawler#crawl_site`](https://www.rubydoc.info/gems/wgit/Wgit
 
 The block passed to `#crawl_site` will yield each crawled [`Wgit::Document`](https://www.rubydoc.info/gems/wgit/Wgit/Document) instance in turn, offering the full capability of that class.
 
-The following code snippet crawls a single website's HTML pages, storing them in an Array.
+The following code snippet crawls a single website's HTML pages, storing them in an Array. Any invalid links result in an `empty?` document.
 
 ```ruby
 require 'wgit'
@@ -12,7 +12,9 @@ crawler = Wgit::Crawler.new
 url     = 'https://vlang.io'.to_url # Returns a Wgit::Url instance.
 crawled = []
 
-crawler.crawl_site(url) { |doc| crawled << doc }
+crawler.crawl_site(url) do |doc|
+  crawled << doc unless doc.empty?
+end
 
 crawled.first.class # => Wgit::Document
 
