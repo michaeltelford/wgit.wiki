@@ -16,4 +16,3 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 - Use `refine` instead of core_ext.
 - Think about potentially using `Database#mutate`'s `update_many` func.
-- Setup CI testing for the different supported versions of Ruby, currently only `2.5` is tested.
