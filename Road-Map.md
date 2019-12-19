@@ -2,7 +2,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- Add support for ElasticSearch. This could be alongside or instead of MongoDB - TBD.
 - Create an executable based on the `./bin/console` shipped as `wgit`. The console should `eval` the file `.wgit.rb` (if present in local dir or home dir) on startup to load fixtures etc.
 
 ## Secondary
@@ -10,7 +9,9 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Think about how we handle invalid Url's/links found on crawled documents. Setup tests and implement logic for this scenario.
 - Check if `Document::TEXT_ELEMENTS` is expansive enough.
 - Add `Wgit::Database` methods: `#url(url)` and `#doc(doc#url)` methods which pull the matching record from the DB, `#delete(obj#url)`, `#upsert(obj#url)`.
+- Consider moving `database_helper.rb` methods to `Wgit::Database`, then remove the helper.
 - Add `Url#ip_address` to class and DB model.
+- Update `Wgit::Crawler#crawl_site` *_paths: params to support globs/regexes e.g. `disallow_paths: '/wiki/*/_History'`.
 
 ## Refactoring
 
