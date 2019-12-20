@@ -51,20 +51,22 @@ end
 crawled # => ["https://vlang.io", "https://vlang.io/docs", "https://vlang.io/compare"]
 ```
 
-Notice how the `url` (in this case - "https://vlang.io") always gets crawled regardless of its path because it's the starting point of the crawl. We can blacklist certain paths using `disallow_paths`, if preferred.
+Notice how the `url` (in this case - "https://vlang.io") always gets crawled regardless of its path because it's the starting point of the crawl. We can combine both `allow_paths` and `disallow_paths`, as necessary. The given paths are processed using [`File.fnmatch?`](https://rubydocs.org/d/ruby-2-6-1/classes/File.html#method-c-fnmatch-3F) meaning that the full glob syntax is supported e.g. `'wiki/*'`. It's important to note however, that the path should **not** start with a `/` or you'll get unexpected results; the exception is `/` on its own with no other characters, which refers to the index page of the site.
 
-A larger, more realistic example of partially crawling a website could be... Crawling this wiki! But we definitely don't want to crawl all of the github.com site along with it (or we'll be here a while). The following code snippet will do it:
+A larger, more realistic example of partially crawling a website is... Crawling this wiki! But we definitely don't want to crawl all of the github.com site along with it (or we'll be here a while). The following code snippet will do it:
 
 ```ruby
 wiki    = 'https://github.com/michaeltelford/wgit/wiki'.to_url
 crawled = []
 
-wiki.to_path # => "michaeltelford/wgit/wiki"
+allow    = 'michaeltelford/wgit/wiki/*' # Allow all of this wiki's pages.
+disallow = '*/_history'                 # Disallow archived wiki pages.
 
-crawler.crawl_site(wiki, allow_paths: wiki.to_path) { |doc| crawled << doc.url }
+crawler.crawl_site(wiki, allow_paths: allow, disallow_paths: disallow) do |doc|
+  crawled << doc.url
+end
 
-crawled.all? { |s| s.start_with?(wiki) }
-# => true (only the wiki pages got crawled)
+crawled.all? { |s| s.start_with?(wiki) } # => true (only pages on this wiki got crawled)
 ```
 
 `Wgit::Crawler#crawl_site` won't crawl the same URL twice unless a redirect is involved. For example, let's say `/location` gets crawled, then `/redirect`, which redirects back to `/location`. In this case `/location` will be crawled twice because only the original URL (in this case `/redirect`) gets checked. The exception to this rule is external redirects (to a different host), which are not allowed and will not be followed by `#crawl_site`.
