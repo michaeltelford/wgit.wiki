@@ -66,7 +66,8 @@ crawler.crawl_site(wiki, allow_paths: allow, disallow_paths: disallow) do |doc|
   crawled << doc.url
 end
 
-crawled.all? { |s| s.start_with?(wiki) } # => true (only pages on this wiki got crawled)
+crawled.all? { |s| s.start_with?(wiki) }
+# => true (only pages on this wiki got crawled)
 ```
 
 `Wgit::Crawler#crawl_site` won't crawl the same URL twice unless a redirect is involved. For example, let's say `/location` gets crawled, then `/redirect`, which redirects back to `/location`. In this case `/location` will be crawled twice because only the original URL (in this case `/redirect`) gets checked. The exception to this rule is external redirects (to a different host), which are not allowed and will not be followed by `#crawl_site`.
