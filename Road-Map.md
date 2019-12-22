@@ -6,7 +6,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Secondary
 
-- Think about how we handle invalid Url's/links found on crawled documents. Setup tests and implement logic for this scenario.
+- Think about how we handle invalid links found on crawled documents. Setup tests and implement logic for this scenario.
 - Add `Wgit::Database` methods: `#url(url)` and `#doc(doc#url)` methods which pull the matching record from the DB, `#delete(obj#url)`, `#upsert(obj#url)`.
 - Consider moving `database_helper.rb` methods to `Wgit::Database`, then remove the helper.
 - Add `Url#ip_address` to class and DB model.
