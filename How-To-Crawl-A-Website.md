@@ -59,15 +59,16 @@ A larger, more realistic example of partially crawling a website is... Crawling 
 wiki    = 'https://github.com/michaeltelford/wgit/wiki'.to_url
 crawled = []
 
-allow    = 'michaeltelford/wgit/wiki/*' # Allow all of this wiki's pages.
-disallow = '*/_history'                 # Disallow archived wiki pages.
+allow    = 'michaeltelford/wgit/wiki/*'          # Allow all of this wiki's pages.
+disallow = 'michaeltelford/wgit/wiki/*/_history' # But not archived wiki pages.
 
 crawler.crawl_site(wiki, allow_paths: allow, disallow_paths: disallow) do |doc|
   crawled << doc.url
 end
 
-crawled.all? { |s| s.start_with?(wiki) }
-# => true (only pages on this wiki got crawled)
+# Only the pages we specified got crawled.
+crawled.all? { |s| s.start_with?(wiki) }    # => true
+crawled.all? { |s| !s.end_with?(disallow) } # => true
 ```
 
 `Wgit::Crawler#crawl_site` won't crawl the same URL twice unless a redirect is involved. For example, let's say `/location` gets crawled, then `/redirect`, which redirects back to `/location`. In this case `/location` will be crawled twice because only the original URL (in this case `/redirect`) gets checked. The exception to this rule is external redirects (to a different host), which are not allowed and will not be followed by `#crawl_site`.
