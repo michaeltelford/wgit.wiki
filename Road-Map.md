@@ -1,3 +1,5 @@
+Raise an issue if you have a feature request.
+
 Nothing below is set in stone (until it's been implemented) and the order doesn't matter. Primary and Secondary refer to the *importance of the change*, not the amount of work or even when it'll be implemented. If in doubt, reach out and ask!
 
 ## Primary
