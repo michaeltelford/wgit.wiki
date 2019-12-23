@@ -14,7 +14,7 @@ You can index a page, site or the entire World Wide Web using a different method
 
 The `Wgit` module provides convenience methods for calling these Indexer methods underneath, without having to initialise your own `Wgit::Database` and `Wgit::Indexer` instances. We will use these convenience methods in our example below.
 
-Let's index a website storing its content into the Database to be searched. We're interested in indexing the `<code>` snippets along with the main text of the webpage.
+Let's index a website storing its content into the Database to be searched against later. We're interested in indexing the `<code>` snippets of the webpage. Note that while the code snippets will appear in `Wgit::Document#text` by default, we want to also store the *code* in its own database field so we can search against it exclusively.
 
 ```ruby
 require 'wgit'
@@ -31,14 +31,16 @@ Wgit.index_site 'https://vlang.io/', connection_string: '<goes here>'
 
 This will index the site vlang.io, storing each crawled HTML document into the Database. The stored documents will each contain our defined `code` field; consisting of an array of strings representing the code snippets extracted from that page.
 
-In order to be able to search the `code` snippets, we need to add the field to our *text search index* (described in [Configuring MongoDB](https://github.com/michaeltelford/wgit#configuring-mongodb). Once this is done we can search the Database using another `Wgit` module convenience method:
+In order to exclusively search the `code` snippets, we need to add the *code* field to our *text search index* (described in [Configuring MongoDB](https://github.com/michaeltelford/wgit#configuring-mongodb)). Changing the index to `{ "code": "text" }` will work.
+
+With the text search index updated, we can search the Database using another `Wgit` module convenience method:
 
 ```ruby
 # The search results containing 'v install' will be printed to STDOUT in a search engine like format.
 Wgit.indexed_search 'v install', connection_string: '<goes here>'
 ```
 
-If you would like to access the actual `Wgit::Document` search results then use `Wgit::Database`:
+If you would like to access the actual `Wgit::Document` search results then use `Wgit::Database` instead:
 
 ```ruby
 db = Wgit::Database.new '<connection_string_goes_here>'
@@ -47,10 +49,10 @@ top_result = results.first
 
 top_result.class # => Wgit::Document
 top_result.score # => 43.075 - The query match score set by the DB.
-top_result.code  # => ["fn", "main", "println", "fn main()", ...] etc.
+top_result.code  # => ["fn", "main", "println", ...] which contains 'v install'
 ```
 
-Since our *text search index* contains multiple fields which potentially match our query, we can filter by Documents whose `code` content match our query specifically:
+Since our `results` var is an Array of `Wgit::Document`s, each one containing one or more code snippets potentially matching our query, we can further filter by Documents whose `code` content match our query specifically:
 
 ```ruby
 results.select! do |doc|
