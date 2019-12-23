@@ -36,7 +36,7 @@ def process_image(image)
 end
 
 url     = 'https://vlang.io'.to_url
-crawler = Wgit::Crawler.new encode_html: false # Turn off encoding to keep the image bytes intact.
+crawler = Wgit::Crawler.new encode: false # Turn off encoding to keep the image bytes intact.
 
 crawler.crawl_site(url) do |doc|
   next if doc.images.empty?
