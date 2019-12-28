@@ -4,7 +4,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- Create an executable based on the `./bin/console` shipped as `wgit`. The console should `eval` the file `.wgit.rb` (if present in local or home dir) on startup to load fixtures etc.
+- ...
 
 ## Secondary
 
