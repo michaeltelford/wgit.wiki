@@ -1,5 +1,6 @@
 ## How To's
 
+- [[How To Best Use The Executable]]
 - [[How To Crawl A Website]]
 - [[How To Crawl More Than Just HTML]]
 - [[How To Derive Crawl Statistics]]
