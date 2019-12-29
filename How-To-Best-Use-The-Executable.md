@@ -1,0 +1,51 @@
+When you install the `wgit` gem you also get an executable by the same name. The `wgit` executable starts an interactive shell session (`Pry` if installed, `IRB` if not) with the Wgit gem already required.
+
+Start the executable with:
+
+      $ wgit
+
+Type `exit` or press `Ctrl+D` to finish and exit your session.
+
+## Connecting to a Database
+
+When connecting to a database with Wgit you can specify the connection string manually to methods like `Wgit::Database.new` or set the `ENV['WGIT_CONNECTION_STRING']` value (allowing you to omit the connection string named param).
+
+Therefore, the easiest way to connect the executable to a database instance is with:
+
+      $ WGIT_CONNECTION_STRING="<your_connection_string>" wgit
+      $ [1] pry(main)> db = Wgit::Database.new
+
+You can substitute the `Wgit::Database.new` call for any other database related Wgit method that takes an optional `connection_string:` named param e.g. `Wgit.index_page` etc.
+
+An alternative to providing the connection string via the command line everytime is to use the `.wgit.rb` file to set and store the `ENV` var (see below).
+
+## Using .wgit.rb
+
+The `wgit` executable will look for and `eval` a `.wgit.rb` file, if one can be found. The two locations that are searched (in order) are: the local directory and the home directory.
+
+You can therefore use a `.wgit.rb` file to store fixtures, configuration and define helper functions to easily index and search the web.
+
+Start by creating a `.wgit.rb` file in either your local or home directory:
+
+    $ touch .wgit.rb
+    $ echo "@url = Wgit::Url.new('http://mywebsite.com')" >> .wgit.rb
+
+Use the following in your `.wgit.rb` file to connect to a database instance:
+
+```ruby
+ENV['WGIT_CONNECTION_STRING'] = '<your_connection_string>'
+
+def db
+  @db ||= Wgit::Database.new
+end
+```
+
+Now, in your shell session you can access your database with commands like `db.num_records` etc.
+
+# Tips & Tricks
+
+- Because of scoping rules, any variables defined in `.wgit.rb` should be instance variables (e.g. `@url`) or be accessed via a getter method (e.g. `def url; ...; end`).
+- `require 'wgit/core_ext'` in your `.wgit.rb` file so you can use methods like `String#to_url` etc.
+- Remove the `Wgit` namespace around its classes by adding `include Wgit` to your `.wgit.rb` file.
+- If you find yourself doing the same thing regularly e.g. indexing the same site, then define a helper function in your `.wgit.rb` file to execute with a single call.
+- It can be helpful to keep your personal `.wgit.rb` file in the home directory and override it with a local `.wgit.rb` file when working on a specific project.
