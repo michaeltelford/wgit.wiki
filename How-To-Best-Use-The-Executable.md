@@ -8,9 +8,9 @@ Type `exit` or press `Ctrl+D` to finish and exit your session.
 
 ## Connecting to a Database
 
-When connecting to a database with Wgit you can specify the connection string manually to methods like `Wgit::Database.new` or set the `ENV['WGIT_CONNECTION_STRING']` value (allowing you to omit the connection string named param).
+When connecting to a database with Wgit you can specify the connection string manually to methods like `Wgit::Database.new` or set the `ENV['WGIT_CONNECTION_STRING']` value (allowing you to omit the `connection_string:` named param).
 
-Therefore, the easiest way to connect the executable to a database instance is with:
+Therefore, you can set the environment variable when you start the executable:
 
       $ WGIT_CONNECTION_STRING="<your_connection_string>" wgit
       $ [1] pry(main)> db = Wgit::Database.new
