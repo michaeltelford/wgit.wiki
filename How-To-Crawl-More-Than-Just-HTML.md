@@ -4,7 +4,7 @@ When we use [`Wgit::Crawler#crawl_site`](https://www.rubydoc.info/gems/wgit/Wgit
 
 But what if we want to crawl for more than just HTML files on a site? Say we want all of the images on that site instead?
 
-The solution is to [extend the API](https://github.com/michaeltelford/wgit#Extending-The-API). We do this by calling `Wgit::Document.define_extension` to obtain the image's `source` attribute URL; once we have it, we can crawl and save the images etc.
+The solution is to [extend the API](https://github.com/michaeltelford/wgit#Extending-The-API). We do this by calling `Wgit::Document.define_extension` to obtain the image's `source` attribute URL; once we have it, we can crawl and save each image as we find it. 
 
 Let's start by defining an extension for the images we're interested in:
 
@@ -38,6 +38,7 @@ end
 url     = 'https://vlang.io'.to_url
 crawler = Wgit::Crawler.new encode: false # Turn off encoding to keep the image bytes intact.
 
+# Crawl each page extracting and processing the images.
 crawler.crawl_site(url) do |doc|
   next if doc.images.empty?
   crawler.crawl(*doc.images) { |image| process_image(image) }
