@@ -13,7 +13,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Consider moving `database_helper.rb` methods to `Wgit::Database`, then remove the helper.
 - Add `Url#ip_address` to class and DB model.
 - Add `Document#content_type` to class and DB model.
-- Add `Document.extensions` returning all defined extension Symbols in an Array.
 
 ## Refactoring
 
