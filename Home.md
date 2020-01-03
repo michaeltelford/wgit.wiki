@@ -7,5 +7,3 @@ If you haven't already, please see the repository's [README](https://github.com/
 Raise an [issue](https://github.com/michaeltelford/wgit/issues) if you have an idea for a *How To* article or if you find that any of the wiki content is out of date with the current gem.
 
 Thanks for visiting!
-
-Michael
