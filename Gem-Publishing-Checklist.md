@@ -4,9 +4,9 @@
 - Increment the version number (in `version.rb`) and update the `CHANGELOG.md`.
 - Run `bundle` to update the dependencies.
 - Run `toys compile` and ensure acceptable warnings.
-- Run `toys yardoc` and ensure 100% documentation coverage.
-- Run `toys test` and ensure all tests are passing.
-- Commit changes and run `toys install` to build and install the gem locally, then **manually test** it from outside the Wgit repo.
+- Run `toys ci` and ensure it passes.
+- Commit changes.
+- Run `toys install` and **manually test** the gem from outside the Wgit repo.
 - Merge your development branch into `master`. Push the commits to `origin master`.
 - Wait for and ensure the CI build passes.
 - Run `toys release` to tag, build and push everything to Github and Rubygems.
