@@ -11,6 +11,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Add `Wgit::Database` methods: `#url(url)` and `#doc(doc#url)` methods which pull the matching record from the DB, `#delete(obj#url)`, `#upsert(obj#url)`.
 - Consider moving `database_helper.rb` methods to `Wgit::Database`, then remove the helper.
 - Add `Url#ip_address` to class and DB model.
+- Add `Url#to_user` and `Url#to_password` methods for Url's like `http://me:pass1@example.com`.
 - Add `Document#content_type` to class and DB model.
 
 ## Refactoring
