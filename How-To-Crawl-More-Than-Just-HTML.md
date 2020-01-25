@@ -20,7 +20,7 @@ Wgit::Document.define_extension(
 ) do |links, source|
   # Map each URL String into an absolute Wgit::Url e.g. /mascot.png becomes https://vlang.io/mascot.png
   # making it crawlable. The result of this block gets set as #images.
-  links.map! { |link| link.to_url.prefix_base(source) }
+  links.map { |link| link.to_url.prefix_base(source) }
 end
 ```
 
