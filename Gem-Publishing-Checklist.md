@@ -11,3 +11,4 @@
 - Wait for and ensure the CI build passes.
 - Run `toys release` to tag, build and push everything to Github and Rubygems.
 - Clean up any obsolete branches (both local and remote).
+- Verify the CI release build is green and that the gem is available on Rubygems.
