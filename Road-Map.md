@@ -4,7 +4,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- ...
+- Add `Wgit::DSL` functionality. This will be a wrapper around Wgit classes and methods.
 
 ## Secondary
 
@@ -12,8 +12,8 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Consider moving `database_helper.rb` methods to `Wgit::Database`, then remove the helper.
 - Add `Url#ip_address` to class and DB model.
 - Add `Url#to_user` and `Url#to_password` methods for Url's like `http://me:pass1@example.com`.
-- Add Url#to_sub_domain for URL’s like https://search.dev.scripts.example.com which returns search.dev.scripts.
-- Check how port number are treated by parse methods such as Url#to_base etc. 
+- Add `Url#to_sub_domain` for URL’s like `https://search.dev.scripts.example.com` which returns `search.dev.scripts`.
+- Check how port number are treated by parse methods such as `Url#to_base` etc. Also, would a `Url#to_origin` method like Javascript's be sensible? `http://localhost:8080/index.js` becomes `http://localhost:8080` etc.
 - Add `Document#content_type` to class and DB model.
 
 ## Refactoring
