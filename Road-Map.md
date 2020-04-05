@@ -13,7 +13,8 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Add `Url#ip_address` to class and DB model.
 - Add `Url#to_user` and `Url#to_password` methods for Url's like `http://me:pass1@example.com`.
 - Add `Url#to_sub_domain` for URL’s like `https://search.dev.scripts.example.com` which returns `search.dev.scripts`.
-- Check how port number are treated by parse methods such as `Url#to_base` etc. Also, would a `Url#to_origin` method like Javascript's be sensible? `http://localhost:8080/index.js` becomes `http://localhost:8080` etc.
+- Add `Url#to_port` which will return the Url's port if present, otherwise `nil`.
+- Add `Url#to_origin` method like Javascript's e.g. `http://localhost:8080/index.js` becomes `http://localhost:8080` etc.
 - Add `Document#content_type` to class and DB model.
 
 ## Refactoring
