@@ -3,8 +3,6 @@ If we know the URLs ahead of time, then we can crawl in parallel using Ruby's bu
 > main.rb
 
 ```ruby
-#!/bin/ruby
-
 require 'wgit'
 require 'wgit/core_ext'
 
