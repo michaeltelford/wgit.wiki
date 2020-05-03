@@ -4,7 +4,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- Add `Wgit::DSL` functionality. This will be a wrapper around Wgit classes and methods.
+- Add `Wgit::DSL` functionality. This will be a wrapper around existing Wgit classes and methods.
 
 ## Secondary
 
@@ -16,6 +16,8 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Add `Url#to_port` which will return the Url's port if present, otherwise `nil`.
 - Add `Url#to_origin` method like Javascript's e.g. `http://localhost:8080/index.js` becomes `http://localhost:8080` etc.
 - Add `Document#content_type` to class and DB model.
+- Rename `Url.parse_or_nil` to be `Url.parse?`.
+- Rename `Utils.process_*` to be `Utils.sanitize`. It should support string and array, and call `sanitize_*` underneath as a helper.
 
 ## Refactoring
 
