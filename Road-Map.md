@@ -4,7 +4,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- ...
+- Move all database logic out into its own gem e.g. wgit-mongo.  
 
 ## Secondary
 
