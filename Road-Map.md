@@ -5,7 +5,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Primary
 
 - Move all database logic out into its own gem e.g. `wgit-mongo`.
-- Rename the concept of **Document Extensions** to **Document Extractors**.
 
 ## Secondary
 
@@ -21,7 +20,5 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Refactoring
 
-- Update Ruby version to be `2.7.0` and add Ruby `2.7.0` to be tested by TravisCI.
 - Use `refine` instead of core_ext.
 - Think about potentially using `Database#mutate`'s `update_many` func.
-- Update the `README`.
