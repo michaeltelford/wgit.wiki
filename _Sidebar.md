@@ -11,4 +11,5 @@
 - [[How To Parse A URL]]
 - [[How To Save A Website To Disk]]
 - [[How To Use Last Response]]
+- [[How To Use The DSL]]
 - [[How To Use The Logger]]
