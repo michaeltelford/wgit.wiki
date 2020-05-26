@@ -4,7 +4,8 @@ The wiki acts as a place to display project information such as:
 
 - [[Road Map]]
 - [[Gem Publishing Checklist]]
-- *How To* articles etc.
+- *How To* Articles
+- etc. 
 
 If you haven't already, please see the repository's [README](https://github.com/michaeltelford/wgit/blob/master/README.md) first; as it's the first port of call for information on using Wgit.
 
