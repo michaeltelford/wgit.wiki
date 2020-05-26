@@ -29,7 +29,7 @@ How I Learn New Things - Someone asked recently what my learning strategy was…
 The Tutorial Trap - Sometimes it's better to venture out on your own.
 ```
 
-Notice how we create a single `handler` that gets passed to each thread to handle its crawled url/document. We then call `join` on the `threads` array and wait for them to finish.
+Notice how we create a single `handler` that gets passed to each thread to handle its crawled url/document. We then call `join` on the array of threads and wait for them to finish.
 
 We can also employ the use of threads when crawling a site. For example, using the same handler as before:
 
