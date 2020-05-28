@@ -2,7 +2,8 @@ Article describing the different ways of extracting content from a HTML document
 
 This will include:
 - Document Extractors
-- Wgit::Document #xpath and #css
-- Wgit::Document #find_in_html
+- Wgit::Document#xpath and #css
+- Wgit::Document#find_in_html
+- Wgit::Document#parser/doc
 
 TODO
