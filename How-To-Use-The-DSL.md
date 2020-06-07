@@ -9,6 +9,9 @@ TODO - Article detailing:
 - - `mode` method.
 
 ```ruby
+require 'wgit'
+require 'json'
+
 class QuotesCrawler < Wgit::Base
   mode   :crawl_site
   start  'http://quotes.toscrape.com/tag/humor/'
