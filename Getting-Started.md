@@ -1,5 +1,3 @@
-# Getting Started
-
 ## What is Wgit?
 
 Wgit is a HTML web crawler written in Ruby - it allows you to extract the data you want from the web.
