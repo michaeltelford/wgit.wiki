@@ -86,9 +86,6 @@ results.first # => "ial materials involving war, spying and corruption.
 ## Practical Examples
 
 Below are some practical examples of Wgit in use.
-
-In addition to the practical examples below, the [wiki](https://github.com/michaeltelford/wgit/wiki) contains a useful 'How To' section with more specific usage of Wgit. You should finish reading this `README` first however.
-
 ### WWW HTML Indexer
 
 See the [`Wgit::Indexer#index_www`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit%2Eindex_www) documentation and source code for an already built example of a WWW HTML indexer. It will crawl any external URL's (in the database) and index their HTML for later use, be it searching or otherwise. It will literally crawl the WWW forever if you let it!
