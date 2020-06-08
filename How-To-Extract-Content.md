@@ -5,5 +5,6 @@ This will include:
 - Wgit::Document#xpath and #css
 - Wgit::Document#find_in_html
 - Wgit::Document#parser/doc
+- How to get/test your xpath
 
 TODO
