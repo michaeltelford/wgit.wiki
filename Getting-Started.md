@@ -187,7 +187,7 @@ Wgit provides respective Ruby classes for each collection object, allowing for s
 
 ### Configuring MongoDB
 
-Follow the steps below to configure MongoDB for use with Wgit. This is only required if you want to read/write database records using your own (manually configured) instance of Mongo DB.
+Follow the steps below to configure MongoDB for use with Wgit. This is only required if you want to read/write database records using your own (manually configured) instance of Mongo DB - the [mongo-wgit](https://hub.docker.com/r/michaeltelford/mongo-wgit) image comes already configured.
 
 1) Create collections for: `urls` and `documents`.
 2) Add a [*unique index*](https://docs.mongodb.com/manual/core/index-unique/) for the `url` field in **both** collections using:
