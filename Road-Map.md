@@ -24,7 +24,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Use `refine` instead of core_ext.
 - Think about potentially using `Database#mutate`'s `update_many` func.
 - Rename `Document#doc` to `Document#parser`. And same goes for `Url#uri` to `Url#parser`?
-- Refactor `Document#find_in_html` to use Nokogiri's `at_xpath` when `singleton: true`.
 
 ## Experiments
 
