@@ -111,24 +111,25 @@ include Wgit::DSL
 
 start 'https://www.bing.com/search?q=aid+workers'
 
-extract :query,   "//input[@id='sb_form_q']/@value"
-extract :results, "//li[@class='b_algo']", singleton: false, text_content_only: false
+extract :query, "//input[@id='sb_form_q']/@value"
+extract(
+  :results, "//li[@class='b_algo']",
+  singleton: false, text_content_only: false
+) do |results|
+    # Map the results into a preferrable format.
+    results.map do |result|
+      {
+        title: result.at_xpath('./h2/a').content,
+        url:   result.at_xpath('./div/div/cite').content,
+        text:  result.at_xpath('./div/p').content,
+      }
+    end
+end
 
 connection_string 'mongodb://rubyapp:abcdef@localhost/crawler'
 clear_db!
 
-index do |doc|
-  # Map the results into a preferred format before they're saved to the DB.
-  doc.results = doc.results.map do |result|
-    {
-      title: result.at_xpath('./h2/a').content,
-      url:   result.at_xpath('./div/div/cite').content,
-      text:  result.at_xpath('./div/p').content,
-    }
-  end
-
-  true # Index the page.
-end
+index
 ```
 
 ### CSS Indexer
