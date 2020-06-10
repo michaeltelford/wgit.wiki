@@ -118,6 +118,7 @@ connection_string 'mongodb://rubyapp:abcdef@localhost/crawler'
 clear_db!
 
 index do |doc|
+  # Map the results into a preferred format before they're saved to the DB.
   doc.results = doc.results.map do |result|
     {
       title: result.at_xpath('./h2/a').content,
