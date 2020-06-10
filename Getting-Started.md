@@ -100,6 +100,36 @@ Wgit uses itself to download and save fixture webpages to disk (used in tests). 
 
 The `broken_link_finder` gem uses Wgit under the hood to find and report a website's broken links. Check out its [repository](https://github.com/michaeltelford/broken_link_finder) for more details.
 
+### Crawl Search Results
+
+Perform a Bing search (using the `q` URL param) and index the query and results to a database for future processing.
+
+```ruby
+require 'wgit'
+
+include Wgit::DSL
+
+start 'https://www.bing.com/search?q=aid+workers'
+
+extract :query,   "//input[@id='sb_form_q']/@value"
+extract :results, "//li[@class='b_algo']", singleton: false, text_content_only: false
+
+connection_string 'mongodb://rubyapp:abcdef@localhost/crawler'
+clear_db!
+
+index do |doc|
+  doc.results = doc.results.map do |result|
+    {
+      title: result.at_xpath('./h2/a').content,
+      url:   result.at_xpath('./div/div/cite').content,
+      text:  result.at_xpath('./div/p').content,
+    }
+  end
+
+  true # Index the page.
+end
+```
+
 ### CSS Indexer
 
 The below script downloads the contents of the first css link found on Facebook's index page.
