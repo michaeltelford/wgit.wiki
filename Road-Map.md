@@ -8,7 +8,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Secondary
 
-- Add `Wgit::Document` extractor setter method (in addition to the current getter method).
 - Add `Wgit::Document#at_xpath` and `at_css` methods which call the underlying Nokogiri methods.
 - Add `Wgit::Database` methods: `#url(url)` and `#doc(doc#url)` methods which pull the matching record from the DB, `#delete(obj#url)`, `#upsert(obj#url)`.
 - Add `Wgit::Database::URLS_COLLECTION` and `Wgit::Database::DOCUMENTS_COLLECTION` making a change possible.
