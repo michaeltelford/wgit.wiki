@@ -4,14 +4,11 @@ TODO - Article detailing:
 - - Notes on its implementation, instance vars, how it's just a wrapper etc.
 
 - `Wgit::Base`
-- - Alternative way of using the DSL through sub-classing.
+- - Alternative way of using the DSL through sub-classing. Similar syntax to Scrapy.
 - - Provides an extra layer of abstraction through the `parse(doc, &block)` method.
 - - `mode` method.
 
 ```ruby
-require 'wgit'
-require 'json'
-
 class QuotesCrawler < Wgit::Base
   mode   :crawl_site
   start  'http://quotes.toscrape.com/tag/humor/'
