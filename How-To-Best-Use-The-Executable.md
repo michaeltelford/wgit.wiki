@@ -42,7 +42,7 @@ end
 
 Now, in your shell session you can access your database with commands like `db.num_records` etc.
 
-# Tips & Tricks
+## Tips & Tricks
 
 - Because of scoping rules, any variables defined in `.wgit.rb` should be instance variables (e.g. `@url`) or be accessed via a getter method (e.g. `def url; ...; end`).
 - `require 'wgit/core_ext'` in your `.wgit.rb` file so you can use methods like `String#to_url` etc.
