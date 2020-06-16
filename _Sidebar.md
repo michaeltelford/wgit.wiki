@@ -1,6 +1,5 @@
 ## How To's
 
-- [[How To Best Use The Executable]]
 - [[How To Crawl A Website]]
 - [[How To Crawl More Than Just HTML]]
 - [[How To Derive Crawl Statistics]]
@@ -12,4 +11,5 @@
 - [[How To Save A Website To Disk]]
 - [[How To Use Last Response]]
 - [[How To Use The DSL]]
+- [[How To Use The Executable]]
 - [[How To Use The Logger]]
