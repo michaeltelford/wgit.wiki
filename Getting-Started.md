@@ -100,9 +100,9 @@ Wgit uses itself to download and save fixture webpages to disk (used in tests). 
 
 The `broken_link_finder` gem uses Wgit under the hood to find and report a website's broken links. Check out its [repository](https://github.com/michaeltelford/broken_link_finder) for more details.
 
-### Crawl Search Results
+### Index Search Results
 
-Perform a Bing search (using the `q` URL param) and index the query and results to a database for future processing.
+Perform a Bing search (using the `q` URL param) and index the query and results to a database for future processing. This example uses the `Wgit::DSL` for convenience but you can use the API to do the same thing if you'd prefer.
 
 ```ruby
 require 'wgit'
@@ -141,17 +141,15 @@ require 'wgit'
 require 'wgit/core_ext' # Provides the String#to_url and Enumerable#to_urls methods.
 
 crawler = Wgit::Crawler.new
-url = 'https://www.facebook.com'.to_url
-
-doc = crawler.crawl url
+doc     = crawler.crawl 'https://www.facebook.com'.to_url
 
 # Provide your own xpath (or css selector) to search the HTML using Nokogiri underneath.
-hrefs = doc.xpath "//link[@rel='stylesheet']/@href"
+href = doc.at_xpath "//link[@rel='stylesheet']/@href"
 
-hrefs.class # => Nokogiri::XML::NodeSet
-href = hrefs.first.value # => "https://static.xx.fbcdn.net/rsrc.php/v3/y1/l/0,cross/NvZ4mNTW3Fd.css"
+href.content # => "https://static.xx.fbcdn.net/rsrc.php/v3/y1/l/0,cross/NvZ4mNTW3Fd.css"
+href.class   # => Nokogiri::XML::Attribute
 
-css = crawler.crawl href.to_url
+css = crawler.crawl href.content.to_url
 css[0..50] # => "._3_s0._3_s0{border:0;display:flex;height:44px;min-"
 ```
 
