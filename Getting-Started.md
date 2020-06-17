@@ -147,7 +147,7 @@ doc     = crawler.crawl 'https://www.facebook.com'.to_url
 href = doc.at_xpath "//link[@rel='stylesheet']/@href"
 
 href.content # => "https://static.xx.fbcdn.net/rsrc.php/v3/y1/l/0,cross/NvZ4mNTW3Fd.css"
-href.class   # => Nokogiri::XML::Attribute
+href.class   # => Nokogiri::XML::Attr
 
 css = crawler.crawl href.content.to_url
 css[0..50] # => "._3_s0._3_s0{border:0;display:flex;height:44px;min-"
