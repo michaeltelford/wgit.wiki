@@ -1,4 +1,4 @@
-Article describing the different ways of extracting content from a HTML document once crawled.
+Article describing the different ways of extracting content from a crawled HTML document.
 
 This will include:
 - Document Extractors
