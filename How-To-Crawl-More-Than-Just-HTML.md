@@ -4,15 +4,15 @@ When we use [`Wgit::Crawler#crawl_site`](https://www.rubydoc.info/gems/wgit/Wgit
 
 But what if we want to crawl for more than just HTML files on a site? Say we want all of the images on that site instead?
 
-The solution is to [extend the API](https://github.com/michaeltelford/wgit#Extending-The-API). We do this by calling `Wgit::Document.define_extension` to obtain the image's `source` attribute URL; once we have it, we can crawl and save each image as we find it. 
+The solution is to [extend the API](https://github.com/michaeltelford/wgit/wiki/Getting-Started#Extending-The-API). We do this by calling `Wgit::Document.define_extractor` to obtain the image's `source` attribute URL; once we have it, we can crawl and save each image as we find it. 
 
-Let's start by defining an extension for the images we're interested in:
+Let's start by defining an extractor for the images we're interested in:
 
 ```ruby
 require 'wgit'
 require 'wgit/core_ext'
 
-Wgit::Document.define_extension(
+Wgit::Document.define_extractor(
   :images,                # The name of our new instance var available on each crawled Wgit::Document.
   '//img/@src',           # The xpath to "extract" the image URL's out of the domain's HTML as we crawl.
   singleton: false,       # We want all images on the page, not just the first one found.
@@ -26,7 +26,7 @@ end
 
 Now every crawled `Wgit::Document` will respond to `#images` containing the image *src* `Wgit::Url`'s.
 
-Next, let's crawl the site we're interested in. Whether we crawl a single webpage or an entire site, it doesn't matter, the principle is the same; as is our extension defined above.
+Next, let's crawl the site we're interested in. Whether we crawl a single webpage or an entire site, it doesn't matter, the principle is the same; as is our extractor defined above.
 
 ```ruby
 # Our process_image function could save the image (Wgit::Document) or pass it to a queue etc.
@@ -44,3 +44,16 @@ crawler.crawl_site(url) do |doc|
   crawler.crawl(*doc.images) { |image| process_image(image) }
 end
 ```
+
+which prints:
+
+```text
+Image https://vlang.io/img/v-logo.png is 29026 bytes
+Image https://vlang.io/img/patreon.png is 9063 bytes
+Image https://vlang.io/img/down.png is 610 bytes
+Image https://vlang.io/img/vscode.png is 6179 bytes
+Image https://vlang.io/img/vim.png is 50335 bytes
+...
+```
+
+The important point to note is that it's necessary to set the crawler's `encode: false` parameter. Otherwise, the image bytes would likely get corrupted. This is a good rule of thumb for any non HTML crawl performed using Wgit.
