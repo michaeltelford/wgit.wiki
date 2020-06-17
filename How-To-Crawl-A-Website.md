@@ -1,6 +1,6 @@
 When we use [`Wgit::Crawler#crawl_site`](https://www.rubydoc.info/gems/wgit/Wgit/Crawler#crawl_site-instance_method), we crawl all of the *linked-to* HTML pages on that host. This is achieved under the hood by crawling each webpage and recording its internal links (to HTML pages); which are crawled in later iterations. This continues until all HTML links on the host have been found and crawled.
 
-The block passed to `#crawl_site` will yield each crawled [`Wgit::Document`](https://www.rubydoc.info/gems/wgit/Wgit/Document) instance in turn, offering the full capability of that class. Any invalid links result in an `empty?` document.
+The block passed to `#crawl_site` will yield each crawled [`Wgit::Document`](https://www.rubydoc.info/gems/wgit/Wgit/Document) instance in turn, offering the full capability of that class. Any failed crawl (e.g. `404`) will result in an `empty?` document.
 
 The following code snippet crawls a single website's HTML pages, storing them in an Array:
 
@@ -25,9 +25,11 @@ htmls = crawled.map(&:html)
 
 When passing a `url` to `#crawl_site`, it's recommended that you use a URL which has the greatest chance of finding HTML links to other pages on the site e.g. an index page. By doing so, we ensure the best chance of a complete and thorough crawl.
 
+## Using The Block Effectively
+
 The above is simple and effective but it has a potential problem. We store each crawled web document in an Array which is fine for a small site like *vlang.io* (made up of 4 webpages at the time of writing). But what about larger sites where we don't know how many pages might be crawled? One solution of course, is to make better use of `#crawl_site`'s block.
 
-The following code snippet uses the block to process each web document as it gets crawled, releasing any reference to it before crawling the next. This is much more memory efficient. Just remember, the crawl waits for the block to complete before continuing onto the next page of the site; which will affect your overall crawl time. Basically, it's a trade off. Keep your block processing code short or pass it off to a queue etc.
+The following code snippet uses the block to process each web document as it gets crawled, releasing any reference to it before crawling the next. This is much more memory efficient. Just remember, the crawl waits for the block to complete before continuing onto the next page of the site; which will affect your overall crawl time. Basically, it's a trade off. Keep your block processing code short or pass it off to an asynchronous worker etc.
 
 ```ruby
 crawler.crawl_site(url) do |doc|
@@ -35,11 +37,13 @@ crawler.crawl_site(url) do |doc|
 end
 ```
 
-Remember that the block passed to `#crawl_site` is the only way to interact with each crawled web document. The return value is an Array of unique external Url's (to other sites) extracted while crawling the site; these are typically used by `Wgit::Indexer` to crawl other sites later on.
+Remember that the block passed to `#crawl_site` is the only way to interact with each crawled web document. The return value is an Array of unique external URL's (to other sites) extracted while crawling the site; these are typically used by `Wgit::Indexer` to crawl other sites later on.
+
+## Filtering URLs By Path
 
 Another solution to a more efficient crawl is to only partially crawl a site.
 
-To do so, we pass additional *path* parameters to `#crawl_site`. We can blacklist or whitelist URL paths as necessary. For example, we can whitelist certain paths using `allow_paths`:
+To do so, we pass additional *path* parameters to `#crawl_site`. We can blacklist and/or whitelist URL paths as necessary. For example, we can whitelist certain paths using `allow_paths`:
 
 ```ruby
 crawled = []
@@ -71,6 +75,8 @@ crawled.all?  { |url| url.start_with?(wiki) }     # => true
 crawled.none? { |url| url.end_with?('_history') } # => true
 ```
 
+## Handling Duplicate URLs
+
 `Wgit::Crawler#crawl_site` won't crawl the same URL twice unless a redirect is involved. For example, let's say `/location` gets crawled, then `/redirect`, which redirects back to `/location`. In this case `/location` will be crawled twice because only the original URL (in this case `/redirect`) gets checked. The exception to this rule is external redirects (to a different host), which are not allowed and will not be followed by `#crawl_site`.
 
 If you want to record the unique URLs on a host, then you can do the following:
@@ -84,5 +90,29 @@ crawler.crawl_site(url) { |doc| crawled << doc.url }
 size = crawled.size < 50 ? 'small' : 'large'
 puts "#{url} is a #{size} site."
 ```
+
+## URLs To Follow
+
+All of the code examples above use the default method of extracting URLs, in order to keep the crawl of the site going. But what if we want to be explicit and only follow certain links/URLs? Simply pass a `follow:` param:
+
+```ruby
+crawler = Wgit::Crawler.new
+url     = Wgit::Url.new('http://quotes.toscrape.com/tag/humor/')
+
+crawler.crawl_site(url, follow: "//li[@class='next']/a/@href") do |doc|
+  puts doc.url
+end
+```
+
+which will print:
+
+```text
+http://quotes.toscrape.com/tag/humor/
+http://quotes.toscrape.com/tag/humor/page/2/
+```
+
+The crawl will continue as long as the `follow: xpath` returns URLs. It's up to you to ensure that the provided xpath is correct. Also remember that any URL pointing to a different host will not be crawled - because this would be outside the remit of `#crawl_site`.
+
+## Saving To Disk
 
 If you're crawling a site in order to save its HTML to disk, then take a look at [[How To Save A Website To Disk|How-To-Save-A-Website-To-Disk]] for an already built example.
