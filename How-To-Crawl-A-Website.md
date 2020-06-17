@@ -111,7 +111,7 @@ http://quotes.toscrape.com/tag/humor/
 http://quotes.toscrape.com/tag/humor/page/2/
 ```
 
-The crawl will continue as long as the `follow: xpath` returns URLs. It's up to you to ensure that the provided xpath is correct. Also remember that any URL pointing to a different host will not be crawled - because this would be outside the remit of `#crawl_site`.
+The crawl will continue as long as the `follow: xpath` returns URLs. It's up to you to ensure that the provided xpath is correct. Also remember that any URL pointing to a different host will not be crawled - because this would be outside the remit of `#crawl_site`. The URLs extracted by your xpath will be subject to the `allow/disallow_paths` params if provided.
 
 ## Saving To Disk
 
