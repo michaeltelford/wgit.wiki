@@ -24,6 +24,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Use `refine` instead of core_ext.
 - Think about potentially using `Database#mutate`'s `update_many` func.
 - Rename `Document#doc` to `#parser` or `#nokogiri` etc.
+- Make `Document#find_in_html` a public instance method.
 
 ## Experiments
 
