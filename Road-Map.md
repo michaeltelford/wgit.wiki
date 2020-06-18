@@ -11,20 +11,20 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Add `Wgit::Database` methods: `#url(url)` and `#doc(doc#url)` methods which pull the matching record from the DB, `#delete(obj#url)`, `#upsert(obj#url)`.
 - Add `Wgit::Database::URLS_COLLECTION` and `Wgit::Database::DOCUMENTS_COLLECTION` making a change possible.
 - Add `Wgit::Database#text_index` getter and setter methods. Also add `#create_unique_indexes`?
+- Add `Document#extract` which calls `#find_in_html` underneath. Also rename `#find_in_*` to `#extract_from_*`.
+- Add `Document#content_type` to class and DB model.
 - Add `Url#ip_address` to class and DB model.
 - Add `Url#to_user` and `Url#to_password` methods for Url's like `http://me:pass1@example.com`.
 - Add `Url#to_sub_domain` for URL’s like `https://search.dev.scripts.example.com` which returns `search.dev.scripts`.
 - Add `Url#to_port` which will return the Url's port if present, otherwise `nil`.
 - Add `Url#to_origin` method like Javascript's e.g. `http://localhost:8080/index.js` becomes `http://localhost:8080` etc.
 - Add `Url#make_absolute(url#to_base)` as an alternative to `#prefix_base` (which takes `<base>` into account).
-- Add `Document#content_type` to class and DB model.
 
 ## Refactoring
 
 - Use `refine` instead of core_ext.
 - Think about potentially using `Database#mutate`'s `update_many` func.
 - Rename `Document#doc` to `#parser` or `#nokogiri` etc.
-- Make `Document#find_in_html` a public instance method.
 
 ## Experiments
 
