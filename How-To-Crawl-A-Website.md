@@ -115,4 +115,4 @@ The crawl will continue for as long as the `follow: xpath` returns URLs. It's up
 
 ## Saving To Disk
 
-If you're crawling a site in order to save its HTML to disk, then take a look at [[How To Save A Website To Disk|How-To-Save-A-Website-To-Disk]] for an already built example.
+If you're crawling a site in order to save its HTML to disk, then take a look at this [script](https://github.com/michaeltelford/wgit/blob/master/test/mock/save_site.rb) for an already built example which Wgit uses to save test fixtures.
