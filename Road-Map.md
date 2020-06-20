@@ -11,6 +11,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Add `Wgit::Database` methods: `#url(url)` and `#doc(doc#url)` methods which pull the matching record from the DB, `#delete(obj#url)`, `#upsert(obj#url)`.
 - Add `Wgit::Database::URLS_COLLECTION` and `Wgit::Database::DOCUMENTS_COLLECTION` making a change possible.
 - Add `Wgit::Database#text_index` getter and setter methods. Also add `#create_unique_indexes`?
+- Fix re-indexing bug: https://github.com/michaeltelford/wgit/issues/8
 - Add `Document#extract` which calls `#find_in_html` underneath. Also rename `#find_in_*` to `#extract_from_*`.
 - Add `Document#content_type` to class and DB model.
 - Add `Url#ip_address` to class and DB model.
