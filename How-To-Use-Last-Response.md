@@ -12,9 +12,8 @@ crawler.last_response # => nil
 doc  = crawler.crawl(url)
 resp = crawler.last_response
 
-resp.class                  # => Wgit::Response
-resp.adapter_response.class # => Typhoeus::Response
-
+resp.class                          # => Wgit::Response
+resp.adapter_response.class         # => Typhoeus::Response
 resp.adapter_response.request.class # => Typhoeus::Request
 
 resp.status         # => 200
