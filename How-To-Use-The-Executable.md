@@ -2,7 +2,17 @@ When you install the `wgit` gem you also get an executable by the same name. The
 
 Start the executable with:
 
-      $ wgit
+```bash
+$ wgit
+Searching for .wgit.rb in local and home directories...
+
+wgit v0.8.0
+
+[1] pry(main)> url = Wgit::Url.new 'http://example.com'
+"http://example.com"
+[2] pry(main)> doc = Wgit::Crawler.new.crawl url
+#<Wgit::Document:0x00000000025847e0 @url="http://example.com", ...
+```
 
 Type `exit` or press `Ctrl+D` to finish and exit your session.
 
