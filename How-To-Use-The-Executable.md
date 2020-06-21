@@ -15,7 +15,7 @@ Therefore, you can set the environment variable when you start the executable:
       $ WGIT_CONNECTION_STRING="<your_connection_string>" wgit
       $ [1] pry(main)> db = Wgit::Database.new
 
-You can substitute the `Wgit::Database.new` call for any other database related Wgit method that takes an optional `connection_string:` named param e.g. `Wgit.index_page` etc.
+By setting the database's connection string in the `ENV`, you don't need to reference it anywhere in your code.
 
 An alternative to providing the connection string via the command line everytime is to use the `.wgit.rb` file to set and store the `ENV` var (see below).
 
@@ -47,5 +47,6 @@ Now, in your shell session you can access your database with commands like `db.n
 - Because of scoping rules, any variables defined in `.wgit.rb` should be instance variables (e.g. `@url`) or be accessed via a getter method (e.g. `def url; ...; end`).
 - `require 'wgit/core_ext'` in your `.wgit.rb` file so you can use methods like `String#to_url` etc.
 - Remove the `Wgit` namespace around its classes by adding `include Wgit` to your `.wgit.rb` file.
+- Include the `Wgit::DSL` which provides convenience methods for crawling, indexing and searching.
 - If you find yourself doing the same thing regularly e.g. indexing the same site, then define a helper function in your `.wgit.rb` file to execute with a single call.
 - It can be helpful to keep your personal `.wgit.rb` file in the home directory and override it with a local `.wgit.rb` file when working on a specific project.
