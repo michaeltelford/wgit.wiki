@@ -1,8 +1,8 @@
-When you install the `wgit` gem you also get an executable by the same name. The `wgit` executable starts an interactive shell session (`Pry` if installed, `IRB` if not) with the Wgit gem already required.
+When you install the `wgit` gem you also get an executable by the same name. The `wgit` executable starts an interactive shell session (`Pry` if installed, `IRB` if not) with the Wgit gem already `require`d.
 
 Start the executable with:
 
-```bash
+```text
 $ wgit
 Searching for .wgit.rb in local and home directories...
 
@@ -25,7 +25,7 @@ Therefore, you can set the environment variable when you start the executable:
       $ WGIT_CONNECTION_STRING="<your_connection_string>" wgit
       $ [1] pry(main)> db = Wgit::Database.new
 
-By setting the database's connection string in the `ENV`, you don't need to reference it anywhere in your code.
+By setting the database's connection string in the `ENV`, you can omit the `connection_string:` param.
 
 An alternative to providing the connection string via the command line everytime is to use the `.wgit.rb` file to set and store the `ENV` var (see below).
 
