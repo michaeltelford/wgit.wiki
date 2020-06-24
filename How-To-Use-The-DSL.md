@@ -1,4 +1,6 @@
-The `Wgit::DSL` provides wrapper methods around the API for convenience, and it's use is optional. Using the DSL is quicker and simpler to use than the API by abstracting away some of the boiler plate code e.g. instantiating classes. Using the DSL, you can crawl, index and search the web. But some functionality - such as URL parsing - is only possible using the API.
+The `Wgit::DSL` provides wrapper methods around the API for convenience, and it's use is optional.
+
+Using the DSL is quicker and simpler to use than the API by abstracting away some of the boiler plate code e.g. instantiating classes. Using the DSL, you can crawl, index and search the web. But some functionality - such as URL parsing - is only possible using the API.
 
 ```ruby
 require 'wgit'
