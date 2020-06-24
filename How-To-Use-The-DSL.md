@@ -1,7 +1,4 @@
-TODO - Article detailing:
-
-- `Wgit::DSL`
-- - Notes on its implementation, instance vars, how it's just a wrapper etc.
+The `Wgit::DSL` provides wrapper methods around the API for convenience, and it's use is optional. Using the DSL is quicker and simpler to use than the API by abstracting away some of the boiler plate code e.g. instantiating classes. Using the DSL, you can crawl, index and search the web. But some functionality - such as URL parsing - is only possible using the API.
 
 ```ruby
 require 'wgit'
@@ -29,10 +26,15 @@ end
 puts JSON.generate(quotes)
 ```
 
-- `Wgit::Base`
-- - Alternative way of using the DSL through sub-classing. Similar syntax to Scrapy.
-- - Provides an extra layer of abstraction through the `parse(doc, &block)` method.
-- - `mode` method.
+The Wgit DSL is typically used for quickly writing scripts that extract data from the web, either as experiments or written by non technical users. Anything that's possible with the DSL is also possible using Wgit's API classes. Often, when using Wgit in another library or appication, it's cleaner and more flexible to use the API, but the choice is yours.
+
+When you `include Wgit::DSL`, you include its defined methods and instance vars. All DSL instance vars and constants are prefixed with `dsl_` to avoid conflicts. It's up to you to ensure the methods don't override other definitions in your code however. If in doubt, use the Wgit API instead - which is prefixed with the `Wgit::` namespace.
+
+Check out the DSL's [yardocs](https://www.rubydoc.info/github/michaeltelford/wgit/Wgit/DSL) for the full list of available methods.
+
+---
+
+An alternative method of using the DSL is by subclassing `Wgit::Base` - which `extend`s `Wgit::DSL` underneath. The syntax of which is similar to Python's [Scrapy](https://scrapy.org/) library.
 
 ```ruby
 class QuotesCrawler < Wgit::Base
@@ -59,3 +61,11 @@ if __FILE__ == $0
   puts JSON.generate(quotes)
 end
 ```
+
+How it works:
+
+- Only the `start` method (providing the URL(s) to crawl) is required.
+- The `mode` method specifies which `Wgit::Crawler` method to call - defaulting to `crawl` - which crawls a single URL/page.
+- When crawling/indexing a site, by default all `<a>` href URLs are followed - you can override this with `follow` XPath.
+- Any defined extractors will be callable on the `doc` passed to `parse` - which is called for every crawled URL/page.
+- Your crawler class must define a `parse(doc)` method which yields some data. You then have access to this data when you `run` your crawler. The `parse` method provides an additional layer of abstraction over the typical DSL use case.
