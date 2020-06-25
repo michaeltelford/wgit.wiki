@@ -36,7 +36,7 @@ Check out the DSL's [yardocs](https://www.rubydoc.info/github/michaeltelford/wgi
 
 ---
 
-An alternative method of using the DSL is by subclassing `Wgit::Base` - which `extend`s `Wgit::DSL` underneath. The syntax of which is similar to Python's [Scrapy](https://scrapy.org/) library.
+An alternative method of using the DSL is by subclassing `Wgit::Base` - which `extend`s `Wgit::DSL` underneath. The syntax of which is similar to the [Kimura](https://github.com/vifreefly/kimuraframework) framework.
 
 ```ruby
 class QuotesCrawler < Wgit::Base
