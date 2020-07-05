@@ -30,5 +30,4 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Experiments
 
 - Try out lightweight alternatives to `nokogiri` e.g. `ox`, `rexml` etc. How much lighter are they as a dep? How much faster - benchmark? How much code needs changed?
-- How easy/difficult would it be to render `JS -> HTML` when a URL is crawled? E.g. How much work would it be to swap out Typheous for Ferrum, enabling SPA’s to be crawled and serialised?
 - How much work would it be to swap out `mongo` for another data provider? Obviously a new Database class implementation would be needed but what else? Document would need some updates or no? Document inits with a `Object#fetch` so maybe not? Also, a DB interface would be good to know for writing new data providers.
