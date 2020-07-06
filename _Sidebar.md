@@ -8,6 +8,7 @@
 - [[How To Index]]
 - [[How To Multi-Thread]]
 - [[How To Parse A URL]]
+- [[How To Parse Javascript]]
 - [[How To Use Last Response]]
 - [[How To Use The DSL]]
 - [[How To Use The Executable]]
