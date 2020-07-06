@@ -35,3 +35,8 @@ $ ruby parse_javascript.rb
 Bytes: 14951	Results: 0	Duration: 0.24
 Bytes: 47916	Results: 10	Duration: 3.64
 ```
+
+- How the parsing is done using Chrome
+- Why Wgit doesn't parse JS by default
+- - Not what it was designed for
+- - Inefficient duplicate crawl using HTTP client and browser
