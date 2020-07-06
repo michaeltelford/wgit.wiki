@@ -37,3 +37,4 @@ Bytes: 47916	Results: 10	Duration: 3.64
 - Why Wgit doesn't parse JS by default
 - - Not what it was designed for
 - - Inefficient duplicate crawl using HTTP client and browser
+- - Slower because you have to wait until the page has finished being updated dynamically using `parse_javascript_delay` - how it works
