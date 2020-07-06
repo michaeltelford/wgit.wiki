@@ -1,7 +1,5 @@
 Article on how to crawl and parse JS using Wgit.
 
-> parse_javascript.rb
-
 ```ruby
 require 'wgit'
 require 'wgit/core_ext'
@@ -31,7 +29,6 @@ benchmark.call(doc)
 Which outputs:
 
 ```text
-$ ruby parse_javascript.rb
 Bytes: 14951	Results: 0	Duration: 0.24
 Bytes: 47916	Results: 10	Duration: 3.64
 ```
