@@ -10,7 +10,7 @@ The easiest way is to use the console pane in your browser's developer tools. Th
 
 > **Tip**: On Chrome / Firefox, you can use the XPath shorthand: `$x('//p');`
 
-Just remember that any HTML content generated dynamically by JavaScript (SPA apps etc.) will **not** be accessible to Wgit; because the JS on the page will not be parsed/compiled. So it's often worthwhile checking that the page source (not the HTML in the developer tools) contains the content you want to extract.
+Remember that by default, Wgit doesn't parse a page's Javascript. So it's often worthwhile checking that the page source (not the HTML in the developer tools) contains the content you want to extract - if not then you should consider [enabling Javascript parsing](https://github.com/michaeltelford/wgit/wiki/How-To-Parse-Javascript).
 
 Now that we have the `xpath` we want, there are several methods of using it to extract our content, each providing a different level of granularity:
 
