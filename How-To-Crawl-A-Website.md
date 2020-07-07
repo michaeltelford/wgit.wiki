@@ -91,7 +91,7 @@ size = crawled.size < 50 ? 'small' : 'large'
 puts "#{url} is a #{size} site."
 ```
 
-## URLs To Follow
+## Specifying URLs To Follow
 
 All of the code examples above use the default method of extracting URLs, in order to keep the crawl of the site going. But what if we want to be explicit and only follow certain links/URLs? Simply pass a `follow:` param:
 
