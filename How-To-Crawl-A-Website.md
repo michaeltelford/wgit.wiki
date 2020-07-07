@@ -113,6 +113,10 @@ http://quotes.toscrape.com/tag/humor/page/2/
 
 The crawl will continue for as long as the `follow: xpath` returns URLs. It's up to you to ensure that the provided xpath is correct. Also remember that any URL pointing to a different host will not be crawled - because this would be outside the remit of `#crawl_site`. The URLs extracted by your xpath will be subject to the `allow/disallow_paths` params if provided.
 
+## Parsing Javascript
+
+By default, Wgit doesn't parse any crawled Javascript. But you can enable this feature if desired. See ['How To Parse Javascript'](https://github.com/michaeltelford/wgit/wiki/How-To-Parse-Javascript) for more information.
+
 ## Saving To Disk
 
 If you're crawling a site in order to save its HTML to disk, then take a look at this [script](https://github.com/michaeltelford/wgit/blob/master/test/mock/save_site.rb) for an already built example which Wgit uses to save test fixtures.
