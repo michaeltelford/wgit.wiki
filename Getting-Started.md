@@ -1,6 +1,6 @@
 ## What is Wgit?
 
-Wgit is a HTML web crawler written in Ruby - it allows you to extract the data you want from the web.
+Wgit is a HTML web crawler, written in Ruby, that allows you to programmatically extract the data you want from the web.
 
 Wgit was primarily designed to crawl static HTML websites to index and search their content - providing the basis of any search engine; but Wgit is suitable for many application domains including:
 
@@ -8,7 +8,7 @@ Wgit was primarily designed to crawl static HTML websites to index and search th
 - Document content extraction (data mining)
 - Crawling entire websites (statistical analysis)
 
-Wgit provides an easy-to-use API and DSL that you can use in your own applications and scripts.
+Wgit provides a high level easy-to-use API and DSL that you can use in your own applications and scripts.
 
 Check out this [demo search engine](https://search-engine-rb.herokuapp.com) - [built](https://github.com/michaeltelford/search_engine) using Wgit and Sinatra - deployed to [Heroku](https://www.heroku.com/). Heroku's free tier is used so the initial page load may be slow. Try searching for "Matz" or something else that's Ruby related.
 
