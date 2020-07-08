@@ -39,6 +39,8 @@ end
 
 Remember that the block passed to `#crawl_site` is the only way to interact with each crawled web document. The return value is an Array of unique external URL's (to other sites) extracted while crawling the site; these are typically used by `Wgit::Indexer` to crawl other sites later on.
 
+As with any Ruby block, you can `break` out of it cancelling the crawl.
+
 ## Filtering URLs By Path
 
 Another solution to a more efficient crawl is to only partially crawl a site.
