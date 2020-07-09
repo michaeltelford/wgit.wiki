@@ -4,15 +4,13 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- Move all database logic out into its own gem e.g. `wgit-mongo` ?? - TBD
+- ...
 
 ## Secondary
 
 - Add `Wgit::Database` methods: `#url(url)` and `#doc(doc#url)` methods which pull the matching record from the DB, `#delete(obj#url)`, `#upsert(obj#url)`.
-- Add `Wgit::Database::URLS_COLLECTION` and `Wgit::Database::DOCUMENTS_COLLECTION` making a change possible.
-- Add `Wgit::Database#text_index` getter and setter methods. Also add `#create_unique_indexes`?
 - Fix re-indexing bug: https://github.com/michaeltelford/wgit/issues/8
-- Add `Document#extract` which calls `#find_in_html` underneath. Also rename `#find_in_*` to `#extract_from_*`.
+- Rename `#find_in_*` to `#extract_from_*`. Then `alias extract extract_from_html`.
 - Add `Document#content_type` to class and DB model.
 - Add `Url#ip_address` to class and DB model.
 - Add `Url#to_user` and `Url#to_password` methods for Url's like `http://me:pass1@example.com`.
@@ -30,4 +28,3 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Experiments
 
 - Try out lightweight alternatives to `nokogiri` e.g. `ox`, `rexml` etc. How much lighter are they as a dep? How much faster - benchmark? How much code needs changed?
-- How much work would it be to swap out `mongo` for another data provider? Obviously a new Database class implementation would be needed but what else? Document would need some updates or no? Document inits with a `Object#fetch` so maybe not? Also, a DB interface would be good to know for writing new data providers.
