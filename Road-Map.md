@@ -10,7 +10,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 - Add `Wgit::Database` methods: `#url(url)` and `#doc(doc#url)` methods which pull the matching record from the DB, `#delete(obj#url)`, `#upsert(obj#url)`.
 - Fix re-indexing bug: https://github.com/michaeltelford/wgit/issues/8
-- Rename `#find_in_*` to `#extract_from_*`. Then `alias extract extract_from_html`.
 - Add `Document#content_type` to class and DB model.
 - Add `Url#ip_address` to class and DB model.
 - Add `Url#to_user` and `Url#to_password` methods for Url's like `http://me:pass1@example.com`.
@@ -24,6 +23,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Use `refine` instead of core_ext.
 - Think about potentially using `Database#mutate`'s `update_many` func.
 - Rename `Document#doc` to `#parser` or `#nokogiri` etc.
+- Rename `#find_in_*` to `#extract_from_*`. Then `alias extract extract_from_html`.
 
 ## Experiments
 
