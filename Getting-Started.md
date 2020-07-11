@@ -8,7 +8,7 @@ Wgit was primarily designed to crawl static HTML websites to index and search th
 - Document content extraction (data mining)
 - Crawling entire websites (statistical analysis)
 
-Wgit provides a high level easy-to-use API and DSL that you can use in your own applications and scripts.
+Wgit provides a high level, easy-to-use API and DSL that you can use in your own applications and scripts.
 
 Check out this [demo search engine](https://search-engine-rb.herokuapp.com) - [built](https://github.com/michaeltelford/search_engine) using Wgit and Sinatra - deployed to [Heroku](https://www.heroku.com/). Heroku's free tier is used so the initial page load may be slow. Try searching for "Matz" or something else that's Ruby related.
 
@@ -192,9 +192,7 @@ end
 
 The next example requires a configured database instance. The use of a database for Wgit is entirely optional however and isn't required for crawling or URL parsing etc. A database is only needed when indexing (inserting crawled data into the database).
 
-Currently the only supported DBMS is MongoDB. See [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) for a (small) free account or provide your own MongoDB instance. Take a look at this [Docker Hub image](https://hub.docker.com/r/michaeltelford/mongo-wgit) for an already built example of a `mongo` image configured for use with Wgit; the source of which can be found in the [`./docker`](https://github.com/michaeltelford/wgit/tree/master/docker) directory of this repository.
-
-[`Wgit::Database`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit/Database) provides a light wrapper of logic around the `mongo` gem allowing for simple database interactivity and object serialisation. Using Wgit you can index webpages, store them in a database and then search through all that's been indexed; quickly and easily.
+Currently, the only supported DBMS is MongoDB. See [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) for a (small) free account or provide your own MongoDB instance. Take a look at the [mongo-wgit](https://hub.docker.com/r/michaeltelford/mongo-wgit) Docker image for an already configured example; the source of which can be found in the [`./docker`](https://github.com/michaeltelford/wgit/tree/master/docker) directory of this repository.
 
 ### Versioning
 
@@ -208,37 +206,34 @@ The following versions of MongoDB are currently supported:
 
 The data model for Wgit is deliberately simplistic. The MongoDB collections consist of:
 
-| Collection  | Purpose                                         |
-| ----------- | ----------------------------------------------- |
-| `urls`      | Stores URL's to be crawled at a later date      |
-| `documents` | Stores web documents after they've been crawled |
+| Collection  | Purpose                                         | Wgit Class       |
+| ----------- | ----------------------------------------------- | ---------------- |
+| `urls`      | Stores URL's to be crawled at a later date      | `Wgit::Url`      |
+| `documents` | Stores web documents after they've been crawled | `Wgit::Document` |
 
-Wgit provides respective Ruby classes for each collection object, allowing for serialisation.
+And the `Wgit::Database` class is used to connect to and interact with the database.
 
-### Configuring MongoDB
+### Configuring MongoDB Manually
 
-Follow the steps below to configure MongoDB for use with Wgit. This is only required if you want to read/write database records using your own (manually configured) instance of Mongo DB - the [mongo-wgit](https://hub.docker.com/r/michaeltelford/mongo-wgit) image comes already configured.
+Running the following Wgit code will programmatically configure your database:
 
-1) Create collections for: `urls` and `documents`.
-2) Add a [*unique index*](https://docs.mongodb.com/manual/core/index-unique/) for the `url` field in **both** collections using:
+```ruby
+db = Wgit::Database.new '<connection_string>'
 
-| Collection  | Fields              | Options             |
-| ----------- | ------------------- | ------------------- |
-| `urls`      | `{ "url" : 1 }`     | `{ unique : true }` |
-| `documents` | `{ "url.url" : 1 }` | `{ unique : true }` |
-
-3) Enable `textSearchEnabled` in MongoDB's configuration (if not already so - it's typically enabled by default).
-4) Create a [*text search index*](https://docs.mongodb.com/manual/core/index-text/#index-feature-text) for the `documents` collection using:
-```json
-{
-  "text": "text",
-  "author": "text",
-  "keywords": "text",
-  "title": "text"
-}
+db.create_collections
+db.create_unique_indexes
+db.text_index = Wgit::Database::DEFAULT_TEXT_INDEX
 ```
 
-**Note**: The *text search index* lists all document fields to be searched by MongoDB when calling `Wgit::Database#search`. Therefore, you should append this list with any other fields that you want searched. For example, if you [extend the API](#Extending-The-API) then you might want to search your new fields in the database by adding them to the index above.
+Or take a look at the [mongo_init.js](https://github.com/michaeltelford/wgit/blob/master/docker/mongo-init.js#L16) file for the equivalent Javascript commands.
+
+**Note**: The *text search index* lists all document fields to be searched by MongoDB when calling `Wgit::Database#search`. Therefore, you should append this list with any other fields that you want searched. For example, if you [extend the API](#Extending-The-API) then you might want to search your new fields in the database by adding them to the index above. This can be done programmatically with:
+
+```ruby
+db.text_index = { field: 2, ... }
+# OR
+db.text_index = [:field, ...] # With a default weight of 1.
+```
 
 ### Code Example
 
@@ -250,7 +245,7 @@ require 'wgit'
 ### CONNECT TO THE DATABASE ###
 
 # In the absence of a connection string parameter, ENV['WGIT_CONNECTION_STRING'] will be used.
-db = Wgit::Database.connect '<your_connection_string>'
+db = Wgit::Database.connect '<connection_string>'
 
 ### SEED SOME DATA ###
 
