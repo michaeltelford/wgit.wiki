@@ -12,12 +12,12 @@ The easiest way is to use the console pane in your browser's developer tools. Th
 
 Remember that by default, Wgit doesn't parse a page's Javascript. So it's often worthwhile checking that the page source (not the HTML in the developer tools) contains the content you want to extract - if not then you should consider [enabling Javascript parsing](https://github.com/michaeltelford/wgit/wiki/How-To-Parse-Javascript).
 
-Now that we have the `xpath` we want, there are several methods of using it to extract our content, each providing a different level of granularity:
+Now that we know our xpath query, there are several methods of using it to extract our content, each providing a different level of granularity:
 
 - `Wgit::Document.define_extractor` (Document Extractors - *Recommended Approach*)
 - `Wgit::Document#find_in_html`
 - `Wgit::Document#xpath / #css`
-- `Wgit::Document#doc`
+- `Wgit::Document#parser`
 
 ## Wgit::Document.define_extractor
 
@@ -100,8 +100,8 @@ If you'd rather call into [Nokogiri](https://nokogiri.org/), then you can call a
 - `Wgit::Document#css` - Returns all CSS selected results
 - `Wgit::Document#at_css` - Returns the first CSS selected result
 
-## Wgit::Document#doc
+## Wgit::Document#parser
 
 If you want access to the actual Nokogiri object (that handles the HTML parsing for every `Wgit::Document`) then you can call:
 
-- `Wgit::Document#doc` which returns an instance of `Nokogiri::HTML::Document`.
+- `Wgit::Document#parser` which returns an instance of `Nokogiri::HTML::Document`.
