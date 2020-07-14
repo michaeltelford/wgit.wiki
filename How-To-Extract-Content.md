@@ -102,6 +102,6 @@ If you'd rather call into [Nokogiri](https://nokogiri.org/), then you can call a
 
 ## Wgit::Document#parser
 
-If you want access to the actual Nokogiri object (that handles the HTML parsing for every `Wgit::Document`) then you can call:
+If you want access to the actual [Nokogiri](https://nokogiri.org/) object (that handles the HTML parsing for every `Wgit::Document`) then you can call:
 
 - `Wgit::Document#parser` which returns an instance of `Nokogiri::HTML::Document`.
