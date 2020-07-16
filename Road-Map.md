@@ -4,7 +4,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- ...
+- Support and abide by `robots.txt`.
 
 ## Secondary
 
