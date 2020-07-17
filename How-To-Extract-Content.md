@@ -84,7 +84,7 @@ Points to note about `#extract`:
 
 - Only supports XPath as a selector.
 - The `singleton:` and `text_content_only:` params work the same as with `Wgit::Document.define_extractor`.
-- Returns the extracted content. There's no instance variable defined as with `Wgit::Document.define_extractor`. This means it won't be inserted into the database if saved (indexed).
+- Returns the extracted content. There's no instance variable defined as with `Wgit::Document.define_extractor`. This means the content won't be inserted into the database if saved (indexed).
 - `Wgit::Document.define_extractor` calls `doc#extract` under the hood when a document is initialised (from a crawl etc.)
 
 ## Wgit::Document#xpath / #css
