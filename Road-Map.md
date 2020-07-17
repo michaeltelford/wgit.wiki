@@ -13,7 +13,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Add `Url#to_user` and `Url#to_password` methods for Url's like `http://me:pass1@example.com`.
 - Add `Url#to_sub_domain` for URL’s like `https://search.dev.scripts.example.com` which returns `search.dev.scripts`.
 - Add `Url#to_port` which will return the Url's port if present, otherwise `nil`.
-- Add `Url#to_origin` method like Javascript's e.g. `http://localhost:8080/index.js` becomes `http://localhost:8080` etc.
+- Add `Url#to_origin` method like Javascript's e.g. `http://localhost:8080/index.js` becomes `http://localhost:8080` etc. This should then be used in place of `#to_base` in other classes?
 - Add `Url#make_absolute(url#to_base)` as an alternative to `#prefix_base` (which takes `<base>` into account).
 
 ## Refactoring
