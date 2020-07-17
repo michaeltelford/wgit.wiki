@@ -14,7 +14,7 @@ Remember that by default, Wgit doesn't parse a page's Javascript. So it's often 
 
 Now that we know our xpath query, there are several methods of using it to extract our content, each providing a different level of granularity:
 
-- `Wgit::Document.define_extractor` (Document Extractors - *Recommended Approach*)
+- `Wgit::Document.define_extractor`
 - `Wgit::Document#extract`
 - `Wgit::Document#xpath / #css`
 - `Wgit::Document#parser`
