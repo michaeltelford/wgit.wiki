@@ -15,7 +15,7 @@ Remember that by default, Wgit doesn't parse a page's Javascript. So it's often 
 Now that we know our xpath query, there are several methods of using it to extract our content, each providing a different level of granularity:
 
 - `Wgit::Document.define_extractor` (Document Extractors - *Recommended Approach*)
-- `Wgit::Document#find_in_html`
+- `Wgit::Document#extract`
 - `Wgit::Document#xpath / #css`
 - `Wgit::Document#parser`
 
@@ -66,30 +66,26 @@ Document extractors have the following characteristics to consider:
 
 Check out the [`Wgit::Document.define_extractor`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit%2FDocument.define_extractor) docs for more information.
 
-## Wgit::Document#find_in_html
+## Wgit::Document#extract
 
 If you'd rather extract content from a specific `Wgit::Document` instance, as a one off (rather than extracting from every document crawled), then you can do the following:
 
 ```ruby
 crystal = Wgit::Crawler.new.crawl 'https://crystal-lang.org/'.to_url
 
-syntax = crystal.send(
-  :find_in_html, '//code',
-  singleton: true, text_content_only: true
-)
+syntax = crystal.extract('//code', singleton: true, text_content_only: true)
 
 puts syntax
 ```
 
 This will print the same output as the above example, which uses `Wgit::Document.define_extractor`.
 
-Points to note about `#find_in_html`:
+Points to note about `#extract`:
 
 - Only supports XPath as a selector.
-- Is a private instance method on `Wgit::Document` and needs to be explicitly called using the `send` method.
 - The `singleton:` and `text_content_only:` params work the same as with `Wgit::Document.define_extractor`.
-- Returns the extracted content. There's no instance variable defined as with `Wgit::Document.define_extractor`. This means it won't be inserted into the database when indexed.
-- `Wgit::Document.define_extractor` calls `doc#find_in_html` under the hood when a document is initialised (from a crawl etc.)
+- Returns the extracted content. There's no instance variable defined as with `Wgit::Document.define_extractor`. This means it won't be inserted into the database if the Document is saved (indexed) to the Database.
+- `Wgit::Document.define_extractor` calls `doc#extract` under the hood when a document is initialised (from a crawl etc.)
 
 ## Wgit::Document#xpath / #css
 
