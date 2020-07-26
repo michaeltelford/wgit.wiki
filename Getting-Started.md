@@ -62,11 +62,10 @@ crawler.last_response.class # => Wgit::Response is a wrapper for Typhoeus::Respo
 
 doc.class # => Wgit::Document
 doc.class.public_instance_methods(false).sort # => [
-# :==, :[], :author, :base, :base_url, :content, :css, :description, :doc, :empty?,
-# :external_links, :external_urls, :html, :internal_absolute_links,
-# :internal_absolute_urls,:internal_links, :internal_urls, :keywords, :links, :score,
-# :search, :search!, :size, :statistics, :stats, :text, :title, :to_h, :to_json,
-# :url, :xpath
+#   :==, :[], :at_css, :at_xpath, :author, :base, :base_url, :css, :description, :empty?,
+#   :external_links, :extract, :html, :internal_absolute_links, :internal_links, :keywords,
+#   :links, :parser, :score, :search, :search!, :size, :statistics, :text, :title, :to_h,
+#   :to_json, :url, :xpath
 # ]
 
 doc.url   # => "https://wikileaks.org/What-is-Wikileaks.html"
@@ -192,7 +191,7 @@ end
 
 The next example requires a configured database instance. The use of a database for Wgit is entirely optional however and isn't required for crawling or URL parsing etc. A database is only needed when indexing (inserting crawled data into the database).
 
-Currently, the only supported DBMS is MongoDB. See [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) for a (small) free account or provide your own MongoDB instance. Take a look at the [mongo-wgit](https://hub.docker.com/r/michaeltelford/mongo-wgit) Docker image for an already configured example; the source of which can be found in the [`./docker`](https://github.com/michaeltelford/wgit/tree/master/docker) directory of this repository.
+Currently, the only supported DBMS is MongoDB. See [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) for a (small) free account or provide your own MongoDB instance. Take a look at the [mongo-wgit](https://hub.docker.com/r/michaeltelford/mongo-wgit) Docker image for an already configured example database; the source of which can be found in the [`./docker`](https://github.com/michaeltelford/wgit/tree/master/docker) directory of this repository.
 
 ### Versioning
 
