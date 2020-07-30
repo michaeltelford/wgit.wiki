@@ -14,4 +14,4 @@ Only URL's that are `#valid?` are crawl-able. As you can see from above, `localh
 
 So **don't** use `localhost`; **use** `127.0.0.1` for crawling content locally.
 
-So why isn't `localhost` valid? Because technically... it isn't. You can't browse to `http://example`, but you can browse to `http://example.com` - because the latter is a valid domain. Wgit applies the same principle to `localhost` - it doesn't get special treatment.
+So why isn't `localhost` valid? Because technically... it isn't. You can't `curl http://example` successfully, but you can  `curl http://example.com` - because the latter is a valid host. Wgit applies the same principle to `localhost` - it doesn't get special treatment.
