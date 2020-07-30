@@ -53,7 +53,7 @@ The answer lies in the [`Wgit::Url#relative?`](https://www.rubydoc.info/github/m
 
 At the time of writing, any one of these `follow_redirects:` Symbol values can be used:
 
-    $ [:base, :host, :domain, :brand]
+    $ [:origin, :host, :domain, :brand]
 
 The Symbol value is used to call that method on the redirected to `Wgit::Url`. The value of which is compared to the original URL (having called the same method). For example:
 
@@ -77,7 +77,7 @@ The below values would be used when comparing the original and redirected to URL
 ```ruby
 url = Wgit::Url.new 'http://www.example.com/public'
 
-url.base   # => "http://www.example.com"
+url.origin # => "http://www.example.com" + port if present
 url.host   # => "www.example.com"
 url.domain # => "example.com"
 url.brand  # => "example"
