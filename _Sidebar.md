@@ -1,6 +1,7 @@
 ## How To's
 
 - [[How To Crawl A Website]]
+- [[How To Crawl Locally]]
 - [[How To Crawl More Than Just HTML]]
 - [[How To Derive Crawl Statistics]]
 - [[How To Extract Content]]
