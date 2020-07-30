@@ -17,13 +17,17 @@ doc.url.class  # => Wgit::Url
 Once you have a `Wgit::Url` object reference, you can use the following methods to assert the different components of a URL:
 
 ```ruby
-url.to_s         # => "https://www.vlang.io/search.html?q=compiler#speed"
+url.to_s         # => "https://user:pass@www.vlang.io:443/search.html?q=compiler#speed"
 
-url.to_base      # => "https://www.vlang.io"
 url.to_scheme    # => "https"
+url.to_user      # => "user"
+url.to_password  # => "pass"
+url.to_origin    # => "https://www.vlang.io:443"
+url.to_base      # => "https://www.vlang.io"
 url.to_host      # => "www.vlang.io"
 url.to_domain    # => "vlang.io"
 url.to_brand     # => "vlang"
+url.to_port      # => "443"
 url.to_endpoint  # => "/search.html"
 url.to_path      # => "search.html"
 url.to_extension # => "html"
@@ -38,7 +42,7 @@ There are methods which can be used to remove components of the URL:
 ```ruby
 url.to_s          # => "https://www.vlang.io/search.html?q=compiler#speed"
 
-url.omit_base     # => "search.html?q=compiler#speed"
+url.omit_origin   # => "search.html?q=compiler#speed"
 url.omit_fragment # => "https://www.vlang.io/search.html?q=compiler"
 # etc...
 ```
@@ -46,9 +50,9 @@ url.omit_fragment # => "https://www.vlang.io/search.html?q=compiler"
 All of the methods seen so far return a new `Wgit::Url` instance meaning you can easily chain them together as needed:
 
 ```ruby
-url.to_s                    # => "https://www.vlang.io/search.html?q=compiler#speed"
+url.to_s                      # => "https://www.vlang.io/search.html?q=compiler#speed"
 
-url.omit_base.omit_fragment # => "search.html?q=compiler"
+url.omit_origin.omit_fragment # => "search.html?q=compiler"
 # etc...
 ```
 
@@ -73,11 +77,11 @@ url.class # => Wgit:Url
 url.relative?                                # => false
 url.relative?(domain: 'https://example.com') # => true (with relation to domain)
 
-url + 'us' + '#top'              # => "https://www.example.com/contact/us#top" of type Wgit::Url
+url + 'us' + '#top'                # => "https://www.example.com/contact/us#top" of type Wgit::Url
 
 doc = Wgit::Document.new url
-doc.url                          # => "https://www.example.com/contact"
-'/about'.to_url.prefix_base(doc) # => "https://www.example.com/about"
+doc.url                            # => "https://www.example.com/contact"
+'/about'.to_url.make_absolute(doc) # => "https://www.example.com/about"
 ```
 
 For more information on what's possible with the `Wgit::Url` class, see the [docs](https://rubydoc.info/gems/wgit/Wgit/Url).
