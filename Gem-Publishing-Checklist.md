@@ -9,6 +9,7 @@
 - Run `toys install` and **manually test** the gem from outside the Wgit repo.
 - Merge your development branch into `master`. Push the commits to `origin master`.
 - Wait for and ensure the CI build passes.
+- Ensure the `README` badges are all green and looking good.
 - Run `toys release` to tag, build and push everything to Github and Rubygems.
+- Verify the CI release build is green and that the gem is available on Rubygems.org.
 - Clean up any obsolete branches (both local and remote).
-- Verify the CI release build is green, the gem is available on Rubygems and the `README` badges are all green.
