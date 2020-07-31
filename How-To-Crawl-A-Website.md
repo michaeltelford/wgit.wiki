@@ -57,7 +57,7 @@ end
 crawled # => ["https://vlang.io", "https://vlang.io/docs", "https://vlang.io/compare"]
 ```
 
-Notice how the `url` (in this case - "https://vlang.io") always gets crawled regardless of its path because it's the starting point of the crawl. We can combine both `allow_paths` and `disallow_paths`, as necessary. The given paths are processed using [`File.fnmatch?`](https://rubydocs.org/d/ruby-2-6-1/classes/File.html#method-c-fnmatch-3F) meaning that the full glob syntax is supported e.g. `'wiki/*'`. It's important to note however, that the path should **not** start with a `/` or you'll get unexpected results; the exception is `/` on its own with no other characters, which refers to the index page of the site.
+Notice how the `url` (in this case - "https://vlang.io") always gets crawled regardless of its path because it's the starting point of the crawl. We can combine both `allow_paths` and `disallow_paths`, as necessary. The given paths are processed using [`File.fnmatch?`](https://rubydocs.org/d/ruby-2-6-1/classes/File.html#method-c-fnmatch-3F) meaning that the full glob syntax is supported e.g. `'wiki/*'`.
 
 A larger, more realistic example of partially crawling a website is... Crawling this wiki! But we definitely don't want to crawl all of the github.com site along with it (or we'll be here a while). The following code snippet will do it:
 
