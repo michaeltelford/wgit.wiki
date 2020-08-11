@@ -4,7 +4,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- Support and abide by `robots.txt`; then add to README's 'Why Wgit?' section.
+- Support and abide by `robots.txt`; then add to `README`'s *Why Wgit?* section.
 
 ## Secondary
 
@@ -13,7 +13,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Refactoring
 
-- Use `refine` instead of core_ext.
+- Use `refine` instead of `core_ext`.
 
 ## Experiments
 
