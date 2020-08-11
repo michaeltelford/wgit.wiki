@@ -93,7 +93,7 @@ See the [Database Example](#Database-Example) for information on how to configur
 
 ### Website Downloader
 
-Wgit uses itself to download and save fixture webpages to disk (used in tests). See the script [here](https://github.com/michaeltelford/wgit/blob/master/test/mock/save_site.rb) and edit it for your own purposes.
+Wgit uses itself to download and save webpages to disk (used in tests). See the script [here](https://github.com/michaeltelford/wgit/blob/master/test/mock/save_site.rb) and edit it for your own purposes.
 
 ### Broken Link Finder
 
@@ -229,14 +229,14 @@ Or take a look at the [mongo_init.js](https://github.com/michaeltelford/wgit/blo
 **Note**: The *text search index* lists all document fields to be searched by MongoDB when calling `Wgit::Database#search`. Therefore, you should append this list with any other fields that you want searched. For example, if you [extend the API](#Extending-The-API) then you might want to search your new fields in the database by adding them to the index above. This can be done programmatically with:
 
 ```ruby
-db.text_index = { field: 2, ... }
+db.text_index = { my_field: 2, ... }
 # OR
-db.text_index = [:field, ...] # With a default weight of 1.
+db.text_index = [:my_field, ...] # With a default weight of 1.
 ```
 
 ### Code Example
 
-The below script shows how to use Wgit's database functionality to index and then search HTML documents stored in the database. If you're running the code for yourself, remember to replace the database [connection string](https://docs.mongodb.com/manual/reference/connection-string/) with your own.
+The following script demonstrates how to use Wgit to index and then search HTML documents stored in a database. If you're running the code for yourself, remember to replace the database [connection string](https://docs.mongodb.com/manual/reference/connection-string/) with your own.
 
 ```ruby
 require 'wgit'
@@ -292,7 +292,7 @@ There are two ways to extend the Document serialising behaviour of Wgit for your
 1. Add additional **textual** content to `Wgit::Document#text`.
 2. Define `Wgit::Document` instance methods for specific HTML **elements**.
 
-Below describes these two methods in more detail.
+Below describes these two methods in more detail. Some of this functionality is also covered in the [How To Extract Content](https://github.com/michaeltelford/wgit/wiki/How-To-Extract-Content) article and is worth a read.
 
 ### 1. Extending The Default Text Elements
 
@@ -328,7 +328,7 @@ doc.search('table') # => ["My table"]
 
 Wgit provides some [default extractors](https://github.com/michaeltelford/wgit/blob/master/lib/wgit/document_extractors.rb) to extract a page's text, links etc. This of course is often not enough given the nature of the WWW and the differences from one webpage to the next.
 
-Therefore, you can define a Document extractor for each HTML element(s) that you want to extract and serialise into a `Wgit::Document` instance variable, equipped with a getter method. Once an extractor is defined, all crawled Documents will contain your extracted content.
+Therefore, you can define a Document extractor for each HTML element(s) that you want to extract and serialise into a `Wgit::Document` instance variable, equipped with a getter and setter method. Once an extractor is defined, all subsequently crawled Documents will contain your extracted content.
 
 Here's how to add a Document extractor to serialise a specific page element:
 
@@ -380,13 +380,13 @@ See the [Wgit::Document.define_extractor](https://www.rubydoc.info/github/michae
 
 **Extractor Notes**:
 
-- It's recommended that URL's be mapped into `Wgit::Url` objects. `Wgit::Url`'s are treated as Strings when being inserted into the database.
+- It's recommended that extracted URL's be mapped into `Wgit::Url` objects. `Wgit::Url`'s are treated as Strings when being inserted into the database.
 - A `Wgit::Document` extractor (once initialised) will become a Document instance variable, meaning that the value will be inserted into the Database if it's a primitive type e.g. `String`, `Array` etc. Complex types e.g. Ruby objects won't be inserted. It's up to you to ensure the data you want inserted, can be inserted.
 - Once inserted into the Database, you can search a `Wgit::Document`'s extractor attributes by updating the Database's *text search index*. See the [Database Example](#Database-Example) for more information.
 
 ## Caveats
 
-Below are some points to keep in mind when using Wgit:
+Below are some general points to keep in mind when using Wgit:
 
 - All absolute `Wgit::Url`'s must be prefixed with an appropiate protocol e.g. `https://` etc.
 - By default, up to 5 URL redirects will be followed; this is [configurable](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit/Crawler#redirect_limit-instance_method) however.
