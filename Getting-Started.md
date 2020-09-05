@@ -120,8 +120,6 @@ extract(
 end
 
 connection_string 'mongodb://rubyapp:abcdef@localhost/crawler'
-clear_db!
-
 index
 ```
 
