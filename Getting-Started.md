@@ -2,7 +2,7 @@
 
 Wgit is a HTML web crawler, written in Ruby, that allows you to programmatically extract the data you want from the web.
 
-Wgit was primarily designed to crawl static HTML websites to index and search their content - providing the basis of any search engine; but Wgit is suitable for many application domains including:
+Wgit was primarily designed to crawl static HTML websites to index and  search their content - providing the basis of any search engine; but Wgit is suitable for many application domains including:
 
 - URL parsing
 - Document content extraction (data mining)
@@ -27,27 +27,21 @@ Only MRI Ruby is tested and supported, but Wgit may work with other Ruby impleme
 
 Currently, the required MRI Ruby version is:
 
-`~> 2.5` a.k.a. `>= 2.5 && < 3`
+`~> 2.5` (a.k.a.) `>= 2.5 && < 3`
 
 ### Using Bundler
 
-Add this line to your application's `Gemfile`:
-
-```ruby
-gem 'wgit'
-```
-
-And then execute:
-
-    $ bundle
+    $ bundle add wgit
 
 ### Using RubyGems
 
     $ gem install wgit
 
-Verify the install by using the executable (to start an REPL session):
+### Verify
 
     $ wgit
+
+Calling the installed executable will start an REPL session.
 
 ## Basic Usage
 
