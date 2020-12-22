@@ -68,6 +68,6 @@ How it works:
 
 - Only the `start` method (providing the URL(s) to crawl) is required.
 - The `mode` method specifies which `Wgit::Crawler` method to call - defaulting to `crawl` - which crawls a single URL/page.
-- When crawling/indexing a site, by default all `<a>` href URLs are followed - you can override this with `follow` XPath.
+- When crawling/indexing a site, by default all internal `<a>` href URLs are followed - you can override this with `follow` XPath.
 - Any defined extractors will be callable on the `doc` passed to `parse` - which is called for every crawled URL/page.
 - Your crawler class must define a `parse(doc)` method which yields some data. You then have access to this data when you `run` your crawler. The `parse` method provides an additional layer of abstraction over the typical DSL use case.
