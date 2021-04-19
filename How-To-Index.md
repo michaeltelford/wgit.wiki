@@ -28,7 +28,7 @@ doc.search q # => ["Fast web pages for everybody.", ...] etc.
 - `Wgit::Database#search` returns us the matching Documents from the Database.
 - `Wgit::Document#search` returns us the matching text from *that* Document.
 
-The above logic can be used to easily build a search engine! Check out this demo search engine - built using Wgit and Sinatra - deployed to Heroku. Heroku's free tier is used so the initial page load may be slow. Try searching for "Matz" or something else that's Ruby related.
+The above logic can be used to easily build a search engine! Check out this [demo search engine](https://search-engine-rb.herokuapp.com/search) - built using Wgit and Sinatra - deployed to Heroku. Heroku's free tier is used so the initial page load may be slow. Try searching for "Matz" or something else that's Ruby related.
 
 ---
 
