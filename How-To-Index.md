@@ -32,7 +32,7 @@ The above logic can be used to easily build a search engine! Check out this [dem
 
 ---
 
-With [`Wgit::Indexer`](https://www.rubydoc.info/github/michaeltelford/wgit/Wgit/Indexer) you can index a page, site or the entire World Wide Web using a different method for each:
+With [`Wgit::Indexer`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) you can index a page, site or the entire World Wide Web using a different method for each:
 
 | Indexer Method | Effect |
 | --- | --- |
