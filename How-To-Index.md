@@ -1,4 +1,4 @@
-The [`Wgit::Indexer`](https://www.rubydoc.info/github/michaeltelford/wgit/Wgit/Indexer) class provides a means to *index* the web. Indexing means crawling one or more web pages and inserting their contents into a Database. Once stored in a Database, each document's content can be searched.
+The [`Wgit::Indexer`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) class provides a means to *index* the web. Indexing means crawling one or more web pages and inserting their contents into a Database. Once stored in a Database, each document's content can be searched.
 
 This article demonstrates this process. Consider the following:
 
@@ -40,13 +40,13 @@ With [`Wgit::Indexer`](https://www.rubydoc.info/github/michaeltelford/wgit/Wgit/
 | `Wgit::Indexer#index_site` | Crawls and stores an entire site's HTML pages. |
 | `Wgit::Indexer#index_www` | Crawls one site at a time, storing its external URL's to be crawled in later iterations. This goes on until no more external URL's are left to be crawled (which will likely never happen), the Database runs out of space or you manually kill the crawl. |
 
-The `Wgit::DSL` module provides convenience methods for calling these Indexer methods underneath, without having to initialise your own `Wgit::Database` and `Wgit::Indexer` instances. See the [Wgit::DSL module docs](https://www.rubydoc.info/github/michaeltelford/wgit/Wgit/DSL) for more information.
+The `Wgit::DSL` module provides convenience methods for calling these Indexer methods underneath, without having to initialise your own `Wgit::Database` and `Wgit::Indexer` instances. See the [Wgit::DSL module docs](https://www.rubydoc.info/gems/wgit/Wgit/DSL) for more information.
 
 ---
 
 So far we've indexed and searched the visual text on a page. But what if we want to index and search the content of a specific page element? No problem, you simply [define an extractor](https://github.com/michaeltelford/wgit/wiki/Getting-Started#2-serialising-specific-html-elements-via-document-extractors), re-index and search.
 
-The Document content that gets inserted into the Database depends on the [`Wgit::Model`](https://www.rubydoc.info/github/michaeltelford/wgit/Wgit/Model) module; but as a rule of thumb, most `Wgit::Document` instance variables will be inserted as key-value pairs. Because of this, your defined extractors (which define instance variables on the `Wgit::Document`) will also be inserted into the Database when indexed, meaning they too can be searched.
+The Document content that gets inserted into the Database depends on the [`Wgit::Model`](https://www.rubydoc.info/gems/wgit/Wgit/Model) module; but as a rule of thumb, most `Wgit::Document` instance variables will be inserted as key-value pairs. Because of this, your defined extractors (which define instance variables on the `Wgit::Document`) will also be inserted into the Database when indexed, meaning they too can be searched.
 
 Let's take another example. This time, we specifically want to index the `<code>` snippets of the site. **Note** that while the code snippets will also appear in the *text* field, we want to store the *code* in its own field so we can search against it **exclusively**.
 
