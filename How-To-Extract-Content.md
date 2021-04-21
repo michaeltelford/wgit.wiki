@@ -64,7 +64,7 @@ Document extractors have the following characteristics to consider:
 - Extractors once defined, will fire for **all** crawled documents, extracting the content if found. That's why `define_extractor` is a class (not instance) method on `Wgit::Document`.
 - Defined extractors are useful for indexing (saving documents to a database) because they define instance vars which will automatically be inserted into the database. These vars will then be re-serialised when loading documents from the database, meaning your extracted data will persist throughout the life-cycle of your application.
 
-Check out the [`Wgit::Document.define_extractor`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit%2FDocument.define_extractor) docs for more information.
+Check out the [`Wgit::Document.define_extractor`](https://www.rubydoc.info/gems/wgit/Wgit%2FDocument.define_extractor) docs for more information.
 
 ## Wgit::Document#extract
 
