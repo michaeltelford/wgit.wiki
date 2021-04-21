@@ -32,7 +32,7 @@ The Wgit DSL is typically used for quickly writing scripts that extract data fro
 
 When you `include Wgit::DSL`, you include its defined methods and instance vars. All DSL instance vars and constants are prefixed with `dsl_` to avoid conflicts. It's up to you to ensure the methods don't override other definitions in your code however. If in doubt, use the Wgit API instead - which is prefixed with the `Wgit::` namespace.
 
-Check out the DSL's [yardocs](https://www.rubydoc.info/github/michaeltelford/wgit/Wgit/DSL) for the full list of available methods.
+Check out the DSL's [yardocs](https://www.rubydoc.info/gems/wgit/Wgit/DSL) for the full list of available methods.
 
 ---
 
