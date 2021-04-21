@@ -62,7 +62,7 @@ indexer.index_site 'https://vlang.io/'.to_url
 
 This will index the site vlang.io, storing each crawled HTML document into the Database. The stored documents will each contain our defined *`code`* field; consisting of an array of strings representing the code snippets extracted from that page.
 
-**Don't forget**, in order to search the Database's `code` snippets, we need to add the *code* field to our *text search index* (described in [Configuring MongoDB](https://github.com/michaeltelford/wgit/wiki/Getting-Started#configuring-mongodb)). Changing the index to `{ "code": "text" }` means we're searching solely against the *code* field. We can update the text index programmatically using Wgit with:
+**Don't forget**, in order to search the Database's `code` snippets, we need to add the *code* field to our *text search index* (described in [Configuring MongoDB](https://github.com/michaeltelford/wgit/wiki/Getting-Started#configuring-mongodb-manually)). Changing the index to `{ "code": "text" }` means we're searching solely against the *code* field. We can update the text index programmatically using Wgit with:
 
 ```ruby
 indexer.database.text_index = [:code]
