@@ -81,7 +81,7 @@ results.first # => "ial materials involving war, spying and corruption.
 Below are some practical examples of Wgit in use.
 ### WWW HTML Indexer
 
-See the [`Wgit::Indexer#index_www`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit%2Eindex_www) documentation and source code for an already built example of a WWW HTML indexer. It will crawl any external URL's (in the database) and index their HTML for later use, be it searching or otherwise. It will literally crawl the WWW forever if you let it!
+See the [`Wgit::Indexer#index_www`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer#index_www-instance_method) documentation and source code for an already built example of a WWW HTML indexer. It will crawl any external URL's (in the database) and index their HTML for later use, be it searching or otherwise. It will literally crawl the WWW forever if you let it!
 
 See the [Database Example](#Database-Example) for information on how to configure a database for use with Wgit.
 
@@ -368,7 +368,7 @@ doc.stats # => {
 # }
 ```
 
-See the [Wgit::Document.define_extractor](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit%2FDocument.define_extractor) docs for more information.
+See the [Wgit::Document.define_extractor](https://www.rubydoc.info/gems/wgit/Wgit%2FDocument.define_extractor) docs for more information.
 
 **Extractor Notes**:
 
@@ -381,5 +381,5 @@ See the [Wgit::Document.define_extractor](https://www.rubydoc.info/github/michae
 Below are some general points to keep in mind when using Wgit:
 
 - All absolute `Wgit::Url`'s must be prefixed with an appropiate protocol e.g. `https://` etc.
-- By default, up to 5 URL redirects will be followed; this is [configurable](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit/Crawler#redirect_limit-instance_method) however.
+- By default, up to 5 URL redirects will be followed; this is [configurable](https://www.rubydoc.info/gems/wgit/Wgit/Crawler#redirect_limit-instance_method) however.
 - IRI's (URL's containing non ASCII characters) **are** supported and will be normalised/escaped prior to being crawled.
