@@ -1,4 +1,4 @@
-The [`Wgit::Crawler`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit/Crawler) class provides a means of crawling a HTTP endpoint and returning its response content for serialization.
+The [`Wgit::Crawler`](https://www.rubydoc.info/gems/wgit/Wgit/Crawler) class provides a means of crawling a HTTP endpoint and returning its response content for serialization.
 
 By default, the `crawl_*` methods will follow HTTP URL redirects (e.g 301's) but this is configurable. This article describes the different redirect behavior and how to use it in your application.
 
@@ -49,7 +49,7 @@ The logs show the redirect happening under the hood:
 
 So what other Symbols can we pass to `follow_redirects:` and how do they affect the redirect logic?
 
-The answer lies in the [`Wgit::Url#relative?`](https://www.rubydoc.info/github/michaeltelford/wgit/master/Wgit%2FUrl:relative%3F) method and its `opts:` named parameter values. See its docs for the most up to date options.
+The answer lies in the [`Wgit::Url#relative?`](https://www.rubydoc.info/gems/wgit/Wgit%2FUrl:relative%3F) method and its `opts:` named parameter values. See its docs for the most up to date options.
 
 At the time of writing, any one of these `follow_redirects:` Symbol values can be used:
 
