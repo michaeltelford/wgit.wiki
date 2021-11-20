@@ -2,7 +2,7 @@
 - Run `toys rubocop -a` (if necessary), manually verifying the changes.
 - Update standalone files (if necessary): `README.md`, `wgit.gemspec` etc.
 - Increment the version number (in `version.rb`) and update the `CHANGELOG.md`.
-- Run `bundle` to update the dependencies.
+- Run `bundle` to update the dependencies and the version number.
 - Run `toys compile` and ensure acceptable warnings.
 - Run `toys ci` and ensure it passes.
 - Commit changes.
