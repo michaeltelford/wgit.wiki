@@ -69,8 +69,9 @@ How it works:
 - You **must** call the `start` DSL method to define the URLs to crawl.
 - Your crawler class **must** define a `#parse(doc)` method which can optionally `yield` some data. You then have access to this data via a block when you `run` your crawler.
 - Any defined `extract`ors will be callable on the `doc` passed to `parse` - which is called for every crawled URL/page.
-- The `mode` DSL method specifies which `Wgit::Crawler` method to call, defaulting to `crawl` - which crawls a single URL/page.
+- The `mode` DSL method specifies which `Wgit::Crawler/Indexer` method to call, defaulting to `crawl` - which crawls a single URL/page.
 - When crawling a site, by default all internal `<a>` href URLs are followed - you can override this with `follow` XPath.
+- If indexing a site (crawling and then saving to a database), don't forget to set the `connection_string`.
 - Define `#initialize`, `#setup` and `#teardown` methods as needed inside your class. These methods are called before and after the crawl.
 - The `run` method returns the created instance of your class for convienence. You can use this to query your class after the crawl has completed.
 - Call `self.class.<dsl_method>` as needed from inside your class's instance methods e.g. `self.class.last_response` etc.
