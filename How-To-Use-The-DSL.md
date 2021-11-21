@@ -75,3 +75,88 @@ How it works:
 - Define `#initialize`, `#setup` and `#teardown` methods as needed inside your class. These methods are called before and after the crawl.
 - The `run` method returns the created instance of your class for convienence. You can use this to query your class after the crawl has completed.
 - Call `self.class.<dsl_method>` as needed from inside your class's instance methods e.g. `self.class.last_response` etc.
+
+Here's another example of a class based DSL crawler (using some of the above points):
+
+```ruby
+#!/bin/ruby
+
+require "wgit"
+
+$url = "https://txti.es"
+$connection_string = "mongodb://rubyapp:abcdef@localhost/crawler"
+
+class WebsiteCrawler < Wgit::Base
+  connection_string $connection_string
+  start $url
+  mode :index_site
+
+  def initialize
+    @page_count = 0
+    @total_time = 0
+  end
+
+  def parse(doc)
+    puts_info(doc)
+
+    @page_count += 1
+    @total_time += self.class.last_response.total_time
+  end
+
+  def teardown
+    puts "Finished crawling #{$url} (#{@page_count} pages in #{@total_time})"
+  end
+
+  private
+
+  def puts_info(doc)
+    puts doc.title || "No title"
+    puts doc.description&.[](0..100) || "No description"
+    puts doc.stats
+    puts doc.url
+    puts
+  end
+end
+
+if __FILE__ == $0
+  WebsiteCrawler.run
+end
+```
+
+Which will insert the crawled pages into the database and output:
+
+```text
+txti - Fast web pages for everybody
+No description
+{:url=>15, :html=>3706, :links=>4, :text=>9, :text_bytes=>192, :author=>14, :title=>35}
+https://txti.es
+
+About txti
+No description
+{:url=>21, :html=>1834, :links=>4, :text=>14, :text_bytes=>826, :title=>10}
+https://txti.es/about
+
+How to use txti
+No description
+{:url=>19, :html=>3804, :links=>7, :text=>49, :text_bytes=>2456, :title=>15}
+https://txti.es/how
+
+txti - Terms of Service
+No description
+{:url=>21, :html=>11589, :links=>1, :text=>42, :text_bytes=>10481, :title=>23}
+https://txti.es/terms
+
+Made via txti.es:
+Images in txti
+All images will be centered and start on a new line (so text doesn't flow around them.
+{:url=>22, :html=>2335, :links=>3, :text=>8, :text_bytes=>658, :author=>7, :title=>17, :description=>203}
+https://txti.es/images
+
+Made via txti.es:
+Images in txti
+All images will be centered and start on a new line (so text doesn't flow around them.
+{:url=>29, :html=>2155, :links=>1, :text=>4, :text_bytes=>536, :author=>7, :title=>17, :description=>203}
+https://txti.es/images/images
+
+Finished crawling https://txti.es (6 pages in 1.035418)
+```
