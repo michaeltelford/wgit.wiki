@@ -36,7 +36,7 @@ Check out the DSL's [yardocs](https://www.rubydoc.info/gems/wgit/Wgit/DSL) for t
 
 ---
 
-An alternative method of using the DSL is by subclassing `Wgit::Base` - which `extend`s `Wgit::DSL` underneath. The syntax of which is similar to the [Kimura](https://github.com/vifreefly/kimuraframework) framework.
+An alternative method of using the DSL is by subclassing `Wgit::Base` - which `extend`s `Wgit::DSL` underneath. The syntax of which is similar to the [Kimura](https://github.com/vifreefly/kimuraframework) framework. This approach can provide an additional layer of abstraction over the typical DSL use case from above.
 
 ```ruby
 class QuotesCrawler < Wgit::Base
@@ -66,11 +66,11 @@ end
 
 How it works:
 
-- Only the `start` method (providing the URL(s) to crawl) is required.
-- The `mode` method specifies which `Wgit::Crawler` method to call - defaulting to `crawl` - which crawls a single URL/page.
+- You **must** call the `start` DSL method to define the URLs to crawl.
+- Your crawler class **must** define a `#parse(doc)` method which can optionally `yield` some data. You then have access to this data via a block when you `run` your crawler.
+- Any defined `extract`ors will be callable on the `doc` passed to `parse` - which is called for every crawled URL/page.
+- The `mode` DSL method specifies which `Wgit::Crawler` method to call, defaulting to `crawl` - which crawls a single URL/page.
 - When crawling a site, by default all internal `<a>` href URLs are followed - you can override this with `follow` XPath.
-- Any defined extractors will be callable on the `doc` passed to `parse` - which is called for every crawled URL/page.
-- Your crawler class **must** define a `parse(doc)` method which can optionally yield some data. You then have access to this data when you `run` your crawler. The `parse` method provides an additional layer of abstraction over the typical DSL use case.
-- Use `self.class.<dsl_method>` as needed from inside your class.
-- The `run` method returns the created instance of your class for convienence.
-- Use `initialize`, `setup` and `teardown` as needed from within your class. The latter two methods are called before and after the crawl.
+- Define `#initialize`, `#setup` and `#teardown` methods as needed inside your class. These methods are called before and after the crawl.
+- The `run` method returns the created instance of your class for convienence. You can use this to query your class after the crawl has completed.
+- Call `self.class.<dsl_method>` as needed from inside your class's instance methods e.g. `self.class.last_response` etc.
