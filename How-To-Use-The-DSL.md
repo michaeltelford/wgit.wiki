@@ -83,7 +83,7 @@ Here's another example of a class based DSL crawler (using some of the above poi
 
 require "wgit"
 
-# Remove the index logging.
+# Suppress the index logging.
 Wgit.logger.level = Logger::WARN
 
 $url = "https://txti.es"
@@ -97,6 +97,11 @@ class WebsiteIndexer < Wgit::Base
   def initialize
     @page_count = 0
     @total_time = 0
+  end
+
+  def setup
+    puts "Starting to crawl/index #{$anaeko}..."
+    puts
   end
 
   def parse(doc)
@@ -130,6 +135,8 @@ end
 Which will insert the crawled pages into the database and output:
 
 ```text
+Starting to crawl/index https://txti.es...
+
 txti - Fast web pages for everybody
 No description
 {:url=>15, :html=>3706, :links=>4, :text=>9, :text_bytes=>192, :author=>14, :title=>35}
