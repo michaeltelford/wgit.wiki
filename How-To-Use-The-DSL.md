@@ -100,7 +100,7 @@ class WebsiteIndexer < Wgit::Base
   end
 
   def setup
-    puts "Starting to crawl/index #{$anaeko}..."
+    puts "Starting to crawl/index #{$url}..."
     puts
   end
 
