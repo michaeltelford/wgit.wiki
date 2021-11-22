@@ -100,10 +100,11 @@ class WebsiteIndexer < Wgit::Base
   end
 
   def parse(doc)
-    puts_info(doc)
-
-    @page_count += 1
     @total_time += self.class.last_response.total_time
+    return if doc.empty?
+
+    puts_info(doc)
+    @page_count += 1
   end
 
   def teardown
