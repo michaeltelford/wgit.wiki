@@ -83,13 +83,16 @@ Here's another example of a class based DSL crawler (using some of the above poi
 
 require "wgit"
 
+# Remove the index logging.
+Wgit.logger.level = Logger::WARN
+
 $url = "https://txti.es"
 $connection_string = "mongodb://rubyapp:abcdef@localhost/crawler"
 
-class WebsiteCrawler < Wgit::Base
+class WebsiteIndexer < Wgit::Base
   connection_string $connection_string
-  start $url
   mode :index_site
+  start $url
 
   def initialize
     @page_count = 0
@@ -119,7 +122,7 @@ class WebsiteCrawler < Wgit::Base
 end
 
 if __FILE__ == $0
-  WebsiteCrawler.run
+  WebsiteIndexer.run
 end
 ```
 
