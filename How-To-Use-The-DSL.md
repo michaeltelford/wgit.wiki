@@ -73,14 +73,12 @@ How it works:
 - When crawling a site, by default all internal `<a>` href URLs are followed - you can override this with `follow` XPath.
 - If indexing a site (crawling and then saving to a database), don't forget to set the `connection_string`.
 - Define `#initialize`, `#setup` and `#teardown` methods as needed inside your class. These methods are called before and after the crawl.
-- The `run` method returns the created instance of your class for convienence. You can use this to query your class after the crawl has completed.
 - Call `self.class.<dsl_method>` as needed from inside your class's instance methods e.g. `self.class.last_response` etc.
+- The `run` method returns the created instance of your class for convienence. You can use this to query your class after the crawl has completed.
 
 Here's another example of a class based DSL crawler (using some of the above points):
 
 ```ruby
-#!/bin/ruby
-
 require "wgit"
 
 # Suppress the index logging.
@@ -94,13 +92,15 @@ class WebsiteIndexer < Wgit::Base
   mode :index_site
   start $url
 
+  attr_reader :page_count, :total_time
+
   def initialize
     @page_count = 0
     @total_time = 0
   end
 
   def setup
-    puts "Starting to crawl/index #{$url}..."
+    puts "Starting to index #{$url}..."
     puts
   end
 
@@ -113,7 +113,7 @@ class WebsiteIndexer < Wgit::Base
   end
 
   def teardown
-    puts "Finished crawling #{$url} (#{@page_count} pages in #{@total_time})"
+    puts "Finished indexing #{$url} (#{@page_count} pages in #{@total_time})"
   end
 
   private
@@ -128,46 +128,48 @@ class WebsiteIndexer < Wgit::Base
 end
 
 if __FILE__ == $0
-  WebsiteIndexer.run
+  indexer = WebsiteIndexer.run
+  puts "On average, one page was indexed every #{indexer.total_time / indexer.page_count} ms"
 end
 ```
 
 Which will insert the crawled pages into the database and output:
 
 ```text
-Starting to crawl/index https://txti.es...
+Starting to index https://txti.es...
 
 txti - Fast web pages for everybody
 No description
-{:url=>15, :html=>3706, :links=>4, :text=>9, :text_bytes=>192, :author=>14, :title=>35}
+{:url=>15, :html=>3706, :text=>9, :text_bytes=>192, :links=>4, :title=>35, :author=>14}
 https://txti.es
 
 About txti
 No description
-{:url=>21, :html=>1834, :links=>4, :text=>14, :text_bytes=>826, :title=>10}
+{:url=>21, :html=>1834, :text=>14, :text_bytes=>826, :links=>4, :title=>10}
 https://txti.es/about
 
 How to use txti
 No description
-{:url=>19, :html=>3804, :links=>7, :text=>49, :text_bytes=>2456, :title=>15}
+{:url=>19, :html=>3804, :text=>49, :text_bytes=>2456, :links=>7, :title=>15}
 https://txti.es/how
 
 txti - Terms of Service
 No description
-{:url=>21, :html=>11589, :links=>1, :text=>42, :text_bytes=>10481, :title=>23}
+{:url=>21, :html=>11589, :text=>42, :text_bytes=>10481, :links=>1, :title=>23}
 https://txti.es/terms
 
 Made via txti.es:
 Images in txti
 All images will be centered and start on a new line (so text doesn't flow around them.
-{:url=>22, :html=>2335, :links=>3, :text=>8, :text_bytes=>658, :author=>7, :title=>17, :description=>203}
+{:url=>22, :html=>2335, :text=>8, :text_bytes=>658, :links=>3, :description=>203, :title=>17, :author=>7}
 https://txti.es/images
 
 Made via txti.es:
 Images in txti
 All images will be centered and start on a new line (so text doesn't flow around them.
-{:url=>29, :html=>2155, :links=>1, :text=>4, :text_bytes=>536, :author=>7, :title=>17, :description=>203}
+{:url=>29, :html=>2155, :text=>4, :text_bytes=>536, :links=>1, :description=>203, :title=>17, :author=>7}
 https://txti.es/images/images
 
-Finished crawling https://txti.es (6 pages in 1.035418)
+Finished indexing https://txti.es (6 pages in 0.913512)
+On average, one page was indexed every 0.152252 ms
 ```
