@@ -39,7 +39,7 @@ end
 
 Remember that the block passed to `#crawl_site` is the only way to interact with each crawled web document. The return value is an Array of unique external URL's (to other sites) extracted while crawling the site; these are typically used by `Wgit::Indexer` to crawl other sites later on.
 
-As with any Ruby block, you can `break` out of it cancelling the crawl.
+As with any Ruby block, you can `break` out of it cancelling the crawl or call `next` to start the next iteration of the crawl early.
 
 ## Filtering URLs By Path
 
@@ -81,13 +81,16 @@ crawled.none? { |url| url.end_with?('_history') } # => true
 
 `Wgit::Crawler#crawl_site` won't crawl the same URL twice unless a redirect is involved. For example, let's say `/location` gets crawled, then `/redirect`, which redirects back to `/location`. In this case `/location` will be crawled twice because only the original URL (in this case `/redirect`) gets checked. The exception to this rule is external redirects (to a different host), which are not allowed and will not be followed by `#crawl_site`.
 
-If you want to record the unique URLs on a host, then you can do the following:
+If you want to record the unique URLs on a host, then you can use a `Set`:
 
 ```ruby
 # Let's record all the unique pages on a host to determine the size of the site.
 crawled = Set.new # Sets are guaranteed to be unique.
 
-crawler.crawl_site(url) { |doc| crawled << doc.url }
+crawler.crawl_site(url) do |doc|
+  # The doc.url here is the final redirected-to url, not the original.
+  crawled << doc.url
+end
 
 size = crawled.size < 50 ? 'small' : 'large'
 puts "#{url} is a #{size} site."
