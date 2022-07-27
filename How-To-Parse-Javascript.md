@@ -21,7 +21,7 @@ require 'wgit/core_ext'
 # DuckDuckGo uses JavaScript to dynamically render search results.
 # Let's crawl and extract the top 10 search results for "aid workers".
 url   = 'https://duckduckgo.com/?q=aid+workers'.to_url
-xpath = '//div[contains(@class, "result__body")]'
+xpath = '//article[contains(@data-testid, "result")]'
 
 # Print the HTML size, number of search results and crawl duration.
 benchmark = lambda do |doc|
