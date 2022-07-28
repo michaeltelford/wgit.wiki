@@ -8,6 +8,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Secondary
 
+- Add `Doument#remove_extractors` which does this: `extractors.each { |name| remove_extractor(name) }`
 - Add `Document#content_type` to class and DB model.
 - Add `Url#ip_address` to class and DB model.
 
