@@ -93,6 +93,10 @@ Wgit uses itself to download and save webpages to disk (used in tests). See the 
 
 The `broken_link_finder` gem uses Wgit under the hood to find and report a website's broken links. Check out its [repository](https://github.com/michaeltelford/broken_link_finder) for more details.
 
+### Clean HTML Reader
+
+This [gist](https://gist.github.com/michaeltelford/7424bc1c008b813d77fb98cdb25ecece) takes a URL, crawls it and extracts the meaningful content without annoyances like cookie banners, popups, ads etc. It writes a clean HTML file for you to open in any browser.
+
 ### Index Search Results
 
 Perform a Bing search (using the `q` URL param) and index the query and results to a database for future processing. This example uses the `Wgit::DSL` for convenience but you can use the API to do the same thing if you'd prefer.
@@ -109,7 +113,7 @@ extract(
   :results, "//li[@class='b_algo']",
   singleton: false, text_content_only: false
 ) do |results|
-    # Map the results into a preferrable format.
+    # Map the results into a preferable format.
     results.map do |result|
       {
         title: result.at_xpath('./h2/a').content,
