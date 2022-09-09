@@ -36,7 +36,7 @@ With [`Wgit::Indexer`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) you can 
 
 | Indexer Method | Effect |
 | --- | --- |
-| `Wgit::Indexer#index_page` | Crawls and stores a single HTML page. |
+| `Wgit::Indexer#index_url` | Crawls and stores a single HTML page. |
 | `Wgit::Indexer#index_site` | Crawls and stores an entire site's HTML pages. |
 | `Wgit::Indexer#index_www` | Crawls one site at a time, storing its external URL's to be crawled in later iterations. This goes on until no more external URL's are left to be crawled (which will likely never happen), the Database runs out of space or you manually kill the crawl. |
 
