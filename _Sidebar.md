@@ -10,6 +10,7 @@
 - [[How To Multi-Thread]]
 - [[How To Parse A URL]]
 - [[How To Parse Javascript]]
+- [How To Use A Database](https://github.com/michaeltelford/wgit/wiki/Getting-Started#Database-Example)
 - [[How To Use Last Response]]
 - [[How To Use The DSL]]
 - [[How To Use The Executable]]
