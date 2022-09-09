@@ -185,7 +185,7 @@ end
 
 ## Database Example
 
-The next example requires a configured database instance. The use of a database for Wgit is entirely optional however and isn't required for crawling or URL parsing etc. A database is only needed when indexing (inserting crawled data into the database).
+The next example requires a configured database instance. The use of a database with Wgit is entirely optional however and isn't required for crawling or URL parsing etc. A database is only needed when indexing (inserting crawled data into the database, for searching etc).
 
 Currently, the only supported DBMS is MongoDB. See [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) for a (small) free account or provide your own MongoDB instance. Take a look at the [mongo-wgit](https://hub.docker.com/r/michaeltelford/mongo-wgit) Docker image for an already configured example database; the source of which can be found in the [`./docker`](https://github.com/michaeltelford/wgit/tree/master/docker) directory of this repository.
 
@@ -199,7 +199,9 @@ The following versions of MongoDB are currently supported:
 
 ### Data Model
 
-The data model for Wgit is deliberately simplistic. The MongoDB collections consist of:
+To use Wgit with a Database you need to have an existing MongoDB instance. The name of the database can be anything you like, but remember to correctly identify the database using its name in the connection string.
+
+Within the database (usually named `crawler`), we will create two MongoDB collections:
 
 | Collection  | Purpose                                         | Wgit Class       |
 | ----------- | ----------------------------------------------- | ---------------- |
