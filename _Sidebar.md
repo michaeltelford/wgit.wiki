@@ -2,7 +2,6 @@
 
 - [How To Get Started](https://github.com/michaeltelford/wgit/wiki/Getting-Started)
 
----
 
 - [[How To Crawl A Website]]
 - [[How To Crawl Locally]]
