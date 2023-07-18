@@ -8,9 +8,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Secondary
 
-- Updated `README` to include the output of the quotes example.
-- Add `Document.remove_extractors` which does this: `extractors.each { |name| remove_extractor(name) }`
-- Add custom #inspect method to Url and Document classes.
 - Add `Document#content_type` to class and DB model.
 - Add `Url#ip_address` to class and DB model.
 
