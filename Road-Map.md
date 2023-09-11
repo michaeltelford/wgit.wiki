@@ -18,3 +18,4 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Experiments
 
 - Try out lightweight alternatives to `nokogiri` e.g. `ox`, `rexml` etc. How much lighter are they as a dep? How much faster - benchmark? How much code needs changed? Do they provide as much functionality? Do they require native C extensions?
+- Try out `#find_nearest_anchor(text_search_result)` which could be used by search engines to give more accurate search results.
