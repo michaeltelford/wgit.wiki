@@ -1,6 +1,6 @@
-Wgit doesn't abide by the contents of a websites `robots.txt` file when crawling by default. But the Wgit library makes it easy to do in your own crawl using the `Wgit::Robots::Parser` class. We advise that anybody using Wgit abides by `robots.txt` rules when crawling!
+Wgit doesn't abide by the contents of a websites `robots.txt` file when crawling by default. But the Wgit library makes it easy to do so in your own crawls by using the `Wgit::Robots::Parser` class. We advise that anybody using Wgit abides by `robots.txt` rules when crawling!
 
-Consider this script as an example:
+Consider the following script as an example, which crawls and parses https://www.buzzfeed.com/robots.txt:
 
 > robots.rb
 ```ruby
@@ -75,4 +75,4 @@ User-agent: wgit
 Disallow: *
 ```
 
-But note that this rule will only be applied if the developer using Wgit has followed the above advice and honours the `robots.txt` file.
+But note that this rule will only be applied if the developer using Wgit has followed the above advice and honours the `robots.txt` file during their crawls.
