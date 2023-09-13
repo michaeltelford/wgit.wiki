@@ -14,6 +14,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Refactoring
 
 - Use `refine` instead of `core_ext`.
+- Add a `Wgit::Database` module and rename the current `Database` class to `MongoDB`. Gives better namespacing this way. Could also add a parent `DatabaseAdapter` class which `MongoDB` and other DB implementations inherit from.
 
 ## Experiments
 
