@@ -25,7 +25,7 @@ puts crawl_opts
 # => {:allow_paths=>[], :disallow_paths=>["/buzz/*.xml$", "/category/*.xml$", "/mobile/", "*?s=bpage-next", "*?s=lightbox", "*?s=feedpager", "/fabordrab/", "/bfmp/", "/buzzfeed/", "/contest", "/contests", "/_ga/", "/static/", "/dashboard/", "/plugin/", "/api/", "/buzzfeed/api/", "/embed/", "/_comments/", "/bookmarks/", "/drafts/", "/bpage-preview/", "/cms_preview_ui/", "/cms_preview_ui_static/", "/search/"]}
 
 # Abide by the rules set for Wgit when crawling the site.
-exit(0) if parser.banned?
+exit(0) if parser.no_index?
 crawler.crawl_site(url, **crawl_opts) do |doc|
   # Temp break to exit the crawl, for demonstration purposes.
   break
