@@ -83,7 +83,7 @@ Also note that Wgit doesn't support `User-agent` grouping e.g.
 ```text
 User-agent: a  # Wgit will ignore this user agent.
 User-agent: b
-disallow: /
+Disallow: /
 ```
 
 Give each user agent its own block with its own set of rules to ensure proper parsing by Wgit.
