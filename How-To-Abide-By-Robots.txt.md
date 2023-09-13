@@ -88,4 +88,4 @@ disallow: /
 
 Give each user agent its own block with its own set of rules to ensure proper parsing by Wgit.
 
-Also note that each line of a `robots.txt` file is treated as *case sensitive* and is parsed accordingly.
+Also note that each line of a `robots.txt` file is treated as *case sensitive* by Wgit and is parsed accordingly.
