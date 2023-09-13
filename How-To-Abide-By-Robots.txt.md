@@ -77,3 +77,13 @@ Disallow: *
 ```
 
 But note that this rule will only be applied if the developer using Wgit has followed the above advice and honours the `robots.txt` file during their crawls.
+
+Also note that Wgit doesn't support `User-agent` grouping e.g.
+
+```text
+User-agent: a  # Wgit will ignore this user agent.
+User-agent: b
+disallow: /
+```
+
+Give each user agent its own block with its own set of rules to ensure proper parsing by Wgit.
