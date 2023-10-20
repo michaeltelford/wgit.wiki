@@ -1,13 +1,13 @@
-When indexing (crawling and saving HTML to a Database), the rules set in a website's `robots.txt` file should always be abided by.
+When indexing (crawling and saving HTML to a Database), the rules set in a website's `robots.txt` file should always be honoured.
 
 Wgit does this by default when using one of the following indexing methods:
 
-- `Wgit::Indexer#index_www`
-- `Wgit::Indexer#index_site`
+- [`Wgit::Indexer#index_www`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer#index_www-instance_method)
+- [`Wgit::Indexer#index_site`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer#index_site-instance_method)
 
 If performing your own indexing using Wgit without calling one of these methods, we strongly encourage you to honour the indexing rules set out in the `robots.txt` file.
 
-You can do this by studing the above listed indexing methods and also by taking a look at the documentation and source code of the `Wgit::RobotsParser` class, which will take a `robots.txt` file contents and parse them into rules that apply to the Wgit indexing library. You can and should use this handy parser in your own indexing methods.
+You can do this by studying the above listed indexing methods and also by taking a look at the documentation and source code of the [`Wgit::RobotsParser`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) class, which will take a `robots.txt` file contents and parse them into rules that apply to the Wgit indexing library. You can and should use this handy parser in your own indexing methods.
 
 ---
 
