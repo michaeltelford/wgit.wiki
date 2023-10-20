@@ -46,6 +46,7 @@ etc.
 
 Note that Wgit doesn't support `User-agent` grouping e.g.
 
+> robots.txt
 ```text
 User-agent: a  # Wgit will ignore this user agent.
 User-agent: b
