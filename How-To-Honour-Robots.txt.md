@@ -25,7 +25,7 @@ Only rules applying to `*` or `wgit` `User-agent`s will be followed; any other i
 
 Treat the `wgit` rule block as a black list for pages you don't want indexed. If you don't mind Wgit indexing your entire site, then don't include a `wgit` block at all.
 
-You can make Wgit ignore your site completely by adding this to your sites `robots.txt` file:
+You can make Wgit ignore your site completely by adding this to your site:
 
 > robots.txt
 ```text
@@ -33,7 +33,7 @@ User-agent: wgit
 Disallow: *
 ```
 
-To disallow the `/login` and `/account` pages from being indexed, add this to your sites `robots.txt` file:
+To disallow the `/login` and `/account` pages from being indexed, add this to your site:
 
 > robots.txt
 ```text
