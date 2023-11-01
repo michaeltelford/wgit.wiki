@@ -44,15 +44,4 @@ Disallow: /account
 
 etc.
 
-Note that Wgit doesn't support `User-agent` grouping e.g.
-
-> robots.txt
-```text
-User-agent: a  # Wgit will ignore this user agent.
-User-agent: b
-Disallow: *
-```
-
-Give Wgit its own block with its own set of rules to ensure proper parsing. Each block is denoted by a blank line above and below it.
-
-Also note that each line of a `robots.txt` file is treated as *case sensitive* by Wgit and is parsed accordingly.
+Note that each line of a `robots.txt` file is treated as *case sensitive* by Wgit and is parsed accordingly.
