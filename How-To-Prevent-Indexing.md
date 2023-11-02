@@ -4,7 +4,7 @@ Wgit does this by default when using any [`Wgit::Indexer#index_*`](https://www.r
 
 If performing your own indexing using Wgit without calling one of these methods, we strongly encourage you to honour the indexing rules set out in the `robots.txt` file.
 
-You can do this by studying the [`Wgit::Indexer`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) class and by taking a look at the documentation and source code of the [`Wgit::RobotsParser`](https://www.rubydoc.info/gems/wgit/Wgit/RobotsParser) class; which takes a `robots.txt` file contents and parse them into rules that apply to the Wgit indexing library. You can and should use this handy parser in your own indexing methods.
+You can do this by studying the [`Wgit::Indexer`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) class and by taking a look at the documentation and source code of the [`Wgit::RobotsParser`](https://www.rubydoc.info/gems/wgit/Wgit/RobotsParser) class; which takes a `robots.txt` file contents and parse them into rules that apply to the Wgit indexing library. You can use this handy parser in your own indexing methods.
 
 ---
 
