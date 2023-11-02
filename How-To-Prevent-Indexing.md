@@ -1,13 +1,10 @@
 When indexing (crawling and saving HTML to a Database), the rules set in a website's `robots.txt` file should always be honoured.
 
-Wgit does this by default when using one of the following indexing methods:
-
-- [`Wgit::Indexer#index_www`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer#index_www-instance_method)
-- [`Wgit::Indexer#index_site`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer#index_site-instance_method)
+Wgit does this by default when using any [`Wgit::Indexer#index_*`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) method.
 
 If performing your own indexing using Wgit without calling one of these methods, we strongly encourage you to honour the indexing rules set out in the `robots.txt` file.
 
-You can do this by studying the above listed indexing methods and also by taking a look at the documentation and source code of the [`Wgit::RobotsParser`](https://www.rubydoc.info/gems/wgit/Wgit/RobotsParser) class, which will take a `robots.txt` file contents and parse them into rules that apply to the Wgit indexing library. You can and should use this handy parser in your own indexing methods.
+You can do this by studying the [`Wgit::Indexer`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) class and by taking a look at the documentation and source code of the [`Wgit::RobotsParser`](https://www.rubydoc.info/gems/wgit/Wgit/RobotsParser) class; which takes a `robots.txt` file contents and parse them into rules that apply to the Wgit indexing library. You can and should use this handy parser in your own indexing methods.
 
 ---
 
@@ -21,7 +18,7 @@ At present Wgit only cares about the following keys in a `robots.txt` file:
 
 All other keys are ignored.
 
-Only rules applying to `*` or `wgit` `User-agent`s will be followed; any other indexer rules will obviously be ignored.
+Only rules applying to `User-agent: *` or `User-agent: wgit` will be followed; any other indexer rules will obviously be ignored.
 
 Treat the `wgit` rule block as a black list for pages you don't want indexed. If you don't mind Wgit indexing your entire site, then don't include a `wgit` block at all.
 
