@@ -8,11 +8,11 @@
 - [[How To Derive Crawl Statistics]]
 - [[How To Extract Content]]
 - [[How To Handle Redirects]]
-- [[How To Honour Robots.txt]]
 - [[How To Index]]
 - [[How To Multi-Thread]]
 - [[How To Parse A URL]]
 - [[How To Parse Javascript]]
+- [[How To Prevent Indexing]]
 - [How To Use A Database](https://github.com/michaeltelford/wgit/wiki/Getting-Started#Database-Example)
 - [[How To Use Last Response]]
 - [[How To Use The DSL]]
