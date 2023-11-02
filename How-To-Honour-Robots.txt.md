@@ -33,7 +33,7 @@ User-agent: wgit
 Disallow: *
 ```
 
-To disallow the `/login` and `/account` pages from being indexed, add this to your site:
+To disallow certain pages, for example the `/login` and `/account` pages from being indexed, add this to your site:
 
 > robots.txt
 ```text
@@ -42,6 +42,9 @@ Disallow: /login
 Disallow: /account
 ```
 
-etc.
+---
 
-Note that each line of a `robots.txt` file is treated as *case sensitive* by Wgit and is parsed accordingly.
+In addition to having a `robots.txt` file on your webserver, you can tell Wgit to ignore certain pages of your site using the `noindex` field with either a:
+
+- Response header of `X-Robots-Tag: noindex`
+- HTML meta tag of `<meta name="robots" content="noindex">` or `<meta name="wgit" content="noindex">` (the former applies to all crawlers, the latter applies only to Wgit)
