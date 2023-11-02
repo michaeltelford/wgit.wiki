@@ -10,7 +10,7 @@ You can do this by studying the [`Wgit::Indexer`](https://www.rubydoc.info/gems/
 
 If you have a site and want to update your own `robots.txt` file with rules that apply to Wgit, see below.
 
-At present Wgit only cares about the following keys in a `robots.txt` file:
+At present Wgit only parses the following keys in a `robots.txt` file:
 
 - `User-agent`
 - `Allow`
@@ -38,6 +38,11 @@ User-agent: wgit
 Disallow: /login
 Disallow: /account
 ```
+
+Unsupported syntax includes:
+
+- `Disallow: /blah$` - The `$` will be ignored making the line: `Disallow: /blah`.
+- `Disallow: /blah # comment` - Comments starting with a `#` are supported but must be on their own line.
 
 ---
 
