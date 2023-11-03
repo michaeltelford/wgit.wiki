@@ -42,7 +42,6 @@ Disallow: /account
 Unsupported syntax includes:
 
 - `Disallow: /blah$` - The `$` will be ignored making the line: `Disallow: /blah`.
-- `Disallow: /blah # comment` - Comments starting with a `#` are supported but must be on their own line.
 
 ---
 
