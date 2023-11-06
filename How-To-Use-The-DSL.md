@@ -1,4 +1,4 @@
-The `Wgit::DSL` provides wrapper methods around the API for convenience, and its use is optional.
+The [`Wgit::DSL`](https://www.rubydoc.info/gems/wgit/Wgit/DSL) provides wrapper methods around the API for convenience, and its use is optional.
 
 ```ruby
 require 'wgit'
