@@ -11,5 +11,5 @@
 - Wait for and ensure the CI build passes.
 - Ensure the `README` badges are all green and looking good.
 - Run `bundle exec toys release` to tag, build and push everything to Github and Rubygems.
-- Verify the CI release build is green and that the gem is available on Rubygems.org.
+- Verify the CI release build is green and that the gem is available on [rubygems.org](https://rubygems.org/gems/wgit).
 - Clean up any obsolete branches (both local and remote).
