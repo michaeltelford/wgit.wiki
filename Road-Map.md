@@ -8,6 +8,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Secondary
 
+- Add the default for Urls to include a trailing slash e.g. `http://example.com` -> `http://example.com/` (with trailing slash). This would apply to all `Document#*_links` methods. Should we rewrite the Url string given to `Url.new`, to include a trailing slash? Probably not.
 - Add `Document#content_type` to class and DB model.
 - Add `Url#ip_address` to class and DB model.
 
