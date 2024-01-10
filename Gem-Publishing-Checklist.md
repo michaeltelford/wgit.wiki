@@ -1,4 +1,5 @@
 - Ensure a clean branch of `master` and create a `release` branch **--OR--** `git rebase -i master` into your existing development branch. Either way, no conflicts should exist and you should be happy with the commit history.
+- Run `bundle exec toys test infinite_crawl_loop` and ensure it's green.
 - Run `bundle exec toys rubocop -A` (if necessary), manually verifying the changes.
 - Update standalone files (if necessary): `README.md`, `wgit.gemspec` etc.
 - Increment the version number (in `version.rb`) and update the `CHANGELOG.md`.
