@@ -4,7 +4,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- Remove `@meta_robots` and `@meta_wgit` extractors in favor of `Document#no_index?` doing the extraction.
 - Add `Crawler#crawl_site(max_pages: n)` to enable a maximum crawl limit for a given site.
 
 ## Secondary
