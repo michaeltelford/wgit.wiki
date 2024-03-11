@@ -4,7 +4,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- Remove extractors `meta_robots` and `meta_wgit` in favour of `Document#no_index?` doing the extraction when called. The xpath extraction should only occur once e.g. `@meta_robots ||= xpath(...)`.
 - Add `Crawler#crawl_site(max_pages: n)` to enable a maximum crawl limit for a given site. Then update the wiki article `How-To-Crawl-A-Website`.
 
 ## Secondary
