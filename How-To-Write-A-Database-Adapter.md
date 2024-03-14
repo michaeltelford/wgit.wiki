@@ -3,7 +3,10 @@ Steps
 
 1. Create a subclass of `Wgit::Database::DatabaseAdapter` and copy it's "interface" method stubs e.g.
 
+> my_adapter.rb
 ```ruby
+require 'wgit'
+
 module Wgit::Database
   class MyAdapter < DatabaseAdapter
     # Paste the copied method stubs here...
@@ -16,7 +19,7 @@ end
 
 ```ruby
 require 'wgit'
-require_relative './my_db_adapter.rb'
+require_relative './my_adapter.rb'
 
 Wgit::Database.adapter_class = Wgit::Database::MyAdapter
 
