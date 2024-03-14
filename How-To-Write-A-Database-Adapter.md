@@ -1,7 +1,7 @@
 Steps
 -----
 
-1. Create a subclass of `Wgit::Database::DatabaseAdapter` and copy it's method stubs e.g.
+1. Create a subclass of `Wgit::Database::DatabaseAdapter` and copy it's "interface" method stubs e.g.
 
 ```ruby
 module Wgit::Database
