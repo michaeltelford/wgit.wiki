@@ -9,7 +9,7 @@ class Wgit::Database::MyAdapter < Wgit::Database::DatabaseAdapter
 end
 ```
 
-2. Implement the required methods by filling out the stubs with logic for your DB.
+2. Implement the required methods by filling out the stubs with logic for your DB. If you miss a method implementation you'll likely get a `NotImplementedError` during usage with Wgit.
 3. In your `main.rb` file do:
 
 ```ruby
