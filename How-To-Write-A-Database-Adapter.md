@@ -6,7 +6,7 @@ Steps
 ```ruby
 module Wgit::Database
   class MyAdapter < DatabaseAdapter
-    ...
+    # Paste the copied method stubs here...
   end
 end
 ```
@@ -20,7 +20,9 @@ require_relative './my_db_adapter.rb'
 
 Wgit::Database.adapter_class = Wgit::Database::MyAdapter
 
-# use Wgit with your new DB adapter implementation...
+# Use Wgit with your new DB adapter implementation...
 ```
 
 The order of statements above is important. First we require the `wgit` gem which will use MongoDB as the default DB adapter. Then we require our adapter and tell Wgit to use it instead.
+
+Now that you've implemented the required methods for Wgit to call your adapter, you can use Wgit as you would with it's default `Wgit::Database.adapter_class`. Feel free to add additional methods to your adapter as needed for your own purposes.
