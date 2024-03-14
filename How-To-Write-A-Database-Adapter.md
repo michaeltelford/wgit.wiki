@@ -21,4 +21,4 @@ Wgit::Database.adapter_class = Wgit::Database::MyAdapter
 # use Wgit with your new DB adapter implementation...
 ```
 
-The order of imports above is important.
+The order of statements above is important. First we require the `wgit` gem which will use MongoDB as the default DB adapter. Then we require our adapter and tell Wgit to use it instead.
