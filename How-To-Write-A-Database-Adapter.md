@@ -4,8 +4,10 @@ Steps
 1. Create a subclass of `Wgit::Database::DatabaseAdapter` and copy it's method stubs e.g.
 
 ```ruby
-class Wgit::Database::MyAdapter < Wgit::Database::DatabaseAdapter
-  ...
+module Wgit::Database
+  class MyAdapter < DatabaseAdapter
+    ...
+  end
 end
 ```
 
