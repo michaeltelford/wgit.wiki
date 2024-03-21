@@ -56,10 +56,11 @@ crawler.last_response.class # => Wgit::Response is a wrapper for Typhoeus::Respo
 
 doc.class # => Wgit::Document
 doc.class.public_instance_methods(false).sort # => [
-#   :==, :[], :at_css, :at_xpath, :author, :author=, :base, :base=, :base_url, :content, :css, :description,
-#   :description=, :empty?, :external_links, :extract, :html, :inspect, :internal_absolute_links,
-#   :internal_links, :keywords, :keywords=, :links, :links=, :nearest_fragment, :no_index?, :parser, :score,
-#   :search, :search!, :size, :stats, :text, :text=, :title, :title=, :to_h, :to_json, :url, :xpath
+#   :==, :[], :at_css, :at_xpath, :author, :author=, :base, :base=, :base_url, :content, :css,
+#   :description, :description=, :empty?, :external_links, :extract, :html, :inspect,
+#   :internal_absolute_links, :internal_links, :keywords, :keywords=, :links, :links=, :nearest_fragment,
+#   :no_index?, :parser, :score, :search, :search!, :size, :stats, :text, :text=, :title, :title=, :to_h,
+#   :to_json, :url, :xpath
 # ]
 
 doc.url   # => "https://wikileaks.org/What-is-Wikileaks.html"
