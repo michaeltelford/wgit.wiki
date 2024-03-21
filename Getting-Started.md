@@ -5,12 +5,12 @@ Wgit is a HTML web crawler, written in Ruby, that allows you to programmatically
 Wgit was primarily designed to crawl static HTML websites to index and  search their content - providing the basis of any search engine; but Wgit is suitable for many application domains including:
 
 - URL parsing
-- Document content extraction (data mining)
-- Crawling entire websites (statistical analysis)
+- Document content extraction (data mining etc)
+- Recursive website crawling (indexing, statistical analysis etc)
 
 Wgit provides a high level, easy-to-use API and DSL that you can use in your own applications and scripts.
 
-Check out this [demo search engine](https://wgit-search-engine.fly.dev) - [built](https://github.com/michaeltelford/search_engine) using Wgit and Sinatra - deployed to [fly.io](https://fly.io). Try searching for something that's Ruby related like "Matz" or "Rails".
+Check out this [demo search engine](https://wgit-search-engine.fly.dev) - [built](https://github.com/michaeltelford/search_engine) using Wgit, Sinatra and MongoDB - deployed to [fly.io](https://fly.io). Try searching for something that's Ruby related like "Matz" or "Rails".
 
 ## Table Of Contents
 
@@ -25,9 +25,9 @@ Check out this [demo search engine](https://wgit-search-engine.fly.dev) - [built
 
 Only MRI Ruby is tested and supported, but Wgit may work with other Ruby implementations.
 
-Currently, the required MRI Ruby version is:
+Currently, the supported range of MRI Ruby versions is:
 
-`ruby '>= 2.6', '< 4'`
+`ruby '~> 3.0'` a.k.a. between Ruby 3.0 and up to but not including Ruby 4.0. Wgit will probably work fine with older versions but best to upgrade if possible.
 
 ### Using Bundler
 
@@ -56,10 +56,10 @@ crawler.last_response.class # => Wgit::Response is a wrapper for Typhoeus::Respo
 
 doc.class # => Wgit::Document
 doc.class.public_instance_methods(false).sort # => [
-#   :==, :[], :at_css, :at_xpath, :author, :base, :base_url, :css, :description, :empty?,
-#   :external_links, :extract, :html, :internal_absolute_links, :internal_links, :keywords,
-#   :links, :parser, :score, :search, :search!, :size, :statistics, :text, :title, :to_h,
-#   :to_json, :url, :xpath
+#   :==, :[], :at_css, :at_xpath, :author, :author=, :base, :base=, :base_url, :content, :css, :description,
+#   :description=, :empty?, :external_links, :extract, :html, :inspect, :internal_absolute_links,
+#   :internal_links, :keywords, :keywords=, :links, :links=, :nearest_fragment, :no_index?, :parser, :score,
+#   :search, :search!, :size, :stats, :text, :text=, :title, :title=, :to_h, :to_json, :url, :xpath
 # ]
 
 doc.url   # => "https://wikileaks.org/What-is-Wikileaks.html"
@@ -106,6 +106,8 @@ require 'wgit'
 
 include Wgit::DSL
 
+ENV['WGIT_CONNECTION_STRING'] = 'mongodb://user:password@localhost/crawler'
+
 start 'https://www.bing.com/search?q=aid+workers'
 
 extract :query, "//input[@id='sb_form_q']/@value"
@@ -123,7 +125,6 @@ extract(
     end
 end
 
-connection_string 'mongodb://rubyapp:abcdef@localhost/crawler'
 index
 ```
 
