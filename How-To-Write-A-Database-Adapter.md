@@ -1,5 +1,6 @@
-Steps
------
+The default database used with Wgit is MongoDB. But this can be changed in theory to any database by writing a "database adapter" class and telling Wgit to use it instead. The database methods required by Wgit are listed in the `Wgit::Database::DatabaseAdapter` class (which should be inherited from - see below).
+
+## Steps
 
 1. Create a subclass of `Wgit::Database::DatabaseAdapter` and copy it's "interface" method stubs e.g.
 
