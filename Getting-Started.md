@@ -254,7 +254,7 @@ doc = Wgit::Document.new(
   'http://test-url.com',
   "<html><p>How now brown cow.</p><a href='http://www.google.co.uk'>Click me!</a></html>"
 )
-db.insert doc
+db.upsert doc
 
 ### SEARCH THE DATABASE ###
 
@@ -279,7 +279,7 @@ top_result.search(query).first # => "How now brown cow."
 
 ### SEED URLS TO BE CRAWLED LATER ###
 
-db.insert top_result.external_links
+db.upsert top_result.external_links
 urls_to_crawl = db.uncrawled_urls # => Results will include top_result.external_links.
 ```
 
