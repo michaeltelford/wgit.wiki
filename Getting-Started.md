@@ -189,6 +189,8 @@ end
 
 The next example requires a configured database instance. The use of a database with Wgit is entirely optional however and isn't required for crawling or URL parsing etc. A database is only needed when indexing (inserting crawled data into the database, for searching etc).
 
+Several different DBMS's can be used with Wgit through the use of an "adapter" class. See this wiki [article](https://github.com/michaeltelford/wgit/wiki/How-To-Write-A-Database-Adapter) for more information.
+
 ### Data Model
 
 Wgit employs a simple data model which is database agnostic:
@@ -198,13 +200,27 @@ Wgit employs a simple data model which is database agnostic:
 | `urls`      | Stores URL's to be crawled at a later date      | `Wgit::Url`      |
 | `documents` | Stores web documents after they've been crawled | `Wgit::Document` |
 
+### InMemory
+
+Wgit provides an in-memory DB, mainly used for testing and experimenting with. To use the `Wgit::Database::InMemory` adapter class is very simple:
+
+```ruby
+require 'wgit'
+
+Wgit::Database.adapter_class = Wgit::Database::InMemory
+
+# Use Wgit...
+```
+
+The [`Wgit::Database::InMemory`](https://www.rubydoc.info/gems/wgit/Wgit/Database/InMemory) class contains the source code for this database adapter.
+
 ### MongoDB
 
-The default supported DB is MongoDB. See [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) for a (small) free account or provide your own MongoDB instance. Take a look at the [mongo-wgit](https://hub.docker.com/r/michaeltelford/mongo-wgit) Docker image for an already configured example database; the source of which can be found in the [`./docker`](https://github.com/michaeltelford/wgit/tree/master/docker) directory of this repository.
+The default DB that Wgit will use is MongoDB. The rest of this example will assume you're using MongoDB.
 
-Other databases can be used with Wgit through the use of an "adapter" class. See this wiki [article](https://github.com/michaeltelford/wgit/wiki/How-To-Write-A-Database-Adapter) for more information. The rest of this example will assume you're using MongoDB.
+See [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) for a (small) free account or provide your own MongoDB instance. Take a look at the [mongo-wgit](https://hub.docker.com/r/michaeltelford/mongo-wgit) Docker image for an already configured example database; the source of which can be found in the [`./docker`](https://github.com/michaeltelford/wgit/tree/master/docker) directory of this repository.
 
-To use Wgit with MongoDB you need to have an existing MongoDB instance. The name of the database can be anything you like, but remember to correctly identify the database using its name in the connection string.
+The name of the database can be anything you like, but remember to correctly identify the database using its name in the connection string.
 
 The [`Wgit::Database::MongoDB`](https://www.rubydoc.info/gems/wgit/Wgit/Database/MongoDB) class contains the source code for this database adapter.
 
