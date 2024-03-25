@@ -1,5 +1,7 @@
 The [`Wgit::Indexer`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) class provides a means to *index* the web. Indexing means crawling one or more web pages and inserting their contents into a Database. Once stored in a Database, each document's content can be searched.
 
+The rest of this article assumes you're using the default database adapter class, which is for MongoDB.
+
 This article demonstrates this process. Consider the following:
 
 ```ruby
@@ -7,7 +9,7 @@ require 'wgit'
 require 'wgit/core_ext'
 
 # Omit the connection string param to default to ENV['WGIT_CONNECTION_STRING'].
-db      = Wgit::Database.new '<connection_string_goes_here>'
+db      = Wgit::Database.adapter_class.new '<connection_string_goes_here>'
 indexer = Wgit::Indexer.new db
 
 # It's a single method call to index a page, site or even the WWW.
@@ -28,7 +30,7 @@ doc.search q # => ["Fast web pages for everybody.", ...] etc.
 - `Wgit::Database#search` returns us the matching Documents from the Database.
 - `Wgit::Document#search` returns us the matching text from *that* Document.
 
-The above logic can be used to easily build a search engine! Check out this [demo search engine](https://wgit-search-engine.fly.dev) - [built](https://github.com/michaeltelford/search_engine) using Wgit and Sinatra - deployed to [fly.io](https://fly.io). Try searching for something that's Ruby related like "Matz" or "Rails".
+Check out this [demo search engine](https://wgit-search-engine.fly.dev) - [built](https://github.com/michaeltelford/search_engine) using Wgit, Sinatra and MongoDB - deployed to [fly.io](https://fly.io). Try searching for something that's Ruby related like "Matz" or "Rails".
 
 ---
 
@@ -40,7 +42,7 @@ With [`Wgit::Indexer`](https://www.rubydoc.info/gems/wgit/Wgit/Indexer) you can 
 | `Wgit::Indexer#index_site` | Crawls and stores an entire site's HTML pages. |
 | `Wgit::Indexer#index_www` | Crawls one site at a time, storing its external URL's to be crawled in later iterations. This goes on until no more external URL's are left to be crawled (which will likely never happen), the Database runs out of space or you manually kill the crawl. |
 
-The `Wgit::DSL` module provides convenience methods for calling these Indexer methods underneath, without having to initialise your own `Wgit::Database` and `Wgit::Indexer` instances. See the [Wgit::DSL module docs](https://www.rubydoc.info/gems/wgit/Wgit/DSL) for more information.
+The `Wgit::DSL` module provides convenience methods for calling these Indexer methods underneath, without having to initialise your own `Wgit::Database.adapter_class` and `Wgit::Indexer` instances. See the [Wgit::DSL module docs](https://www.rubydoc.info/gems/wgit/Wgit/DSL) for more information.
 
 ---
 
