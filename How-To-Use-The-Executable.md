@@ -50,7 +50,7 @@ def db
 end
 ```
 
-Now, in your shell session you can access your database with commands like `db.num_records` etc.
+Now, in your shell session you can access your database with commands like `db.search(...)` etc.
 
 ## Tips & Tricks
 
