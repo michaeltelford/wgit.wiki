@@ -71,7 +71,7 @@ How it works:
 - Any defined `extract`ors will be callable on the `doc` passed to `parse` - which is called for every crawled URL/page.
 - The `mode` DSL method specifies which `Wgit::Crawler/Indexer` method to call, defaulting to `crawl` - which crawls a single URL/page.
 - When crawling a site, by default all internal `<a>` href URLs are followed - you can override this with `follow` XPath.
-- If indexing a site (crawling and then saving to a database), don't forget to set the `connection_string`.
+- If indexing a site (crawling and then saving to a database), don't forget to set the `ENV['WGIT_CONNECTION_STRING']`.
 - Define `#initialize`, `#setup` and `#teardown` methods as needed inside your class. These methods are called before and after the crawl.
 - Call `self.class.<dsl_method>` as needed from inside your class's instance methods e.g. `self.class.last_response` etc.
 - The `run` method returns the created instance of your class for convienence. You can use this to query your class after the crawl has completed.
@@ -84,11 +84,12 @@ require "wgit"
 # Suppress the index logging.
 Wgit.logger.level = Logger::WARN
 
+# Set your databases connection string.
+ENV['WGIT_CONNECTION_STRING'] = "mongodb://rubyapp:abcdef@localhost/crawler"
+
 $url = "https://txti.es"
-$connection_string = "mongodb://rubyapp:abcdef@localhost/crawler"
 
 class WebsiteIndexer < Wgit::Base
-  connection_string $connection_string
   mode :index_site
   start $url
 
