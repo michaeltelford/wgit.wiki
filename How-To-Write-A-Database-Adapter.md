@@ -33,4 +33,6 @@ The order of statements above is important. First we require the `wgit` gem whic
 
 Now that you've implemented the required methods for Wgit to call your adapter, you can use Wgit as you would with it's default `Wgit::Database.adapter_class`. Feel free to add additional methods to your adapter as needed for your own purposes.
 
+## Example
+
 To see an example database adapter class, check out the [`Wgit::Database::InMemory`](https://www.rubydoc.info/gems/wgit/Wgit/Database/InMemory) class.
