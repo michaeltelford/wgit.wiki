@@ -4,12 +4,13 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- Add `Crawler#crawl_site(max_pages: n)` to enable a maximum crawl limit for a given site. Then update the wiki article `How-To-Crawl-A-Website`.
+- Move `MongoDB.text_index` into a common module like `Model` etc. Then both `MongoDB` (and other databases) and `Document` pull from here. The benefit being that `Document#search` (which currently only searches the text field) can use `text_index` to search several Document fields e.g. `[title, keywords, text]`. This would resolve this [issue](https://github.com/michaeltelford/wgit/issues/2).
 
 ## Secondary
 
 - Add `Document#content_type` to class and DB model.
 - Add `Url#ip_address` to class and DB model.
+- Add `Crawler#crawl_site(max_pages: n)` to enable a maximum crawl limit for a given site. Then update the wiki article `How-To-Crawl-A-Website`.
 
 ## Refactoring
 
