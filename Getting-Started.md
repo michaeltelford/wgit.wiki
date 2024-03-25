@@ -312,7 +312,7 @@ There are two ways to extend the Document serialising behaviour of Wgit for your
 1. Add additional **textual** content to `Wgit::Document#text`.
 2. Define `Wgit::Document` instance methods for specific HTML **elements**.
 
-Below describes these two methods in more detail. Some of this functionality is also covered in the [How To Extract Content](https://github.com/michaeltelford/wgit/wiki/How-To-Extract-Content) article and is worth a read.
+Below describes these two methods in more detail. Some of this functionality is also covered in the [How To Extract Content](https://github.com/michaeltelford/wgit/wiki/How-To-Extract-Content) article.
 
 ### 1. Extending The Default Text Elements
 
@@ -402,7 +402,7 @@ See the [Wgit::Document.define_extractor](https://www.rubydoc.info/gems/wgit/Wgi
 
 - It's recommended that extracted URL's be mapped into `Wgit::Url` objects. `Wgit::Url`'s are treated as Strings when being inserted into the database.
 - A `Wgit::Document` extractor (once initialised) will become a Document instance variable, meaning that the value will be inserted into the Database if it's a primitive type e.g. `String`, `Array` etc. Complex types e.g. Ruby objects won't be inserted. It's up to you to ensure the data you want inserted, can be inserted.
-- Once inserted into the Database, you can search a `Wgit::Document`'s extractor attributes by updating the Database's *text search index*. See the [Database Example](#Database-Example) for more information.
+- Once inserted into the Database, you can search a `Wgit::Document`'s extractor attributes by updating the Database's *text search index*. See the [Database Example](#configuring-mongodb-manually) for more information.
 
 ## Caveats
 
