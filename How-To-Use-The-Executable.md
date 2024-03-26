@@ -23,7 +23,7 @@ When connecting to a database with Wgit you can specify the connection string ma
 Therefore, you can set the environment variable when you start the executable:
 
       $ WGIT_CONNECTION_STRING="<your_connection_string>" wgit
-      $ [1] pry(main)> db = Wgit::Database.new
+      $ [1] pry(main)> db = Wgit::Database.adapter_class.new
 
 By setting the database's connection string in the `ENV`, you can omit the `connection_string:` param.
 
