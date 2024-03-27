@@ -19,4 +19,4 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Experiments
 
 - Try out lightweight alternatives to `nokogiri` e.g. `ox`, `rexml` etc. How much lighter are they as a dep? How much faster - benchmark? How much code needs changed? Do they provide as much functionality? Do they require native C extensions?
-- The `wgit` executable should read `.env` file if present (in same directory). Consider this carefully as it may required making `dotenv` a production required gem - do we want this?
+- The `wgit` executable should read `.env` file if present (in same directory). Consider this carefully as it may require making `dotenv` a production required gem - do we want this?
