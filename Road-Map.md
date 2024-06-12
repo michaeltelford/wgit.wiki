@@ -4,7 +4,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Primary
 
-- Move `MongoDB.text_index` into a common module like `Model` etc. Then both `MongoDB` (and other databases) and `Document` pull from here. The benefit being that `Document#search` (which currently only searches the text field) can use `text_index` to search several Document fields e.g. `[title, keywords, text]`. This would resolve this [issue](https://github.com/michaeltelford/wgit/issues/2).
+- ...
 
 ## Secondary
 
