@@ -11,7 +11,6 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 - Add `Document#content_type` to class and DB model.
 - Add `Url#ip_address` to class and DB model.
 - Add `Crawler#crawl_site(max_pages: n)` to enable a maximum crawl limit for a given site. Then update the wiki article `How-To-Crawl-A-Website`.
-- The `wgit` executable should read `.env` file if present (in local and home directories) using the `dotenv` gem - but only if installed.
 
 ## Refactoring
 
