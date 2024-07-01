@@ -35,6 +35,7 @@ The following code snippet uses the block to process each web document as it get
 
 ```ruby
 crawler.crawl_site(url) do |doc|
+  next if doc.empty?
   # Use `doc.html` here or `queue_job(doc)` etc.
 end
 ```
