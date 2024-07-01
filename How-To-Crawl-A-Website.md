@@ -123,7 +123,7 @@ The crawl will continue for as long as the `follow: xpath` returns URLs. It's up
 
 ## Specifying Max Page Limit
 
-If you're unsure about the size of the site you're about to crawl, you can pass a `max_pages:` parameter to limit the size of the crawl. For example, setting `max_pages: 3` will only allow `#crawl_site` to crawl the first 3 pages it encounters.
+If you're unsure about the size of the site you're about to crawl, you can pass a `max_pages:` parameter to limit the scope of the crawl. For example, setting `max_pages: 3` will only allow `#crawl_site` to crawl the first 3 documents it encounters.
 
 
 ## Parsing Javascript
