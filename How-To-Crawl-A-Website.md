@@ -2,7 +2,7 @@ When we use [`Wgit::Crawler#crawl_site`](https://www.rubydoc.info/gems/wgit/Wgit
 
 Keep in mind that only links pointing to the same *host* will be followed and crawled. For example, `https://vlang.io` and `https://docs.vlang.io` are two different hosts/websites and are treated as such by Wgit when calling `#crawl_site`.
 
-The block passed to `#crawl_site` will yield each crawled [`Wgit::Document`](https://www.rubydoc.info/gems/wgit/Wgit/Document) instance in turn, offering the full capability of that class. Any failed crawl (non `2xx` response) will result in an `empty?` document.
+The block passed to `#crawl_site` will yield each crawled [`Wgit::Document`](https://www.rubydoc.info/gems/wgit/Wgit/Document) instance in turn, offering the full capability of that class. Any failed crawl (non `2xx` response) will result in an `empty?` document; so you can use `next unless doc.empty?` in your block to only process successfully crawled documents.
 
 The following code snippet crawls a single website's pages, storing their HTML in an Array:
 
@@ -120,6 +120,11 @@ http://quotes.toscrape.com/tag/humor/page/2/
 ```
 
 The crawl will continue for as long as the `follow: xpath` returns URLs. It's up to you to ensure that the provided xpath is correct. Also remember that any URL pointing to a different host will not be crawled - because this would be outside the remit of `#crawl_site`. The URLs extracted by your xpath will be subject to the `allow/disallow_paths` params if provided.
+
+## Specifying Max Page Limit
+
+If you're unsure about the size of the site you're about to crawl, you can pass a `max_pages:` parameter to limit the size of the crawl. For example, setting `max_pages: 3` will only allow `#crawl_site` to crawl the first 3 pages it encounters.
+
 
 ## Parsing Javascript
 
