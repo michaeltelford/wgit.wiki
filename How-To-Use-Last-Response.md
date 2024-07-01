@@ -22,6 +22,9 @@ resp.body           # => "<html>...</html>"
 resp.total_time     # => 0.34611
 resp.redirect_count # => 1
 resp.redirections   # => { "http://vlang.io" => "https://vlang.io" }
+resp.ip_address     # => "2606:4700:3033::6815:162d"
+
+resp.headers[:content_type] # => "text/html"
 
 # etc.
 ```
