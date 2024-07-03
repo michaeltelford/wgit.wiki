@@ -9,7 +9,7 @@ require 'wgit'
 require 'wgit/core_ext'
 
 # Omit the connection string param to default to ENV['WGIT_CONNECTION_STRING'].
-db      = Wgit::Database.adapter_class.new '<connection_string_goes_here>'
+db      = Wgit::Database.adapter_class.new '<connection_string>'
 indexer = Wgit::Indexer.new db
 
 # It's a single method call to index a page, site or even the WWW.
