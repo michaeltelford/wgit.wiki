@@ -28,7 +28,19 @@ doc.search q # => ["Fast web pages for everybody.", ...] etc.
 ```
 
 - `Wgit::Database#search` returns us the matching Documents from the Database.
-- `Wgit::Document#search` returns us the matching text from *that* Document.
+- `Wgit::Document#search` returns us the matching fields from *that* Document.
+
+Note that the fields to be searched are defined in `Wgit::Model.search_fields`. Here is an example of get and set:
+
+```ruby
+# Wgit's default Model search fields, which all #search methods abide by.
+Wgit::Model.search_fields
+# => {:title=>2, :description=>2, :keywords=>2, :text=>1}
+
+# Passing an initialised db param will in turn call db.search_fields = {...} underneath.
+Wgit::Model.set_search_fields({my_field: 2}, db)
+# => {:my_field=>2}
+```
 
 Check out this [demo search engine](https://wgit-search-engine.fly.dev) - [built](https://github.com/michaeltelford/search_engine) using Wgit, Sinatra and MongoDB - deployed to [fly.io](https://fly.io). Try searching for something that's Ruby related like "Matz" or "Rails".
 
@@ -64,10 +76,10 @@ indexer.index_site 'https://vlang.io/'.to_url
 
 This will index the site vlang.io, storing each crawled HTML document into the Database. The stored documents will each contain our defined *`code`* field; consisting of an array of strings representing the code snippets extracted from that page.
 
-**Don't forget**, in order to search the Database's `code` snippets, we need to add the *code* field to our *text search index* (described in [Configuring MongoDB](https://github.com/michaeltelford/wgit/wiki/Getting-Started#configuring-mongodb-manually)). Changing the index to `{ "code": "text" }` means we're searching solely against the *code* field. We can update the text index programmatically using Wgit with:
+**Don't forget**, in order to search the Database's `code` snippets, we need to add the *code* field to our *text search index* (described in [Configuring MongoDB](https://github.com/michaeltelford/wgit/wiki/Getting-Started#configuring-mongodb-manually)). Changing the index to set the `code` field means we're searching solely against that field. We can update the text index programmatically using Wgit with:
 
 ```ruby
-indexer.database.text_index = [:code]
+Wgit::Model.set_search_fields([:code], db)
 ```
 
 With the text search index updated, we can search the Database in the usual way:
