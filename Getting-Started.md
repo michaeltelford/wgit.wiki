@@ -237,14 +237,15 @@ The following versions of MongoDB are currently supported (but older versions wi
 Running the following Wgit code will programmatically configure your database:
 
 ```ruby
-# By default Wgit will use the MongoDB class:
-# Wgit::Database.adapter_class = Wgit::Database::MongoDB
+# By default Wgit will use the MongoDB class but we set it here explicitly for completeness.
+Wgit::Database.adapter_class = Wgit::Database::MongoDB
 
 db = Database.adapter_class.new '<connection_string>'
 
+# Mongo requires certain indexes to exist for searching, so we create them (once).
 db.create_collections
 db.create_unique_indexes
-db.text_index = Wgit::Database::DEFAULT_TEXT_INDEX
+Wgit::Model.set_default_search_fields(db) # Creates a search index in Mongo using the Wgit::Model search fields.
 ```
 
 Or take a look at the [mongo_init.js](https://github.com/michaeltelford/wgit/blob/master/docker/mongo-init.js#L16) file for the equivalent Javascript commands.
@@ -252,9 +253,10 @@ Or take a look at the [mongo_init.js](https://github.com/michaeltelford/wgit/blo
 **Note**: The *text search index* lists all document fields to be searched by MongoDB when calling `Wgit::Database#search`. Therefore, you should append this list with any other fields that you want searched. For example, if you [extend the API](#Extending-The-API) then you might want to search your new fields in the database by adding them to the index above. This can be done programmatically with:
 
 ```ruby
-db.text_index = { my_field: 2, ... }
+# We set the search fields via the Wgit::Model passing the db param so Wgit's search methods abide by these fields too.
+Wgit::Model.set_search_fields({ my_field: 2, ... }, db) # my_field has a search weight/priority of 2.
 # OR
-db.text_index = [:my_field, ...] # With a default weight of 1.
+Wgit::Model.set_search_fields([:my_field, ...], db) # With a default weight of 1.
 ```
 
 #### Code Example
@@ -265,6 +267,8 @@ The following script demonstrates how to use Wgit to index and then search HTML 
 require 'wgit'
 
 ### CONNECT TO THE DATABASE ###
+
+Wgit::Database.adapter_class = Wgit::Database::MongoDB
 
 # In the absence of a connection string parameter, ENV['WGIT_CONNECTION_STRING'] will be used.
 db = Database.adapter_class.new '<connection_string>'
