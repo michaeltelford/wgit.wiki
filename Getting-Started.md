@@ -237,7 +237,10 @@ The following versions of MongoDB are currently supported (but older versions wi
 Running the following Wgit code will programmatically configure your database:
 
 ```ruby
-db = Wgit::Database.new '<connection_string>'
+# By default Wgit will use the MongoDB class:
+# Wgit::Database.adapter_class = Wgit::Database::MongoDB
+
+db = Database.adapter_class.new '<connection_string>'
 
 db.create_collections
 db.create_unique_indexes
@@ -264,7 +267,7 @@ require 'wgit'
 ### CONNECT TO THE DATABASE ###
 
 # In the absence of a connection string parameter, ENV['WGIT_CONNECTION_STRING'] will be used.
-db = Wgit::Database.connect '<connection_string>'
+db = Database.adapter_class.new '<connection_string>'
 
 ### SEED SOME DATA ###
 
@@ -316,7 +319,7 @@ Below describes these two methods in more detail. Some of this functionality is 
 
 ### 1. Extending The Default Text Elements
 
-Wgit contains a set of `Wgit::Document.text_elements` defining which HTML elements contain text on a page; which in turn are serialised. Once serialised you can process this text content via methods like `Wgit::Document#text` and `Wgit::Document#search` etc.
+Wgit contains a set of `Wgit::HTMLToText.text_elements` defining which HTML elements contain text on a page; which in turn are serialised. Once serialised you can process this text content via methods like `Wgit::Document#text` and `Wgit::Document#search` etc.
 
 The below code example shows how to extract additional text from a webpage:
 
@@ -325,7 +328,7 @@ require 'wgit'
 
 # The default text_elements cover most visible page text but let's say we
 # have a <table> element with text content that we want.
-Wgit::Document.text_elements << :table
+Wgit::HTMLToText.text_elements[:table] = :block # or :inline
 
 doc = Wgit::Document.new(
   'http://some_url.com',
@@ -402,7 +405,7 @@ See the [Wgit::Document.define_extractor](https://www.rubydoc.info/gems/wgit/Wgi
 
 - It's recommended that extracted URL's be mapped into `Wgit::Url` objects. `Wgit::Url`'s are treated as Strings when being inserted into the database.
 - A `Wgit::Document` extractor (once initialised) will become a Document instance variable, meaning that the value will be inserted into the Database if it's a primitive type e.g. `String`, `Array` etc. Complex types e.g. Ruby objects won't be inserted. It's up to you to ensure the data you want inserted, can be inserted.
-- Once inserted into the Database, you can search a `Wgit::Document`'s extractor attributes by updating the Database's *text search index*. See the [Database Example](#configuring-mongodb-manually) for more information.
+- Once inserted into the Database, you can search a `Wgit::Document`'s extractor attributes by updating the `Wgit::Model`'s *text search index*. See the [Database Example](#configuring-mongodb-manually) for more information.
 
 ## Caveats
 
