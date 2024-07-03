@@ -4,14 +4,17 @@ Start the executable with:
 
 ```text
 $ wgit
-Searching for .wgit.rb in local and home directories...
+Searching for .env file in local and home directories...
 
-wgit v0.8.0
+Searching for .wgit.rb file in local and home directories...
+
+wgit v0.12.0
+------------
 
 [1] pry(main)> url = Wgit::Url.new 'http://example.com'
-"http://example.com"
+=> #<Wgit::Url url="http://example.com" crawled=false>
 [2] pry(main)> doc = Wgit::Crawler.new.crawl url
-#<Wgit::Document:0x00000000025847e0 @url="http://example.com", ...
+=> #<Wgit::Document url="http://example.com" html_size=1255>
 ```
 
 Type `exit` or press `Ctrl+D` to finish and exit your session.
