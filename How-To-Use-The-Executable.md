@@ -18,14 +18,14 @@ Type `exit` or press `Ctrl+D` to finish and exit your session.
 
 ## Connecting to a Database
 
-When connecting to a database with Wgit you can specify the connection string manually to methods like `Wgit::Database.new` or set the `ENV['WGIT_CONNECTION_STRING']` value (allowing you to omit the connection string param).
+When connecting to a database with Wgit you can specify the connection string manually to methods like `Wgit::Database.adapter_class.new` or set the `ENV['WGIT_CONNECTION_STRING']` value (allowing you to omit the connection string param).
 
 Therefore, you can set the environment variable when you start the executable:
 
       $ WGIT_CONNECTION_STRING="<your_connection_string>" wgit
       $ [1] pry(main)> db = Wgit::Database.adapter_class.new
 
-By setting the database's connection string in the `ENV`, you can omit the `connection_string:` param.
+By setting the database's connection string in the `ENV`, you need not pass a connection string.
 
 An alternative to providing the connection string via the command line everytime is to use the `.wgit.rb` file to set and store the `ENV` var (see below).
 
@@ -46,7 +46,7 @@ Use the following in your `.wgit.rb` file to connect to a database instance:
 ENV['WGIT_CONNECTION_STRING'] = '<your_connection_string>'
 
 def db
-  @db ||= Wgit::Database.new
+  @db ||= Wgit::Database.adapter_class.new
 end
 ```
 
