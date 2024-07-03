@@ -37,7 +37,7 @@ Note that the fields to be searched are defined in `Wgit::Model.search_fields`. 
 Wgit::Model.search_fields
 # => {:title=>2, :description=>2, :keywords=>2, :text=>1}
 
-# Passing an initialised db param will in turn call db.search_fields = {...} underneath.
+# Passing an initialised database param will in turn call db.search_fields = {...} underneath.
 Wgit::Model.set_search_fields({my_field: 2}, db)
 # => {:my_field=>2}
 ```
