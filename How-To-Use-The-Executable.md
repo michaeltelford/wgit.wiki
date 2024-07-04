@@ -1,4 +1,4 @@
-When you install the `wgit` gem you also get an executable by the same name. The `wgit` executable starts an interactive shell session (`Pry` if installed, `IRB` if not) with the Wgit gem already `require`d.
+When you install the `wgit` gem you also get an executable by the same name. The `wgit` executable starts an interactive shell session (`pry` if installed, `irb` if not) with the Wgit gem already `require`d.
 
 Start the executable with:
 
