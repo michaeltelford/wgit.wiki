@@ -4,14 +4,16 @@ Start the executable with:
 
 ```text
 $ wgit
-Searching for .env file in local and home directories...
+Skipping .env load because 'dotenv' isn't installed
 
 Searching for .wgit.rb file in local and home directories...
 
-wgit v0.12.0
+Using 'irb' REPL because 'pry' isn't installed
+
+wgit v0.11.0
 ------------
 
-[1] pry(main)> url = Wgit::Url.new 'http://example.com'
+irb(main):001> url = Wgit::Url.new 'http://example.com'
 => #<Wgit::Url url="http://example.com" crawled=false>
 [2] pry(main)> doc = Wgit::Crawler.new.crawl url
 => #<Wgit::Document url="http://example.com" html_size=1255>
@@ -28,32 +30,38 @@ Therefore, you can set the environment variable when you start the executable:
       $ WGIT_CONNECTION_STRING="<your_connection_string>" wgit
       $ [1] pry(main)> db = Wgit::Database.adapter_class.new
 
-By setting the database's connection string in the `ENV`, you need not pass a connection string.
+By setting the database's connection string in the `ENV`, you need not pass a connection string parameter.
 
-An alternative to providing the connection string via the command line everytime is to use the `.wgit.rb` file to set and store the `ENV` var (see below).
+An alternative to providing the connection string via the command line every time is to use `.env` and `.wgit.rb` files to set and store in the `ENV` Hash (see below).
 
-## Using .wgit.rb
+## Using .env to set the connection string
 
-The `wgit` executable will look for and `eval` a `.wgit.rb` file, if one can be found. The two locations that are searched (in order) are: the local directory and the home directory.
+Start by creating a `.env` file. You'll also need to install the `dotenv` gem. For example:
+
+    $ gem install dotenv
+    $ touch .env
+    $ echo "WGIT_CONNECTION_STRING='<connection_string>'" >> .env
+
+## [Optional] Using .wgit.rb to create a Database variable
+
+The `wgit` executable will look for and `eval` a `.wgit.rb` file, if one can be found. The two locations that are searched (in order) are the _local directory_ and the _home directory_.
 
 You can therefore use a `.wgit.rb` file to store fixtures, configuration and define helper functions to easily index and search the web.
 
 Start by creating a `.wgit.rb` file in either your local or home directory:
 
     $ touch .wgit.rb
-    $ echo "@url = Wgit::Url.new('http://mywebsite.com')" >> .wgit.rb
 
-Use the following in your `.wgit.rb` file to connect to a database instance:
+Save the following in your `.wgit.rb` file to connect to a database instance:
 
 ```ruby
-ENV['WGIT_CONNECTION_STRING'] = '<your_connection_string>'
-
 def db
+  # We omit the <connection_string> param because it's set in ENV
   @db ||= Wgit::Database.adapter_class.new
 end
 ```
 
-Now, in your shell session you can access your database with commands like `db.search(...)` etc.
+Now, as soon as you start a shell session, you can access your database with commands like `db.search(...)` etc.
 
 ## Tips & Tricks
 
