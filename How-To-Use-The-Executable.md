@@ -42,7 +42,7 @@ Start by creating a `.env` file. You'll also need to install the `dotenv` gem. F
     $ touch .env
     $ echo "WGIT_CONNECTION_STRING='<connection_string>'" >> .env
 
-## [Optional] Using .wgit.rb to create a Database variable
+## [Optional] Using .wgit.rb to connect to the database
 
 The `wgit` executable will look for and `eval` a `.wgit.rb` file, if one can be found. The two locations that are searched (in order) are the _local directory_ and the _home directory_.
 
