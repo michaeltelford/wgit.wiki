@@ -240,7 +240,7 @@ Running the following Wgit code will programmatically configure your database:
 # By default Wgit will use the MongoDB class but we set it here explicitly for completeness.
 Wgit::Database.adapter_class = Wgit::Database::MongoDB
 
-db = Database.new '<connection_string>'
+db = Wgit::Database.new '<connection_string>'
 
 # Mongo requires certain indexes to exist for searching, so we create them (once).
 db.create_collections
