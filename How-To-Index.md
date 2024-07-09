@@ -13,6 +13,9 @@ db      = Wgit::Database.new '<connection_string>'
 indexer = Wgit::Indexer.new db
 
 # It's a single method call to index a page, site or even the WWW.
+#
+# Each crawled Wgit::Document is yielded to the block for inspection.
+# We can return :skip from the block to prevent the doc being inserted into the Database.
 indexer.index_site 'http://txti.es/'.to_url
 
 # Search the indexed documents for something we're interested in.
