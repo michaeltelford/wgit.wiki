@@ -31,7 +31,7 @@ Wgit::Database.adapter_class = Wgit::Database::MyAdapter
 
 The order of statements above is important. First we require the `wgit` gem which will use MongoDB as the default DB adapter. Then we `require` our adapter and tell Wgit to use it instead.
 
-Now that you've implemented the required methods for Wgit to call your adapter, you can use Wgit as you would with it's default `Wgit::Database.adapter_class`. Feel free to add additional methods to your adapter as needed for your own purposes.
+Now that you've implemented the required methods for Wgit to call your adapter, you can use Wgit as you would with its default `Wgit::Database.adapter_class`. Feel free to add additional methods to your adapter as needed for your own purposes.
 
 ## Example
 
