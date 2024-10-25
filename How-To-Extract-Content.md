@@ -55,12 +55,12 @@ server.listen(8080)
 Document extractors have the following characteristics to consider:
 
 - `Wgit::Document.define_extractor` only supports XPath as a selector.
-- Each defined extractor takes a symbol as it's name, which becomes an instance variable on the doc containing the extracted content. The `xpath` parameter is used to extract the content.
+- Each defined extractor takes a symbol as its name, which becomes an instance variable on the doc containing the extracted content. The `xpath` parameter is used to extract the content.
 - Each defined extractor takes two optional named parameters, which control how the content is returned:
   - Setting `singleton: true` returns the first result found, otherwise all are returned.
   - Setting `text_content_only: true` returns the inner text `content` of the element(s), otherwise the Nokogiri object(s) are returned (which can be useful for further processing).
   - Both of these parameters default to `true` allowing them to be omitted until an override is desired.
-- Each defined extractor can also take a block, used to transform/format the extracted content before it's instance variable gets set.
+- Each defined extractor can also take a block, used to transform/format the extracted content before its instance variable gets set.
 - Extractors once defined, will fire for **all** crawled documents, extracting the content if found. That's why `define_extractor` is a class (not instance) method on `Wgit::Document`.
 - Defined extractors are useful for indexing (saving documents to a database) because they define instance vars which will automatically be inserted into the database. These vars will then be re-serialised when loading documents from the database, meaning your extracted data will persist throughout the life-cycle of your application.
 
