@@ -52,7 +52,7 @@ In addition to having a `robots.txt` file on your webserver, you can tell Wgit t
 
 ---
 
-There may be times when you want to ignore a site's robots.txt file; for example, when indexing your own websites but haven't yet updated the robots.txt file.
+There may be times when you want to ignore a site's `robots.txt` file; for example, when indexing your own websites but haven't yet updated the `robots.txt` file.
 
 You can achieve this with:
 
