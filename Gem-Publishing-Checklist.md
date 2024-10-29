@@ -6,7 +6,7 @@
 - Run `bundle exec toys compile` and ensure acceptable warnings.
 - Run `bundle exec toys test infinite_crawl_loop` and ensure it's green.
 - Run `bundle exec toys ci` and ensure it passes.
-- Commit changes.
+- Commit changes with message `Releasing wgit v<version>`.
 - Run `bundle exec toys install` and **manually test** the gem from outside the Wgit repo.
 - Merge your development branch into `master`. Push the commits to `origin master`.
 - Wait for and ensure the CI build passes.
