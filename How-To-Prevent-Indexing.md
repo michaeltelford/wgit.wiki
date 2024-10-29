@@ -49,3 +49,16 @@ In addition to having a `robots.txt` file on your webserver, you can tell Wgit t
 
 - Response header of `X-Robots-Tag: noindex`
 - HTML meta tag of `<meta name="robots" content="noindex">` or `<meta name="wgit" content="noindex">` (the former applies to all crawlers, the latter applies only to Wgit)
+
+---
+
+There may be times when you want to ignore a site's robots.txt file; for example, when indexing your own websites but haven't yet updated the robots.txt file.
+
+You can achieve this with:
+
+```ruby
+ENV["WGIT_IGNORE_ROBOTS_TXT"] = "true"
+
+# Use Wgit as normal...
+# indexer.index(url)
+```
