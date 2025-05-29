@@ -8,7 +8,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Secondary
 
-- ...
+- Respect robots.txt Crawl-delay parameter for index_* methods.
 
 ## Refactoring
 
@@ -16,4 +16,5 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Experiments
 
+- Try improving crawl perf with the “async” gem (for both parallel http requests and multiplex http calls aka using the same https connection when crawling a site). 
 - Try out lightweight alternatives to `nokogiri` e.g. `ox`, `rexml` etc. How much lighter are they as a dep? How much faster - benchmark? How much code needs changed? Do they provide as much functionality? Do they require native C extensions?
