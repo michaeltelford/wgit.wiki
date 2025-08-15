@@ -35,7 +35,7 @@ url = Wgit::Url.new "https://github.com/<user>/<private_repo>/"
 crawler.crawl(url) { |doc| ... }
 ```
 
-### Use Wgit as normal, but authenticated
+### Use Wgit as normal, but authenticated as you
 
 Some things to remember about passing your session cookies around:
 
