@@ -13,7 +13,7 @@ You can in theory use any browser you want too, as long as you can export the co
 
 ### Export the session cookies
 
-You'll likely need to install an extension to export the session cookies. For example, if using Firefox, you can install the [Export Cookies](https://addons.mozilla.org/en-GB/firefox/addon/export-cookies-txt/) extension. This extension will export your session cookies for a given domain to a text file, formatted as Netscape cookie text format. Record the path of the text file containing your session cookies.
+You'll likely need to install an extension to export the session cookies. For example, if using Firefox, you can install the [Export Cookies](https://addons.mozilla.org/en-GB/firefox/addon/export-cookies-txt/) extension. This extension will export your session cookies for a given domain to a text file, formatted in the Netscape cookie text format. Record the file path of your cookies text file.
 
 ### Pass the session cookies to Wgit
 
@@ -22,7 +22,7 @@ require "wgit"
 require "wgit/core_ext"
 
 # Set the path to your cookies text file
-cookies_file = "/Users/<user>/Downloads/cookies-github-com.txt"
+cookies_file = "/Users/<user>/Downloads/cookies.txt"
 
 # Configure Wgit to pass the cookies file to Typhoeus -> libcurl
 crawler = Wgit::Crawler.new(typhoeus_opts: {
@@ -31,7 +31,8 @@ crawler = Wgit::Crawler.new(typhoeus_opts: {
 })
 
 # Use Wgit as you would normally, now able to crawl authenticated content
-crawler.crawl(authenticated_url) { |doc| ... }
+url = Wgit::Url.new "https://github.com/<user>/<private_repo>/"
+crawler.crawl(url) { |doc| ... }
 ```
 
 ### Use Wgit as normal, but authenticated
@@ -40,4 +41,4 @@ Some things to remember about passing your session cookies around:
 
 - Cookies have an expiry meaning you'll likely have to refresh the cookies (repeating the above steps) periodically.
 - Cookies (especially session cookies) can contain sensitive information, they are essentially your online user identity; so use responsibly.
-- Never upload or share your cookies text file. It might be a good idea to add the cookies file to your `.gitignore` etc.
+- Never upload or share your cookies text file with anyone. It might also be a good idea to add the cookies file to your `.gitignore` etc.
