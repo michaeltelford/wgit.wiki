@@ -3,6 +3,7 @@
 - [How To Get Started](https://github.com/michaeltelford/wgit/wiki/Getting-Started)
 ---
 - [[How To Crawl A Website]]
+- [[How To Crawl Authenticated Webpages]]
 - [[How To Crawl Locally]]
 - [[How To Crawl More Than Just HTML]]
 - [[How To Derive Crawl Statistics]]
