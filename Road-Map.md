@@ -8,7 +8,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 
 ## Secondary
 
-- Respect robots.txt Crawl-delay parameter for index_* methods.
+- Honour `robots.txt` `Crawl-delay` parameter for all `index_*` methods.
 
 ## Refactoring
 
