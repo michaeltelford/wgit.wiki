@@ -4,7 +4,7 @@ The database methods required by Wgit are listed in the `Wgit::Database::Databas
 
 ## Steps
 
-1. Create a subclass of `Wgit::Database::DatabaseAdapter` and copy it's "interface" method stubs e.g.
+1. Create a subclass of `Wgit::Database::DatabaseAdapter` and copy its "interface" method stubs e.g.
 
 > my_adapter.rb
 ```ruby
