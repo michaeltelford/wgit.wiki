@@ -98,6 +98,13 @@ If you'd rather call into [Nokogiri](https://nokogiri.org/), then you can call a
 
 Using these methods, you have your choice of selector; but you must process the raw Nokogiri results yourself.
 
+For example, using Nokogiri you can drill down into child elements using relative queries e.g.
+
+```ruby
+table = doc.xpath("//table")  # Grab the first table on the page
+tr    = table.xpath("//tr")   # Grabs the rows from within the table var
+```
+
 ## Wgit::Document#parser
 
 If you want access to the actual [Nokogiri](https://nokogiri.org/) object (that handles the HTML parsing for every `Wgit::Document`) then you can call:
