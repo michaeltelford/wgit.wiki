@@ -1,3 +1,9 @@
+### TLDR
+
+Use `127.0.0.1` instead of `localhost` - that's it!
+
+----
+
 Crawling on your local machine using Wgit is possible, but with a caveat. Consider the following:
 
 ```ruby
