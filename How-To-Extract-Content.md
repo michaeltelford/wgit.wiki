@@ -2,7 +2,7 @@ This article describes the different methods of extracting content from a crawle
 
 Wgit allows you to extract document content using [Nokogiri's](https://nokogiri.org/) underlying functionality. You can choose to select and extract content using either CSS or XPath. XPath is the recommended choice as it typically offers more power over CSS when selecting with advanced queries e.g. matching on an attribute value's suffix. For this reason, some methods of extracting content only support XPath as a selector.
 
-## How To Write / Text Xpath
+## How To Write & Test XPath Queries
 
 Once we have the URL of the page we want to crawl, we must decide on what content we're interested in, and the correct XPath to extract it from the crawled document.
 
@@ -11,6 +11,8 @@ The easiest way is to use the console pane in your browser's developer tools. Th
 > **Tip**: On Chrome / Firefox, you can use the XPath shorthand: `$x('//p');`
 
 Remember that by default, Wgit doesn't parse a page's Javascript. So it's often worthwhile checking that the page source (not the HTML in the developer tools) contains the content you want to extract - if not then you should consider [enabling Javascript parsing](https://github.com/michaeltelford/wgit/wiki/How-To-Parse-Javascript).
+
+## Using XPath With Wgit
 
 Now that we know our xpath query, there are several methods of using it to extract our content, each providing a different level of granularity:
 
