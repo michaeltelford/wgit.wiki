@@ -60,5 +60,5 @@ You can achieve this with:
 ENV["WGIT_IGNORE_ROBOTS_TXT"] = "true"
 
 # Use Wgit as normal...
-# indexer.index(url)
+indexer.index(url)
 ```
