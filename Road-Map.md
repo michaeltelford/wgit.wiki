@@ -9,6 +9,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Secondary
 
 - Honour `robots.txt` `Crawl-delay` parameter for all `index_*` methods.
+- Move `Crawler.browser_get` method's `Ferrum::Browser.new` statement into its own protected method (for user overriding).
 
 ## Refactoring
 
