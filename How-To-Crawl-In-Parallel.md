@@ -50,7 +50,7 @@ This is how the [broken_link_finder](https://github.com/michaeltelford/broken_li
 
 An alternative method for crawling in parallel (that contains less boiler plate) is to use the [parallel](https://github.com/grosser/parallel) gem.
 
-Here's the same example as above with an added benchmark showing the total crawl time is roughly equal to that of the slowest response:
+Here's a similar crawl example as above, but with an added benchmark showing the total crawl time is roughly equal to that of the slowest response:
 
 ```ruby
 require 'wgit'
