@@ -80,7 +80,7 @@ puts "Crawled #{docs.size} documents (in #{time.real.round(2)} seconds):"
 docs.each { |doc| puts " - #{doc.url} (#{doc.size} bytes)" }
 ```
 
-Which puts:
+Which outputs:
 
 ```text
 $ ruby main.rb
