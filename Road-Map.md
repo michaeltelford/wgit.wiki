@@ -14,6 +14,7 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Refactoring
 
 - Use `refine` instead of `core_ext`.
+- Update the wgit CI github actions build [yaml](https://github.com/michaeltelford/wgit/blob/master/.github/workflows/wgit.yaml) to accept a workflow dispatch for manual runs; then delete anything specific to `ci` branch.
 
 ## Experiments
 
