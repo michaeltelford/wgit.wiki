@@ -1,6 +1,6 @@
 ## Initial Docs
 
-- [README](https://github.com/michaeltelford/wgit)
+- [README](https://github.com/michaeltelford/wgit/blob/master/README.md)
 - [Getting Started](https://github.com/michaeltelford/wgit/wiki/Getting-Started)
 
 ## How To's
