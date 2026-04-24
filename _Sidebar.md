@@ -1,8 +1,10 @@
-## How To's
+## Initial Docs
 
 - [README](https://github.com/michaeltelford/wgit)
 - [Getting Started](https://github.com/michaeltelford/wgit/wiki/Getting-Started)
----
+
+## How To's
+
 - [[How To Crawl A Website]]
 - [[How To Crawl Authenticated Webpages]]
 - [[How To Crawl In Parallel]]
