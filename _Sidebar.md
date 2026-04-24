@@ -10,7 +10,7 @@
 - [[How To Derive Crawl Statistics]]
 - [[How To Extract Content]]
 - [[How To Handle Redirects]]
-- [[How To Index]]
+- [[How To Index Content]]
 - [[How To Parse A URL]]
 - [[How To Parse Javascript]]
 - [[How To Prevent Indexing]]
