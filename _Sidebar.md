@@ -2,6 +2,7 @@
 
 - [README](https://github.com/michaeltelford/wgit/blob/master/README.md)
 - [Getting Started](https://github.com/michaeltelford/wgit/wiki/Getting-Started)
+- [API Yardocs](https://www.rubydoc.info/gems/wgit)
 
 ## How To's
 
