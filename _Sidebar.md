@@ -1,6 +1,7 @@
 ## How To's
 
-- [How To Get Started](https://github.com/michaeltelford/wgit/wiki/Getting-Started)
+- [README](https://github.com/michaeltelford/wgit)
+- [Getting Started](https://github.com/michaeltelford/wgit/wiki/Getting-Started)
 ---
 - [[How To Crawl A Website]]
 - [[How To Crawl Authenticated Webpages]]
