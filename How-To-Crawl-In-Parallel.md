@@ -40,13 +40,14 @@ How I Learn New Things - Someone asked recently what my learning strategy was…
 The Tutorial Trap - Sometimes it's better to venture out on your own.
 ```
 
-Notice how we create a single `handler` that gets passed to each thread to handle its crawled url/document. We then call `join` on the array of threads and wait for them to finish.
+Notice how we create a single `handler` that gets passed to each thread to handle its crawled document. We then call `join` on the array of threads and wait for them to finish.
 
 We can also employ the use of threads when crawling a site, but not to crawl in parallel; instead we're simply handing each crawled document block off to a thread for parallel processing. For example, using the same handler as before:
 
 ```ruby
 threads = []
 
+# crawl_site will crawl each parsed internal link in sequence (order of being found)
 crawler.crawl_site url do |doc|
   threads << Thread.new { handler.call doc }
 end
@@ -91,7 +92,7 @@ time = Benchmark.measure do
 end
 
 puts "Crawled #{docs.size} documents (in #{time.real.round(2)} seconds):"
-docs.each { |doc| puts " - #{doc.url} (#{doc.size} bytes)" }
+docs.each { |doc| puts "#{doc.title} - #{doc.description}" }
 ```
 
 Which outputs:
