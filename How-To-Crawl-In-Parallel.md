@@ -1,3 +1,14 @@
+The Wgit library will crawl URLs in sequence, which you can provide a block for accessing each crawled `doc` object. These document blocks are executed in the order they're crawled - in sequence. You might however, wish to process these crawl blocks in parallel to improve performance.
+
+This article demonstrates examples of this:
+
+- [Thread.new](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#Thread.new)
+- [Parallel.map](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#Parallel.map)
+
+----
+
+## Thread.new
+
 If we want to crawl individual URLs and know the URLs ahead of time, then we can crawl in parallel using Ruby's built-in `Thread` class. For example:
 
 > main.rb
@@ -47,6 +58,8 @@ This won't crawl each page in parallel but it will *handle* each page in paralle
 This is how the [broken_link_finder](https://github.com/michaeltelford/broken_link_finder) gem uses Wgit under the hood - each crawled page on a site is passed to a thread which checks that document's links, returning those which are broken. The resulting speed increase on a large site is massive.
 
 ----
+
+## Parallel.map
 
 An alternative method for crawling in parallel (that contains less boiler plate) is to use the [parallel](https://github.com/grosser/parallel) gem.
 
