@@ -2,8 +2,8 @@ The Wgit library crawls URLs in sequence, which you can provide a block for, to 
 
 This article demonstrates examples of this:
 
-- [Ruby's Thread Class](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#Thread.new)
-- [Parallel Gem](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#Parallel.map)
+- [Ruby's Thread Class](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#Ruby's-Thread-Class)
+- [Parallel Gem](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#Parallel-Gem)
 
 ----
 
