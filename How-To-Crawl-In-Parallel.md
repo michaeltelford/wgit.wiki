@@ -1,6 +1,6 @@
-The Wgit library crawls URLs in sequence, not parallel. If we want to crawl individual URLs which we *know ahead of time*, then we can wrap the individual crawls in a thread.
+The Wgit library crawls URLs in sequence, not parallel. If we want to crawl individual URLs which we *know ahead of time*, then we can wrap the individual crawls in a thread (or other parallel construct). Wgit's API is thread safe to enable us to do so safely.
 
-This article demonstrates examples of this using:
+This article demonstrates examples of parallelism with Wgit through the use of:
 
 - [Ruby's Thread Class](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#rubys-thread-class)
 - [Parallel Gem](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#parallel-gem)
