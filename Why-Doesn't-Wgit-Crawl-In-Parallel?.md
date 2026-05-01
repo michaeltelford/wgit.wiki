@@ -1,6 +1,6 @@
 Many web crawlers boast parallelism out of the box, by sending multiple HTTP requests at once. Wgit doesn't work like this, everything in Wgit is, by default, performed in sequence, mainly for simplicity and better predictability of results.
 
-Since Wgit is a library however, it is possible to call its functionality inside parallel constructs such as threads etc. But to do so, you need to know the threads ahead of time e.g. `urls.each { Thread.new { crawler.crawl(url) } }.map(&:join)` etc. Wgit is thread safe for this very reason.
+Since Wgit is a library however, it is possible to call its functionality inside parallel constructs such as threads etc. But to do so, you need to know the threads ahead of time e.g. `urls.each { Thread.new { crawler.crawl(url) } }.map(&:join)` etc. Wgit is thread safe for this very reason. More example of this can be found in this wiki [article](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel).
 
 Wgit's `Crawler#crawl_site` and `Indexer#index_site` methods will crawl all internal links within the site's host in sequence - the same order that they're found and parsed from the HTML. This is deliberate to ensure the crawls are easy to understand and track. But also because, during benchmarking of parallelism using the `async` gem, it was found that the speed increase was modest to non existent.
 
