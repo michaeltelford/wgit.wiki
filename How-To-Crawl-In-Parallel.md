@@ -1,13 +1,13 @@
-The Wgit library will crawl URLs in sequence, which you can provide a block for accessing each crawled `doc` object. These document blocks are executed in the order they're crawled - in sequence. You might however, wish to process these crawl blocks in parallel to improve performance.
+The Wgit library crawls URLs in sequence, which you can provide a block for, to access each crawled `doc` object. These document blocks are executed in the order they're crawled - in sequence. You might however, wish to process these crawl blocks in parallel to improve performance.
 
 This article demonstrates examples of this:
 
-- [Thread.new](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#Thread.new)
-- [Parallel.map](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#Parallel.map)
+- [Ruby's Thread Class](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#Thread.new)
+- [Parallel Gem](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#Parallel.map)
 
 ----
 
-## Thread.new
+## Ruby's Thread Class
 
 If we want to crawl individual URLs and know the URLs ahead of time, then we can crawl in parallel using Ruby's built-in `Thread` class. For example:
 
@@ -59,7 +59,7 @@ This is how the [broken_link_finder](https://github.com/michaeltelford/broken_li
 
 ----
 
-## Parallel.map
+## Parallel Gem
 
 An alternative method for crawling in parallel (that contains less boiler plate) is to use the [parallel](https://github.com/grosser/parallel) gem.
 
