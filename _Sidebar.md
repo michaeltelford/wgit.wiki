@@ -8,7 +8,6 @@
 
 - [[How To Crawl A Website]]
 - [[How To Crawl Authenticated Webpages]]
-- [[How To Crawl In Parallel]]
 - [[How To Crawl Locally]]
 - [[How To Crawl More Than Just HTML]]
 - [[How To Derive Crawl Statistics]]
@@ -18,6 +17,7 @@
 - [[How To Parse A URL]]
 - [[How To Parse Javascript]]
 - [[How To Prevent Indexing]]
+- [[How To Process Crawls In Parallel]]
 - [How To Use A Database](https://github.com/michaeltelford/wgit/wiki/Getting-Started#Database-Example)
 - [[How To Use Last Response]]
 - [[How To Use The DSL]]
