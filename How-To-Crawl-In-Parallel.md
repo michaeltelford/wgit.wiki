@@ -5,6 +5,8 @@ This article demonstrates examples of this using:
 - [Ruby's Thread Class](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#rubys-thread-class)
 - [Parallel Gem](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#parallel-gem)
 
+If you're curious as to why parallelism isn't built into Wgit, check out this Wiki article: [Why Doesn't Wgit Crawl In Parallel?](https://github.com/michaeltelford/wgit/wiki/Why-Doesn't-Wgit-Crawl-In-Parallel%3F)
+
 ----
 
 ## Ruby's Thread Class
