@@ -92,7 +92,7 @@ time = Benchmark.measure do
 end
 
 puts "Crawled #{docs.size} documents (in #{time.real.round(2)} seconds):"
-docs.each { |doc| puts "#{doc.title} - #{doc.description}" }
+docs.each { |doc| puts "- #{doc.title} - #{doc.description}" }
 ```
 
 Which outputs:
@@ -101,9 +101,9 @@ Which outputs:
 $ ruby main.rb
 [wgit] [http] Request: https://daveceddia.com/tutorial-trap/
 [wgit] [http] Request: https://daveceddia.com/how-i-learn-things/
-[wgit] [http] Response: 200 (10819 bytes in 0.189 seconds)
-[wgit] [http] Response: 200 (12078 bytes in 0.2 seconds)
-Crawled 2 documents (in 0.23 seconds):
- - https://daveceddia.com/tutorial-trap/ (10818 bytes)
- - https://daveceddia.com/how-i-learn-things/ (12077 bytes)
+[wgit] [http] Response: 200 (10819 bytes in 0.103 seconds)
+[wgit] [http] Response: 200 (12078 bytes in 0.103 seconds)
+Crawled 2 documents (in 0.14 seconds):
+- The Tutorial Trap - Sometimes it's better to venture out on your own.
+- How I Learn New Things - Someone asked recently what my learning strategy was… how do I learn new things?
 ```
