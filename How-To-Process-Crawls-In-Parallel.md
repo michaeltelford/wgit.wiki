@@ -1,9 +1,9 @@
-The Wgit library crawls URLs in sequence, which you can provide a block for, to access each crawled `doc` object. These document blocks are executed in the order they're crawled - in sequence. You might however, wish to process these crawl blocks in parallel to improve performance.
+The Wgit library crawls URLs in sequence, which you can provide a block for, to access each crawled `doc` object. These document blocks are executed in the order they're crawled - in sequence. You might however, wish to process these crawl blocks in parallel to improve performance; especially if your document processing is slow.
 
 This article demonstrates examples of this:
 
-- [Ruby's Thread Class](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#rubys-thread-class)
-- [Parallel Gem](https://github.com/michaeltelford/wgit/wiki/How-To-Crawl-In-Parallel#parallel-gem)
+- [Ruby's Thread Class](https://github.com/michaeltelford/wgit/wiki/How-To-Process-Crawls-In-Parallel#rubys-thread-class)
+- [Parallel Gem](https://github.com/michaeltelford/wgit/wiki/How-To-Process-Crawls-In-Parallel#parallel-gem)
 
 ----
 
