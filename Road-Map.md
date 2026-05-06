@@ -18,3 +18,4 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Experiments
 
 - Try out lightweight alternatives to `nokogiri` e.g. `ox`, `rexml` etc. How much lighter are they as a dep? How much faster - benchmark? How much code needs changed? Do they provide as much functionality? Do they require native C extensions?
+- Consider removing `ferrum` and `mongo` gems from gemspec, requiring users to stall them explitely if using that functionality. This would require changing the default database adapter to be `InMemory`.
