@@ -13,9 +13,8 @@ Nothing below is set in stone (until it's been implemented) and the order doesn'
 ## Refactoring
 
 - Use `refine` instead of `core_ext`.
-- Update the wgit CI github actions build [yaml](https://github.com/michaeltelford/wgit/blob/master/.github/workflows/wgit.yaml) to accept a workflow dispatch for manual runs; then delete anything specific to `ci` branch.
 
 ## Experiments
 
 - Try out lightweight alternatives to `nokogiri` e.g. `ox`, `rexml` etc. How much lighter are they as a dep? How much faster - benchmark? How much code needs changed? Do they provide as much functionality? Do they require native C extensions?
-- Consider removing `ferrum` and `mongo` gems from gemspec, requiring users to stall them explitely if using that functionality. This would require changing the default database adapter to be `InMemory`.
+- Consider removing `ferrum` and `mongo` gems from gemspec, requiring users to stall them explitely if using that functionality. This would require changing the default database adapter to be `InMemory` and updating the docs accordingly.
